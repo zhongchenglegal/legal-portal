@@ -10447,7 +10447,7 @@ const Mob20={
    появляется плашка «Доступна новая версия» с кнопкой «Обновить». Сам страницу не перезагружает (чтобы не потерять
    набранный текст). Вход при обновлении сохраняется. Номер сборки вписывает build.js. Не работает с файла (file://). */
 Object.assign(UI,{upd20:"Доступна новая версия портала||门户有新版本",updBtn20:"Обновить||刷新",updLater20:"Позже||稍后"});
-const ZC_BUILD="24060b233c1b";
+const ZC_BUILD="d7b9d2c3760a";
 const Upd20={
   id:ZC_BUILD,shown:false,last:0,
   async check(){
@@ -19655,6 +19655,181 @@ body.nb64on .ov{z-index:650}
   .nbtop .nbt3 .slot,.nbtop>small{display:none}
   /* кружок заметки остаётся круглым и маленьким, а нажать можно в зоне 44×44 вокруг него */
   .nbck{position:relative}.nbck::after{content:"";position:absolute;inset:-12px}}`;document.head.appendChild(st);})();
+
+
+/* ═══════════════════════════ версия 3.5 · ЗАМЕТКИ — ПОРЯДОК И ВАЖНОСТЬ 1–10 (решения владельца 29.11.2026) ═══════════════════════════
+   Макет — design-notes-order.html. Правила — sections/notes/ПРАВИЛА.md (Зм-28 … Зм-31), сервер — миграция 20261129000100_notes_order.sql.
+   • Зм-28: карточку можно перетащить вверх-вниз и поставить в нужное место колонки или другой колонки; порядок у каждого свой.
+     Мышью — сразу, пальцем — подержать 0,3 с (иначе мешало бы листать). Прежнее перетаскивание браузера выключено.
+   • Зм-30: важность 1–10, необязательная. На карточке — цифра «N/10» или пустая рамка «—»; автор нажимает и выбирает.
+   • Зм-31: вид («По работе» / «Административная») автор тоже меняет нажатием на него на карточке.
+   • Зм-29 (новая заметка — наверх или по цифре) считает сервер; здесь в строке создания — кнопка «Важность».
+   • Фильтр «Важные 8–10» вместо «Только высокая»; в левой панели — тоже «Важные 8–10».
+   Файл подключается после notes_board.js (по имени) и дополняет Nb64: всё меняет public.note_act на сервере. */
+Object.assign(UI,{
+  nb64Imp:"Важность||重要性",nb64ImpNone:"Без оценки||未评分",nb64ImpH:"1 — можно когда-нибудь, 10 — срочно и важно||1 — 有空再做，10 — 紧急且重要",
+  nb64ImpCalm:"спокойно||不急",nb64ImpUrg:"срочно||紧急",nb64ImpT:"Важность {n} из 10 — нажмите, чтобы поменять||重要性 {n}/10 — 点击更改",
+  nb64ImpT0:"Без оценки — нажмите, чтобы оценить||未评分 — 点击评分",nb64ImpRo:"Важность {n} из 10||重要性 {n}/10",
+  nb64KindT:"Вид заметки — нажмите, чтобы поменять||备忘类别 — 点击更改",nb64KindH:"Вид заметки||备忘类别",nb64KindH2:"Сразу меняется на карточке||卡片上立即更改",
+  nb64Hi8:"Важные 8–10||重要 8–10",nb64ImpAuthor:"Важность и вид меняет автор заметки||重要性和类别由备忘作者更改"});
+window.UZ21=Object.assign(window.UZ21||{},{"Без оценки":"Baholanmagan","1 — можно когда-нибудь, 10 — срочно и важно":"1 — qachondir, 10 — shoshilinch va muhim",
+  "спокойно":"shoshilmasdan","срочно":"shoshilinch","Важность {n} из 10 — нажмите, чтобы поменять":"Muhimlik 10 dan {n} — oʻzgartirish uchun bosing",
+  "Без оценки — нажмите, чтобы оценить":"Baholanmagan — baholash uchun bosing","Важность {n} из 10":"Muhimlik 10 dan {n}",
+  "Вид заметки — нажмите, чтобы поменять":"Eslatma turi — oʻzgartirish uchun bosing","Вид заметки":"Eslatma turi","Сразу меняется на карточке":"Kartochkada darhol oʻzgaradi",
+  "Важные 8–10":"Muhim 8–10","Важность и вид меняет автор заметки":"Muhimlik va turini eslatma muallifi oʻzgartiradi"});
+Object.assign(Nb64,{
+  ni:0,
+  /* Зм-30: важность 1–10 или 0 — без оценки; прежняя «высокая/средняя/низкая» (pr) не показывается */
+  imp(n){const v=+(n&&n.imp);return v>=1&&v<=10?Math.round(v):0;},
+  lvl(v){return v>=9?4:v>=7?3:v>=4?2:1;},
+  hi(n){return this.imp(n)>=8;},
+  impChip(v,attrs,title){return v?`<span class="nbimp" data-l="${this.lvl(v)}"${attrs||""}${title?` title="${esc(title)}"`:""}>${v}<i>/10</i></span>`:`<span class="nbimp none"${attrs||""}${title?` title="${esc(title)}"`:""}>—</span>`;},
+  /* Зм-28: свой порядок — ord[логин]; без места — первыми; затем новее выше; затем id (так же считает сервер) */
+  ord(n){const o=n&&n.ord&&n.ord[this.me()];return o===undefined||o===null||o===""||!isFinite(+o)?null:+o;},
+  order(a){return a.sort((x,y)=>{const ox=this.ord(x),oy=this.ord(y);if(ox===null&&oy!==null)return -1;if(oy===null&&ox!==null)return 1;if(ox!==null&&ox!==oy)return ox-oy;
+    return String(y.createdAt||"").localeCompare(String(x.createdAt||""))||String(x.id).localeCompare(String(y.id));});},
+  /* окно выбора: важность 1–10 или вид */
+  menu(anchor,html,onPick){this.menuClose();const p=document.createElement("div");p.className="nbmenu64";p.id="nbmenu64";p.innerHTML=html;document.body.appendChild(p);
+    const r=anchor.getBoundingClientRect(),w=p.offsetWidth,h=p.offsetHeight;let x=r.left,y=r.bottom+6;
+    if(x+w>innerWidth-8)x=innerWidth-w-8;if(y+h>innerHeight-8)y=r.top-h-6;p.style.left=Math.max(8,x)+"px";p.style.top=Math.max(8,y)+"px";
+    p.addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(!b)return;e.stopPropagation();this.menuClose();onPick(b.dataset.v);});
+    requestAnimationFrame(()=>{const f=p.querySelector("button.on")||p.querySelector("button");if(f)f.focus();});},
+  menuClose(){const p=document.getElementById("nbmenu64");if(p)p.remove();},
+  impMenu(anchor,cur,onPick){const g=Array.from({length:10},(_,k)=>k+1).map(v=>`<button type="button" data-v="${v}" data-l="${this.lvl(v)}" class="${v===cur?"on":""}">${v}</button>`).join("");
+    this.menu(anchor,`<h4>${T1(UI.nb64Imp)}</h4><p>${T1(UI.nb64ImpH)}</p><div class="g">${g}</div><div class="lg"><span>${T1(UI.nb64ImpCalm)}</span><span>${T1(UI.nb64ImpUrg)}</span></div><button type="button" class="no${cur?"":" on"}" data-v="0">${T1(UI.nb64ImpNone)}</button>`,v=>onPick(+v));},
+  kindMenu(anchor,cur,onPick){this.menu(anchor,`<h4>${T1(UI.nb64KindH)}</h4><p>${T1(UI.nb64KindH2)}</p><div class="kd"><button type="button" data-v="w" class="kw${cur==="w"?" on":""}">${T1(UI.nb64KW)}</button><button type="button" data-v="a" class="ka${cur==="a"?" on":""}">${T1(UI.nb64KA)}</button></div>`,onPick);},
+  /* перетаскивание: поставить карточку id в колонку k перед карточкой nextId (или после prevId); колонка — целиком, без фильтров */
+  async place(id,k,nextId,prevId){const n=S.dayNotes[id];if(!n)return;const sel=(Pages._dp&&Pages._dp.sel)||todayS(),me=this.me();
+    const full=this.order(this.of(sel).filter(x=>x.id!==id&&this.st(x)===k)).map(x=>x.id);
+    let i=nextId?full.indexOf(nextId):-1;if(i<0){const j=prevId?full.indexOf(prevId):-1;i=j>=0?j+1:0;}
+    full.splice(i,0,id);
+    if(this.st(n)!==k){await this.status(id,k);if(!S.dayNotes[id]||this.st(S.dayNotes[id])!==k)return;}
+    /* сразу показываем новый порядок, потом сохраняем на сервере */
+    full.forEach((x,j)=>{const d=S.dayNotes[x];if(d)d.ord=Object.assign({},d.ord||{},{[me]:j+1});});NT30.rerender();
+    const r=await NT30.act("","order",{ids:full});
+    if(r&&r.ord)Object.keys(r.ord).forEach(x=>{const d=S.dayNotes[x];if(d)d.ord=Object.assign({},d.ord||{},{[me]:+r.ord[x]});});
+    else{try{(await SB19.rows("dayNotes")).forEach(x=>{if(x&&x.id&&x.data)S.dayNotes[x.id]=x.data;});}catch(e){}}
+    NT30.rerender();}
+});
+/* ── вёрстка: цифра и вид на карточке, кнопка «Важность» в строке создания, фильтр 8–10, левая панель ── */
+{const _tags=Nb64.tags.bind(Nb64);Nb64.tags=function(n){let h=_tags(n);const au=n.by===this.me(),v=this.imp(n),k=this.kind(n),id=esc(n.id);
+  const chip=au?this.impChip(v,` role="button" tabindex="0" data-nb64imp="${id}"`,v?this.f(UI.nb64ImpT,{n:v}):T1(UI.nb64ImpT0)):(v?this.impChip(v,"",this.f(UI.nb64ImpRo,{n:v})):"");
+  const kd=`<span class="nbt k${k}${au?" nbkb":""}"${au?` role="button" tabindex="0" data-nb64kind="${id}" title="${esc(T1(UI.nb64KindT))}"`:""}>${T1(k==="a"?UI.nb64KA:UI.nb64KW)}</span>`;
+  /* прежние «!!! Высокая» и вид заменяются цифрой и видом-кнопкой */
+  return h.replace(/^<span class="nbt p\d">[^<]*<\/span><span class="nbt k[wa]">[^<]*<\/span>/,chip+kd);};}
+{const _html=Nb64.html.bind(Nb64);Nb64.html=function(sel){let h=_html(sel);
+  /* строка создания: вместо трёх уровней — кнопка «Важность» */
+  h=h.replace(/<div class="nbpick" title="[^"]*">(?:<button type="button" data-nb64np="\d"[^>]*>[^<]*<\/button>)+<\/div>/,
+    `<button type="button" class="nbimpb" data-nb64ni title="${esc(T1(UI.nb64ImpH))}">${T1(UI.nb64Imp)} ${this.impChip(this.ni)}</button>`);
+  /* фильтр «Важные 8–10» */
+  h=h.replace(/(<button type="button" class="nbchip[^"]*" data-nb64hi>)[^<]*(<\/button>)/,`$1${T1(UI.nb64Hi8)}$2`);
+  /* карточки двигает свой обработчик (ниже), прежнее перетаскивание браузера не нужно */
+  return h.replace(/ draggable="true"/g,"");};}
+{const _st=Nb64.stats.bind(Nb64);Nb64.stats=function(sel){let h=_st(sel);const a=this.of(sel);
+  return h.replace(/<div><span class="nbt p3">[^<]*<\/span><b>[^<]*<\/b><\/div>/,`<div><span class="nbt p3">${T1(UI.nb64Hi8)}</span><b>${this.f(UI.nb64LeftN,{k:a.filter(x=>this.hi(x)&&!x.done).length})}</b></div>`);};}
+/* фильтр и сортировки: важность — цифра; колонки — свой порядок */
+Nb64.vis=function(a){const F=this.F,q=F.q.trim().toLowerCase();return a.filter(n=>(!F.kind||this.kind(n)===F.kind)&&(!F.hi||this.hi(n))&&(!q||String(n.text||"").toLowerCase().includes(q)));};
+{const _sort=Nb64.sort.bind(Nb64);Nb64.sort=function(a){
+  /* колонки доски и списка (их передаёт html) — свой порядок; «Разобрать старые» и прочее — прежняя сортировка, но по цифре вместо pr */
+  if(this._ordNext){return this.order(a);}
+  return a.sort((x,y)=>(this.starred(y)?1:0)-(this.starred(x)?1:0)||(this.late(y)?1:0)-(this.late(x)?1:0)||this.imp(y)-this.imp(x)||String(x.from||x.day).localeCompare(String(y.from||y.day))||String(x.tm||"99").localeCompare(String(y.tm||"99"))||String(x.createdAt||"").localeCompare(String(y.createdAt||"")));};}
+{const _h2=Nb64.html;Nb64.html=function(sel){this._ordNext=true;try{return _h2.call(this,sel);}finally{this._ordNext=false;}};}
+/* создание: важность вместо pr */
+Nb64.create=async function(day,extra,inp){const args=Object.assign({day,kind:this.nk},this.ni?{imp:this.ni}:{},extra);const d=await NT30.act("","create",args);if(!d)return false;
+  NT30.put(d);this.ni=0;if(inp)inp.value="";
+  /* сервер поставил новую заметку на место и перенумеровал колонку автора — подтягиваем места */
+  try{(await SB19.rows("dayNotes")).forEach(x=>{if(x&&x.id&&x.data)S.dayNotes[x.id]=x.data;});}catch(e){}
+  NT30.rerender();const i=document.querySelector("[data-nb64add]");if(i)i.focus();return true;};
+/* окно заметки: важность 1–10 вместо трёх уровней */
+{const _pop=Nb64.pop;Nb64.pop=function(){_pop.call(this);const n=S.dayNotes[Pop30.id],b=document.querySelector("#nt30pop .nt30pb");if(!n||!b)return;
+  const pick=[...b.querySelectorAll(".nbf .nbpick")].find(x=>x.querySelector("[data-nb64ppr]"));if(!pick)return;const au=n.by===this.me(),v=this.imp(n);
+  pick.classList.add("nbimpk");pick.innerHTML=Array.from({length:10},(_,k)=>k+1).map(x=>`<button type="button" data-nb64pimp="${x}" data-l="${this.lvl(x)}" class="${x===v?"on":""}"${au?"":" disabled"}>${x}</button>`).join("")+
+    `<button type="button" data-nb64pimp="0" class="no${v?"":" on"}"${au?"":" disabled"}>${T1(UI.nb64ImpNone)}</button>`;};}
+/* ── нажатия: цифра, вид, кнопка «Важность», окно заметки ── */
+document.addEventListener("click",e=>{const t=e.target;if(!t||!t.closest)return;let x;
+  if(Nb64._noClick){Nb64._noClick=false;if(t.closest(".nbc")){e.preventDefault();e.stopPropagation();return;}}
+  if(!t.closest("#nbmenu64"))Nb64.menuClose();
+  if((x=t.closest("[data-nb64imp]"))){e.preventDefault();e.stopPropagation();const n=S.dayNotes[x.dataset.nb64imp];if(!n)return;Nb64.impMenu(x,Nb64.imp(n),v=>{if(v!==Nb64.imp(n))Nb64.run(n.id,"edit",{imp:v||null});});return;}
+  if((x=t.closest("[data-nb64kind]"))){e.preventDefault();e.stopPropagation();const n=S.dayNotes[x.dataset.nb64kind];if(!n)return;Nb64.kindMenu(x,Nb64.kind(n),k=>{if(k!==Nb64.kind(n))Nb64.run(n.id,"edit",{kind:k});});return;}
+  if((x=t.closest("[data-nb64ni]"))){e.preventDefault();e.stopPropagation();Nb64.impMenu(x,Nb64.ni,v=>{Nb64.ni=v;Nb64.repaint();const i=document.querySelector("[data-nb64add]");if(i)i.focus();});return;}
+  if((x=t.closest("[data-nb64pimp]"))&&Pop30.id){e.preventDefault();e.stopPropagation();const v=+x.dataset.nb64pimp;Nb64.run(Pop30.id,"edit",{imp:v||null});return;}},true);
+document.addEventListener("keydown",e=>{const t=e.target;
+  if(e.key==="Escape"&&document.getElementById("nbmenu64")){e.preventDefault();e.stopPropagation();Nb64.menuClose();return;}
+  if((e.key==="Enter"||e.key===" ")&&t&&t.matches&&t.matches("[data-nb64imp],[data-nb64kind]")){e.preventDefault();t.click();}},true);
+/* ── Зм-28: перетаскивание вверх-вниз и между колонками (мышь — сразу, палец — после удержания) ── */
+{let D=null;const NOGRAB="button,a,input,select,textarea,label,[data-nb64imp],[data-nb64kind]";
+  const start=(x,y)=>{if(D.on)return;D.on=true;const r=D.c.getBoundingClientRect();D.dx=x-r.left;D.dy=y-r.top;
+    D.g=D.c.cloneNode(true);D.g.classList.add("nbghost");D.g.style.width=r.width+"px";D.g.style.left=r.left+"px";D.g.style.top=r.top+"px";document.body.appendChild(D.g);
+    D.ph=document.createElement("div");D.ph.className="nbph";D.ph.style.height=r.height+"px";D.c.after(D.ph);D.c.classList.add("nblift");document.body.classList.add("nbdrag");Nb64.menuClose();
+    if(navigator.vibrate&&D.touch)try{navigator.vibrate(12);}catch(e){}};
+  const stop=()=>{if(!D)return;clearTimeout(D.t);if(D.g)D.g.remove();if(D.ph)D.ph.remove();if(D.c)D.c.classList.remove("nblift");document.body.classList.remove("nbdrag");
+    document.querySelectorAll(".nbcol.over").forEach(c=>c.classList.remove("over"));clearInterval(D.sc);};
+  document.addEventListener("pointerdown",e=>{if(e.button>0||!Nb64.on())return;const c=e.target.closest&&e.target.closest("#nb64 .nbboard .nbc");if(!c||e.target.closest(NOGRAB))return;
+    D={c,id:c.dataset.nb64id,x0:e.clientX,y0:e.clientY,x:e.clientX,y:e.clientY,touch:e.pointerType==="touch",on:false};
+    if(D.touch){const d=D;D.t=setTimeout(()=>{if(D===d)start(d.x,d.y);},300);}});
+  const move=(x,y)=>{D.x=x;D.y=y;D.g.style.left=(x-D.dx)+"px";D.g.style.top=(y-D.dy)+"px";
+    D.g.style.visibility="hidden";const el=document.elementFromPoint(x,y);D.g.style.visibility="";const col=el&&el.closest&&el.closest("#nb64 .nbcol");
+    document.querySelectorAll(".nbcol.over").forEach(c=>{if(c!==col)c.classList.remove("over");});if(!col)return;col.classList.add("over");
+    const list=col.querySelector(".nbcards");if(!list)return;const cs=[...list.querySelectorAll(".nbc:not(.nblift)")];
+    const before=cs.find(k=>{const r=k.getBoundingClientRect();return y<r.top+r.height/2;});
+    const emp=list.querySelector(".nbempty");if(emp)emp.style.display="none";
+    if(before){if(D.ph.nextSibling!==before)list.insertBefore(D.ph,before);}else if(list.lastElementChild!==D.ph)list.appendChild(D.ph);
+    /* у края колонки — прокрутка */
+    const lr=list.getBoundingClientRect();clearInterval(D.sc);const sp=y<lr.top+36?-14:y>lr.bottom-36?14:0;if(sp)D.sc=setInterval(()=>{list.scrollTop+=sp;},30);};
+  document.addEventListener("pointermove",e=>{if(!D)return;
+    if(!D.on){const far=Math.hypot(e.clientX-D.x0,e.clientY-D.y0)>6;D.x=e.clientX;D.y=e.clientY;if(D.touch){if(far){clearTimeout(D.t);D=null;}return;}if(!far)return;start(e.clientX,e.clientY);}
+    e.preventDefault();move(e.clientX,e.clientY);},{passive:false});
+  document.addEventListener("touchmove",e=>{if(D&&D.on)e.preventDefault();},{passive:false});
+  document.addEventListener("contextmenu",e=>{if(D&&D.touch)e.preventDefault();});
+  const end=async e=>{if(!D)return;const d=D;if(!d.on){clearTimeout(d.t);D=null;return;}
+    const col=d.ph.closest(".nbcol"),k=col&&col.dataset.nb64col;
+    let nx=d.ph.nextSibling;while(nx&&!(nx.classList&&nx.classList.contains("nbc")&&!nx.classList.contains("nblift")))nx=nx.nextSibling;
+    let pv=d.ph.previousSibling;while(pv&&!(pv.classList&&pv.classList.contains("nbc")&&!pv.classList.contains("nblift")))pv=pv.previousSibling;
+    stop();D=null;Nb64._noClick=true;setTimeout(()=>{Nb64._noClick=false;},350);
+    if(e.type==="pointercancel"||!k)return;
+    try{await Nb64.place(d.id,k,nx&&nx.dataset.nb64id,pv&&pv.dataset.nb64id);}catch(err){console.warn("nb64 order",err);NT30.rerender();}};
+  document.addEventListener("pointerup",end);document.addEventListener("pointercancel",end);
+  window.addEventListener("blur",()=>{if(D){stop();D=null;}});}
+(function(){const st=document.createElement("style");st.textContent=`
+.nbimp{display:inline-flex;align-items:center;justify-content:center;gap:2px;min-width:30px;height:22px;padding:0 6px;border-radius:7px;font:700 12px var(--font);background:#EEF0F3;color:#5B6676;flex:none}
+.nbimp i{font-style:normal;font-weight:500;font-size:10.5px;opacity:.75}
+.nbimp[data-l="2"]{background:#FAF0CC;color:#8A6A00}.nbimp[data-l="3"]{background:#FCEBDD;color:#C2570C}.nbimp[data-l="4"]{background:#FBE2DF;color:#C4352B}
+.nbimp.none{background:transparent;border:1.5px dashed var(--line);color:var(--ink-3)}
+:root[data-theme="dark"] .nbimp{background:#2A2F37;color:#A3ACB9}:root[data-theme="dark"] .nbimp[data-l="2"]{background:#33301C;color:#DCC668}
+:root[data-theme="dark"] .nbimp[data-l="3"]{background:#3A2A1D;color:#EE9A5B}:root[data-theme="dark"] .nbimp[data-l="4"]{background:#3B2422;color:#EC8178}
+[data-nb64imp],.nbkb{cursor:pointer}
+[data-nb64imp]:hover,.nbkb:hover,[data-nb64imp]:focus-visible,.nbkb:focus-visible{outline:2px solid color-mix(in srgb,currentColor 35%,transparent);outline-offset:1px}
+.nbimpb{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 12px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink-2);font:600 13px var(--font);cursor:pointer;white-space:nowrap}
+.nbmenu64{position:fixed;z-index:1200;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 0 0 1px rgba(28,42,68,.06),0 24px 60px -18px rgba(15,25,45,.5);padding:12px;width:262px;color:var(--ink)}
+.nbmenu64 h4{margin:0 0 3px;font:700 13.5px var(--font-h,var(--font))}
+.nbmenu64 p{margin:0 0 10px;font-size:12px;color:var(--ink-3)}
+.nbmenu64 .g{display:grid;grid-template-columns:repeat(5,1fr);gap:6px}
+.nbmenu64 .g button,.nbimpk button[data-l]{height:40px;border-radius:10px;border:1px solid var(--line);font:700 15px var(--font);cursor:pointer;background:#EEF0F3;color:#5B6676}
+.nbmenu64 .g button[data-l="2"],.nbimpk button[data-l="2"]{background:#FAF0CC;color:#8A6A00}.nbmenu64 .g button[data-l="3"],.nbimpk button[data-l="3"]{background:#FCEBDD;color:#C2570C}.nbmenu64 .g button[data-l="4"],.nbimpk button[data-l="4"]{background:#FBE2DF;color:#C4352B}
+:root[data-theme="dark"] .nbmenu64 .g button,:root[data-theme="dark"] .nbimpk button[data-l]{background:#2A2F37;color:#A3ACB9}
+:root[data-theme="dark"] .nbmenu64 .g button[data-l="2"],:root[data-theme="dark"] .nbimpk button[data-l="2"]{background:#33301C;color:#DCC668}
+:root[data-theme="dark"] .nbmenu64 .g button[data-l="3"],:root[data-theme="dark"] .nbimpk button[data-l="3"]{background:#3A2A1D;color:#EE9A5B}
+:root[data-theme="dark"] .nbmenu64 .g button[data-l="4"],:root[data-theme="dark"] .nbimpk button[data-l="4"]{background:#3B2422;color:#EC8178}
+.nbmenu64 .g button.on,.nbimpk button.on{outline:2.5px solid var(--ink);outline-offset:1px}
+.nbmenu64 .lg{display:flex;justify-content:space-between;font-size:11px;color:var(--ink-3);margin:6px 2px 10px}
+.nbmenu64 .no,.nbimpk .no{width:100%;height:38px;border-radius:10px;border:1px dashed var(--line);background:none;color:var(--ink-2);font:600 13px var(--font);cursor:pointer}
+.nbmenu64 .no.on,.nbimpk .no.on{border-style:solid;border-color:var(--ink-2)}
+.nbmenu64 .kd{display:grid;gap:6px}
+.nbmenu64 .kd button{height:42px;border-radius:10px;border:1px solid var(--line);font:600 14px var(--font);cursor:pointer;text-align:left;padding:0 14px;background:var(--pri-soft);color:var(--pri)}
+.nbmenu64 .kd button.ka{background:var(--nb-adm-s);color:var(--nb-adm)}
+.nbmenu64 .kd button.on{outline:2.5px solid var(--ink);outline-offset:1px}
+.nbimpk{display:grid!important;grid-template-columns:repeat(5,1fr);gap:6px}
+.nbimpk button[data-l]{height:36px;font-size:14px}
+.nbimpk .no{grid-column:1/-1;height:34px}
+.nbimpk button:disabled{opacity:.55;cursor:default}
+#nb64 .nbboard .nbc{cursor:grab;touch-action:pan-y;-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.nbph{flex:none;border-radius:12px;border:2px dashed var(--nb-new);background:color-mix(in srgb,var(--nb-new) 7%,transparent)}
+.nbcol.s-go .nbph{border-color:var(--nb-go);background:color-mix(in srgb,var(--nb-go) 7%,transparent)}.nbcol.s-done .nbph{border-color:var(--nb-done);background:color-mix(in srgb,var(--nb-done) 7%,transparent)}
+.nbghost{position:fixed!important;z-index:1150;pointer-events:none;margin:0!important;transform:rotate(1.2deg);box-shadow:0 18px 40px -10px rgba(10,20,40,.45)!important;opacity:.97}
+.nbc.nblift{display:none!important}   /* взятая карточка уходит из колонки, её место — пунктирная рамка (без скачка соседних карточек) */
+body.nbdrag,body.nbdrag *{cursor:grabbing!important}
+body.nbdrag{-webkit-user-select:none;user-select:none}
+`;document.head.appendChild(st);})();
 
 /* ══ Раздел «Разовые услуги» · КП-PDF текстом (В4, решение владельца 18.10.2026: «вариант Б — настоящий текстовый PDF со встроенным
    свободным шрифтом») ══
