@@ -10447,7 +10447,7 @@ const Mob20={
    появляется плашка «Доступна новая версия» с кнопкой «Обновить». Сам страницу не перезагружает (чтобы не потерять
    набранный текст). Вход при обновлении сохраняется. Номер сборки вписывает build.js. Не работает с файла (file://). */
 Object.assign(UI,{upd20:"Доступна новая версия портала||门户有新版本",updBtn20:"Обновить||刷新",updLater20:"Позже||稍后"});
-const ZC_BUILD="8d910b239083";
+const ZC_BUILD="634bbee771ae";
 const Upd20={
   id:ZC_BUILD,shown:false,last:0,
   async check(){
@@ -10530,7 +10530,7 @@ const _side21=renderSide;renderSide=function(){const r=_side21.apply(this,argume
 const SET21_ICO={gear:"M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z",
   bell:"M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0",key:"M15.5 7.5a3.5 3.5 0 1 1-4.9 4.9L4 19v2h2l.5-.5V19h2v-2h2l1.6-1.6a3.5 3.5 0 0 1 3.4-7.9z",
   out:"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"};
-const APP_VERSION21="3.5";   // версия системы для пользователей — показывается в нижнем левом углу
+const APP_VERSION21="3.6";   // версия системы для пользователей — показывается в нижнем левом углу
 const Set21={
   svg(d){return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;},
   ensure(){
@@ -12064,7 +12064,10 @@ const HELP21={
    {id:"tasks",t:"Поручения и задачи||指派与任务",b:[
     "Исполнитель задачи выбирается из людей дела (себя — всегда). Статус задачи меняют автор, исполнитель, ведущий дела и управляющий адвокат. На главной — задачи, где вы исполнитель.||任务执行人从案件成员中选择（始终可选自己）。任务状态可由创建人、执行人、主办律师和管理律师更改。首页显示您为执行人的任务。",
     "Свою заявку в «Заявках» можно изменить, пока она «Новая» — нажмите на неё; изменения сохраняются в истории заявки.||“申请”中自己的申请在“新”状态时可修改——点击即可；修改记入申请历史。",
-    "Поручения даёт руководитель сотруднику по «Структуре». Принять, отчитаться и закрыть поручение можно из кнопки «Поручения» вверху.||指派由上级按“组织架构”下达给员工。可通过顶部“指派”按钮接受、汇报和完成。",
+    "Поручения даёт руководитель сотруднику по «Структуре». Кнопка «Поручения» вверху открывает доску из пяти колонок: «Новое» → «Принято» → «В работе» → «На проверке» → «Сделано». Карточку можно перетащить мышью или нажать кнопку на ней; на телефоне колонки — вкладками.||指令由上级按“组织架构”下达给员工。顶部“指令”按钮打开五列看板：“新指令”→“已接受”→“进行中”→“待审核”→“已完成”。卡片可用鼠标拖动，或点击卡片上的按钮；手机上各列以标签页显示。",
+    "Исполнитель: «Принять» новое поручение в день выдачи (иначе появится отметка «Не принято вовремя»), «Начать работу», затем «Сдать отчёт» — текст отчёта обязателен, файл, фото или голосовое по желанию. Из «В работе» можно вернуть в «Принято». Возвращённое руководителем поручение снова стоит в «Новом» с красной отметкой и причиной — его нужно принять заново.||执行人：新指令须在下达当天“接受”（否则出现“未按时接受”标记），然后“开始执行”，再“提交报告”——报告必须有文字，文件、照片或语音可选。可从“进行中”退回“已接受”。被上级退回的指令会带红色标记和原因重新出现在“新指令”，需重新接受。",
+    "Нажатие на карточку открывает поручение: описание, вложения, отчёты, оценка, комментарии. Непрочитанные комментарии выделены фиолетовой рамкой и счётчиком. Число на кнопке «Поручения»: у исполнителя — новые поручения ему, у руководителя — отчёты на проверке. Напоминания приходят сами: за день до срока, в день срока и при просрочке — каждое рабочее утро.||点击卡片打开指令：说明、附件、报告、评分、评论。未读评论以紫色边框和计数标出。“指令”按钮上的数字：执行人——交给自己的新指令；上级——待审核的报告。系统自动提醒：到期前一天、到期当天，逾期后每个工作日早晨。",
+    "Руководитель (тот, кто дал поручение, или управляющий адвокат): «+ Поручение» — название, описание, исполнитель, срок, «принять до», важность (обычное, важное, срочное), вложения. «Принять отчёт» — с оценкой от 1 до 5 звёзд, без оценки принять нельзя; «Вернуть» — с причиной. В «Сделано» видны поручения за 7 дней, остальное — в архиве.||上级（下达人或管理律师）：“+ 指令”——名称、说明、执行人、期限、“接受期限”、重要程度（普通、重要、紧急）、附件。“通过报告”须给出1–5星评分，不评分无法通过；“退回”须填写原因。“已完成”显示近7天的指令，其余在归档中。",
     "Задачи по делу создаются внутри дела; комментарии к задаче приходят участникам в «События».||案件任务在案件内创建；任务评论会通过“事件”通知参与者。"]},
    {id:"msg",t:"Сообщения и уведомления||消息与通知",b:[
     "Сообщения коллегам приходят сразу, без обновления страницы, и считаются только в «Сообщениях».||同事消息即时送达，无需刷新页面，仅计入“消息”。",
@@ -12128,6 +12131,7 @@ const HELP21={
   ]
  },
  news:[
+{id:"v36po",d:"2026-12-01",t:"Версия 3.6: поручения — доска||3.6版：指令看板",b:["«Поручения» теперь — доска из пяти колонок: «Новое», «Принято», «В работе», «На проверке», «Сделано». Карточку можно перетащить или нажать кнопку на ней; пустые колонки сворачиваются; доску можно двигать, удерживая мышь.||“指令”现为五列看板：“新指令”“已接受”“进行中”“待审核”“已完成”。卡片可拖动或点击按钮；空列自动收窄；按住鼠标可左右拖动看板。","Новое поручение: название, описание, важность, «принять до», файл, фото или голосовое. В поручении — комментарии; непрочитанные выделены цветом.||新指令：名称、说明、重要程度、“接受期限”、文件、照片或语音。指令内可评论；未读评论以颜色标出。","Отчёт без текста не отправить. Принимая отчёт, руководитель ставит оценку от 1 до 5; возврат — в «Новое» с причиной и красной отметкой.||报告必须有文字。上级通过报告时须给出1–5星评分；退回的指令带原因和红色标记回到“新指令”。","Напоминания приходят сами: «примите сегодня», за день до срока, в день срока, при просрочке — каждое рабочее утро; руководителю — «не принято вовремя».||系统自动提醒：“请今日接受”、到期前一天、到期当天，逾期后每个工作日早晨；上级会收到“未按时接受”。","На телефоне колонки — вкладками, шаги — крупными кнопками.||手机上各列以标签页显示，操作为大按钮。"]},
 {id:"v32osh",d:"2026-11-05",t:"Версия 3.2: исправления по вашим сообщениям, новый вид блоков и «Рост фирмы»||3.2版：根据您的反馈修复、新版区块样式与“事务所增长”",b:["«История» дела открывается без ожидания: сервер больше не ищет дело по тексту записи; журнал по делу загружается при открытии вкладки, при обрыве связи — понятное сообщение и «Обновить».||案件“历史”即时打开：服务器不再按记录文本查找案件；日志在打开标签页时加载，断网时给出明确提示和“刷新”。","Скриншот оплаты открывается у управляющего партнёра и участников дела (раньше — «Нет доступа»); файлы показываются во встроенном окне с кнопками «Скачать» и «Открыть в новой вкладке»; при обрыве загрузки — «Повторить загрузку».||付款截图现在管理合伙人和案件参与人都能打开（之前显示“无权访问”）；文件在内置窗口中显示，带“下载”和“在新标签页打开”；上传中断时可“重新上传”。","Задачи ИИ об оплате закрываются сами, когда дело оплачено; метки «Сделано» больше нет; «Просроченных задач» у сотрудника считает только его задачи.||案件付款后，AI 的收款任务自动关闭；取消了“已完成”标签；员工的“逾期任务”只统计本人任务。","Календарь: событие можно удалить (кнопка «Удалить», с записью в «Истории» дела); в списке «Ответственный» всегда есть вы сами.||日历：可以删除事件（“删除”按钮，记入案件“历史”）；“负责人”列表中始终包含您本人。","Уведомление о сообщении приходит всегда, кроме случая, когда у вас открыт именно этот чат; в «Проверке уведомлений» — пошаговая инструкция для Windows и телефона.||消息通知总会送达，除非您正打开着该聊天；“通知检查”中提供 Windows 与手机的分步说明。","Новый вид блоков на всех страницах: сапфировая шапка со значком, мягкая тень по краям. Суммы в полях вводятся с разрядами (6 000 000). Логотип в боковой панели ведёт на главную.||所有页面区块采用新样式：带图标的蓝宝石色标题栏与柔和阴影。金额输入自动分组（6 000 000）。侧栏徽标返回首页。","Главная, «Рост фирмы»: открыто и закрыто всего, сравнение по месяцам со средним, текущий месяц с отметкой «где надо быть сегодня» и своя цель вместо среднего.||首页“事务所增长”：开立与结案总数、按月与平均值比较、本月进度及“今日应达”标记，可设自定目标代替平均值。"]},
 {id:"v31docs",d:"2026-11-02",t:"Версия 3.1: документы дела и юрист в разовых услугах||3.1版：案件文件与法务参与单次服务",b:["Документы дела: файл или ссылку можно удалить кнопкой 🗑 (управляющий адвокат, ведущий, исполнитель; удаление — в «Истории» дела). Не удаляются файл, который виден клиенту, КП, договор и важный документ.||案件文件：可用 🗑 删除文件或链接（管理律师、主办律师、执行人；删除记入案件“历史”）。客户可见的文件、报价、合同和重要文件不可删除。","В «Прикрепить файл» можно выбрать сразу несколько файлов; перетаскивание и вставка через Ctrl+V тоже принимают несколько.||“附加文件”可同时选择多个文件；拖放和 Ctrl+V 粘贴同样支持多个文件。","В разовой услуге адвокатской фирмы юрист может быть исполнителем и участником команды. Вести такое дело по-прежнему может только адвокат.||在律所的单次服务中，法务可担任执行人和团队成员。主办此类案件的仍只能是律师。"]},
 {id:"v30pay",d:"2026-11-02",t:"Версия 3.0: работу можно начать и без оплаты||3.0版：未收到付款也可开始工作",b:["Неоплата больше не закрывает начало работы и задачи по делу. Ведущий и управляющий адвокат получают уведомление, в карточке дела видно, чего ждём по оплате. «Результат готов», выдача результата клиенту и архив — как раньше.||未付款不再阻止开始工作和案件任务。主办律师和管理律师会收到通知，案件卡片显示等待的款项。“成果已完成”、向客户交付成果和归档规则不变。"]},
@@ -26060,6 +26064,545 @@ if(typeof Card22!=="undefined"&&Card22.teamCard&&typeof PT65!=="undefined"&&type
       dl.appendChild(this.el("dt","",T1(UI.pr69F)));
       dl.appendChild(this.hx("dd","",esc(PR68.dname(dir))+(live?"":` <small style="color:var(--ink-3)">${T1(UI.pr69Arch)}</small>`)+(m.lead&&PR68.staff().includes(m.lead)?btn("e:"+m.lead,UI.pr69RateLead):"")+(m.partnerId?btn("p:"+m.partnerId,UI.pr69RatePartner):"")));}}}catch(e){console.warn("pr69",e);}
     return card;};}
+
+/* ═══════════════════════════ версия 3.6 · ПОРУЧЕНИЯ — КАНБАН, этапы 2–3: доска и окна (решения владельца 01.12.2026) ═══════════════════════════
+   Макет — design-poruch.html. Правила — sections/poruch/ПРАВИЛА.md (Пр-1 …), сервер — миграция 20261201000200_poruch_kanban.sql.
+   Окно «Поручения» — доска из пяти колонок: «Новое» → «Принято» → «В работе» → «На проверке» → «Сделано». Все шаги делает сервер
+   (public.poruch_act); портал только показывает и передаёт нажатия. Пока сервер функцию не знает (миграция не выполнена) или портал
+   в демо-режиме — работает прежнее окно поручений (v21_poruch, v39_osh, v47_osh): модуль себя не включает.
+   Файл подключается последним (build.js, список tail): он заменяет окно и карточку поручения, собранные прежними модулями. */
+Object.assign(UI,{
+  po72New:"Новое||新指令",po72Taken:"Принято||已接受",po72Prog:"В работе||进行中",po72Rep:"На проверке||待审核",po72Done:"Сделано||已完成",
+  po72Add:"Поручение||指令",po72Search:"Поиск по поручениям||搜索指令",po72All:"Все||全部",po72Late:"Просрочено||已逾期",po72Soon:"Срок сегодня–завтра||今明到期",
+  po72Unr:"Новые комментарии||新评论",po72Urg:"Срочные||紧急",po72Empty:"Здесь пусто||暂无",po72Week:"за 7 дней||近7天",po72Arch:"Архив · ещё {n}||归档 · 另有 {n} 条",po72ArchHide:"Скрыть архив||收起归档",
+  po72LateN:"Просрочено {n} дн.||逾期 {n} 天",po72Back:"Возвращено||已退回",po72NotAcc:"Не принято вовремя||未按时接受",po72AccBy:"Принять до {d}||须在 {d} 前接受",
+  po72Today:"сегодня||今天",po72Tomorrow:"завтра||明天",po72From:"от||来自",po72Council:"Совет||理事会",
+  po72Take:"Принять||接受",po72Start:"Начать работу||开始执行",po72Report:"Сдать отчёт||提交报告",po72Unstart:"В «Принято»||退回「已接受」",po72Accept:"Принять отчёт||通过报告",po72Return:"Вернуть||退回",
+  po72NewT:"Новое поручение||新指令",po72Title:"Название||名称",po72TitlePh:"Что должно быть на выходе||需要交付的结果",po72Desc:"Описание||说明",po72DescPh:"Подробности, на что обратить внимание, в каком виде сдать||细节、注意事项、交付形式",
+  po72To:"Исполнитель||执行人",po72Dl:"Срок||期限",po72AccByL:"Принять до||接受期限",po72Imp:"Важность||重要程度",po72Imp0:"Обычное||普通",po72Imp1:"Важное||重要",po72Imp2:"Срочное||紧急",
+  po72Att:"Вложения||附件",po72File:"Файл или фото||文件或照片",po72Voice:"Голосовое||语音",po72Give:"Поручить||下达",po72Cancel:"Отмена||取消",po72Save:"Сохранить||保存",
+  po72RepT:"Сдать отчёт||提交报告",po72RepL:"Что сделано — обязательно||完成情况（必填）",po72RepPh:"Напишите коротко результат||简要写明结果",po72RepHint:"Без текста отчёт не отправить. Файл, фото или голосовое — по желанию.||报告必须有文字。文件、照片或语音可选。",po72RepOk:"Отправить на проверку||提交审核",
+  po72RetT:"Вернуть на доработку||退回修改",po72RetNote:"Поручение вернётся в «Новое» с красной отметкой. Исполнитель примет его заново.||指令将带红色标记退回「新指令」，执行人需重新接受。",po72RetL:"Что доработать — обязательно||需修改之处（必填）",po72RetPh:"Причина возврата||退回原因",
+  po72AccT:"Принять отчёт||通过报告",po72Rate:"Оценка — обязательно||评分（必填）",po72RateNo:"поставьте оценку||请评分",po72RateNote:"Комментарий к оценке||评分备注",po72RateNotePh:"Что хорошо, что улучшить — исполнитель это увидит||优点与改进之处，执行人可见",po72AccOk:"Принять||通过",
+  po72R1:"Плохо||差",po72R2:"Слабо||较弱",po72R3:"Нормально||一般",po72R4:"Хорошо||良好",po72R5:"Отлично||优秀",po72RateBy:"Оценка руководителя||上级评分",
+  po72Giver:"Поручил||下达人",po72BackBox:"Возвращено на доработку.||已退回修改。",po72Files:"Вложения||附件",po72Reports:"Отчёты||报告",po72Comments:"Комментарии||评论",po72NoCm:"Пока никто не писал||暂无评论",
+  po72CmPh:"Написать комментарий||写评论",po72NewCm:"новое||新",po72Send:"Отправить||发送",po72Edit:"Изменить||修改",po72Del:"Удалить||删除",po72DelQ:"Поручение, его отчёты и комментарии будут удалены. Исполнитель получит уведомление.||指令及其报告和评论将被删除，执行人会收到通知。",
+  po72History:"История||历史",po72LateAcc:"Принято позже срока||逾期接受",po72BackN:"Возвратов: {n}||退回次数：{n}",po72Need:"Сервер ещё не знает новые поручения — выполните миграцию 20261201000200_poruch_kanban.||服务器尚未支持新指令，请先执行迁移 20261201000200_poruch_kanban。",
+  po72Nobody:"Некому дать поручение||没有可下达指令的人员",po72EditT:"Изменить поручение||修改指令",po72Close:"Закрыть||关闭",po72Remove:"Убрать||移除",po72Emp:"в работе {n}||进行中 {n}"
+});
+if(typeof NTPL18!=="undefined")Object.assign(NTPL18,{po72Racc:"Примите поручение сегодня: «{title}»||请于今日接受指令：“{title}”",po72RaccB:"Не принято вовремя: «{title}» — {who}||未按时接受：“{title}”——{who}",
+  po72Rd1:"Завтра срок поручения «{title}» ({d})||指令“{title}”明日到期（{d}）",po72Rd0:"Сегодня срок поручения «{title}»||指令“{title}”今日到期",po72Rlate:"Поручение «{title}» просрочено на {n} дн. — сдайте отчёт||指令“{title}”已逾期 {n} 天，请提交报告"});
+const PO72_COLS=[["new","po72New"],["taken","po72Taken"],["progress","po72Prog"],["reported","po72Rep"],["accepted","po72Done"]];
+const PO72_IC={
+  clip:"M21 11.5l-8.6 8.6a5.5 5.5 0 01-7.8-7.8l8.6-8.6a3.7 3.7 0 015.2 5.2l-8.5 8.5a1.8 1.8 0 01-2.6-2.6l7.8-7.8",mic:"M12 3a3 3 0 00-3 3v6a3 3 0 006 0V6a3 3 0 00-3-3zM5 11a7 7 0 0014 0M12 18v3",
+  chat:"M4 5h16v11H9l-5 4z",cal:"M4 6h16v14H4zM4 10h16M8 3v4M16 3v4",clock:"M12 7v5l3 2M12 3a9 9 0 100 18 9 9 0 000-18z",search:"M11 4a7 7 0 100 14 7 7 0 000-14zM20 20l-4-4",
+  back:"M9 6l-6 6 6 6M3 12h18",send:"M4 12l16-8-6 16-3-6z",x:"M6 6l12 12M18 6L6 18",plus:"M12 5v14M5 12h14",play:"M8 5l11 7-11 7z",
+  star:"M12 3l2.7 5.6 6.1.8-4.5 4.3 1.1 6.1L12 16.9 6.6 19.8l1.1-6.1L3.2 9.4l6.1-.8z"};
+const Po72={ready:null,pinging:false,busy:false,q:"",flt:"all",urg:false,emp:null,arch:false,tab:null,M:null,att:{files:[],voices:[]},noClick:false,dragId:null,
+  ic(n){return `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${PO72_IC[n]}"/></svg>`;},
+  srv(){return typeof SB19!=="undefined"&&!!S.db&&!!SB19.T&&typeof SB19.T.rpc==="function"&&!!U()&&!isClient();},
+  /* zc_po72off — выключатель для проверок прежнего (запасного) окна поручений */
+  off(){try{return sessionStorage.getItem("zc_po72off")==="1";}catch(e){return false;}},
+  on(){return this.ready===true&&this.srv()&&!this.off();},
+  noFn(e){return typeof StSrv23!=="undefined"?StSrv23.noFn(e):/PGRST202|Could not find the function|does not exist/i.test(String((e&&e.message)||e));},
+  msg(e){return typeof StSrv23!=="undefined"?StSrv23.msg(e):String((e&&e.message)||e);},
+  /* сервер знает канбан? спрашиваем один раз после входа; до ответа и при отказе — прежнее окно */
+  ensure(){if(this.ready!==null||this.pinging||!this.srv())return;this.pinging=true;
+    SB19.T.rpc("poruch_act",{pid:"",act:"ping",args:{}}).then(r=>{this.ready=!!(r&&r.kanban);},e=>{this.ready=false;if(!this.noFn(e))console.warn("po72",e);})
+      .then(()=>{this.pinging=false;if(this.ready)this.refresh();});},
+  async act(pid,act,args){if(this.busy)return null;this.busy=true;
+    try{const d=await SB19.T.rpc("poruch_act",{pid:pid||"",act,args:args||{}});if(d&&d.deleted)delete S.assign[d.id];else if(d&&d.id)S.assign[d.id]=d;return d;}
+    catch(e){if(this.noFn(e)){this.ready=false;toast(T1(UI.po72Need));}else toast(this.msg(e));return null;}
+    finally{this.busy=false;}},
+  me(){return U()||{};},
+  col(a){const s=a.status||"new";return s==="done"?"accepted":PO72_COLS.some(c=>c[0]===s)?s:null;},
+  all(){return Object.values(S.assign||{}).filter(a=>a&&a.id&&this.col(a));},
+  exOf(a){return a.to||a.emp||"";},
+  isEx(a){const m=this.me(),t=this.exOf(a);return !!t&&(t===m.emp||t===m.login);},
+  isBoss(a){return Org21.isMP()||a.from===this.me().login;},
+  active(a){const c=this.col(a);return c==="new"||c==="taken"||c==="progress";},
+  late(a){return !!a.deadline&&this.active(a)&&a.deadline<todayS();},
+  lateDays(a){return Math.max(1,Math.round((d2(todayS())-d2(a.deadline.slice(0,10)))/864e5));},
+  notAcc(a){return this.col(a)==="new"&&!a.back&&!!a.acceptBy&&a.acceptBy<todayS();},
+  soon(a){const t=todayS();return this.active(a)&&(a.deadline===t||a.deadline===addDays(t,1));},
+  /* непрочитанные комментарии: считаются только у поручений, где сервер уже ведёт отметки «прочитано» */
+  unread(a){if(!a.seen||typeof a.seen!=="object")return 0;const l=this.me().login,n=+a.seen[l]||0;return (a.comments||[]).slice(n).filter(c=>c&&c.by!==l).length;},
+  doneAt(a){const h=a.history||[];return String(a.acceptedAt||(h.length?h[h.length-1].at:"")||a.updatedAt||a.createdAt||"").slice(0,10);},
+  fresh(a){return this.doneAt(a)>=addDays(todayS(),-7);},
+  moves(a){const c=this.col(a),r=[];
+    if(this.isEx(a)){if(c==="new")r.push(["taken","po72Take","take"]);if(c==="taken")r.push(["progress","po72Start","start"]);
+      if(c==="progress")r.push(["reported","po72Report","report"],["taken","po72Unstart","unstart"]);}
+    if(this.isBoss(a)&&c==="reported")r.push(["accepted","po72Accept","accept"],["new","po72Return","return"]);
+    return r;},
+  /* телефон: колонки — вкладками, карточки не перетаскиваются (шаги — кнопками) */
+  phone(){try{return window.matchMedia("(max-width:700px)").matches;}catch(e){return false;}},
+  dS(s){return s?String(s).slice(8,10)+"."+String(s).slice(5,7):"";},
+  ava(emp){const p=typeof photo==="function"?photo(emp):null;return p?`<img class="po72av" src="${p}" alt="">`:`<span class="po72av">${esc(initials(dispName(emp)||"?"))}</span>`;},
+  first(emp){return String(dispName(emp)||"").split(" ")[0];},
+  refresh(){try{Poruch21.refresh();}catch(e){}this.liveM();},
+
+  /* ── доска ── */
+  FL:{all:["po72All",()=>true],late:["po72Late",a=>Po72.late(a)],soon:["po72Soon",a=>Po72.soon(a)],unread:["po72Unr",a=>Po72.unread(a)>0]},
+  list(){const s=this.q.trim().toLowerCase();
+    return this.all().filter(a=>this.FL[this.flt][1](a)&&(!this.urg||+a.imp===2)&&(!this.emp||this.exOf(a)===this.emp)&&(!s||String(a.title||"").toLowerCase().includes(s)));},
+  sort(l){return l.sort((a,b)=>(!!b.back-!!a.back)||((+b.imp||0)-(+a.imp||0))||String(a.deadline||"9").localeCompare(String(b.deadline||"9")));},
+  pill(cls,html){return `<span class="po72p ${cls}">${html}</span>`;},
+  card(a){const late=this.late(a),soon=this.soon(a),m=this.moves(a),u=this.unread(a),imp=+a.imp||0,c=this.col(a),mine=this.isEx(a),nf=(a.files||[]).length+(a.voices||[]).length,nc=(a.comments||[]).length;
+    const pl=(late?this.pill("late",this.ic("clock")+T1(UI.po72LateN).replace("{n}",this.lateDays(a))):"")+(a.back?this.pill("bk",this.ic("back")+T1(UI.po72Back)):"")+
+      (this.notAcc(a)?this.pill("na",T1(UI.po72NotAcc)):c==="new"&&!a.back&&a.acceptBy?this.pill("gr",T1(UI.po72AccBy).replace("{d}",this.dS(a.acceptBy))):"")+
+      (a.kind==="direct"?"":this.pill("gr",T1(UI.po72Council)));
+    return `<div class="po72c${a.back?" back":""}${u?" unr":""}" data-po72c="${esc(a.id)}"${m.length&&!this.phone()?' draggable="true"':""} tabindex="0">
+      <div class="po72t">${imp?`<span class="po72i i${imp}" title="${T1(imp===2?UI.po72Imp2:UI.po72Imp1)}">${imp===2?"!!":"!"}</span>`:""}<div class="po72tt">${esc(a.title||"")}</div></div>
+      ${a.back&&a.backWhy?`<div class="po72why">${esc(a.backWhy)}</div>`:""}${pl?`<div class="po72pl">${pl}</div>`:""}
+      <div class="po72f">${mine?`<span class="po72nm">${T1(UI.po72From)} ${esc(accName(a.from))}</span>`:`${this.ava(this.exOf(a))}<span class="po72nm">${esc(this.first(this.exOf(a)))}</span>`}<span class="po72sp"></span>
+        ${a.rate?this.stars(a.rate):""}${nf?`<span class="po72m">${this.ic("clip")}${nf}</span>`:""}${nc?`<span class="po72m${u?" unr":""}">${this.ic("chat")}${u?"+"+u:nc}</span>`:""}
+        ${a.deadline?`<span class="po72m${late?" bad":soon?" warn":""}">${this.ic("cal")}${this.dS(a.deadline)}${soon?" · "+T1(a.deadline===todayS()?UI.po72Today:UI.po72Tomorrow):""}</span>`:""}</div>
+      ${m.length?`<div class="po72a">${m.map((x,i)=>`<button type="button" class="btn ${i?"ghost":"pri"}" data-po72mv="${x[0]}" data-id="${esc(a.id)}">${T1(UI[x[1]])}</button>`).join("")}</div>`:""}</div>`;},
+  stars(n){return `<span class="po72rt" title="${n} / 5">${[1,2,3,4,5].map(i=>`<i class="${i<=n?"on":""}">${this.ic("star")}</i>`).join("")}</span>`;},
+  /* вкладка телефона: выбранная, а пока не выбрана — первая непустая */
+  curTab(L){if(this.tab)return this.tab;const f=PO72_COLS.find(c=>L.some(a=>this.col(a)===c[0]&&(c[0]!=="accepted"||this.fresh(a))));return this.tab=f?f[0]:"new";},
+  tabsHtml(){const L=this.list(),cur=this.curTab(L);
+    return `<div class="po72tabs" id="po72tabs" role="tablist">${PO72_COLS.map(([st,k])=>{const n=L.filter(a=>this.col(a)===st&&(st!=="accepted"||this.arch||this.fresh(a))).length;
+      return `<button type="button" role="tab" aria-selected="${cur===st}" class="c-${st}${cur===st?" on":""}" data-po72tab="${st}"><i></i>${T1(UI[k])} <b>${n}</b></button>`;}).join("")}</div>`;},
+  boardHtml(){const L=this.list(),cur=this.curTab(L);
+    return `<div class="po72b" id="po72b">${PO72_COLS.map(([st,k])=>{let l=this.sort(L.filter(a=>this.col(a)===st)),more="";
+      if(st==="accepted"){const old=l.filter(a=>!this.fresh(a)).length;l.sort((a,b)=>this.doneAt(b).localeCompare(this.doneAt(a)));
+        if(!this.arch)l=l.filter(a=>this.fresh(a));
+        if(old)more=`<button type="button" class="po72more" data-po72arch="1">${this.arch?T1(UI.po72ArchHide):T1(UI.po72Arch).replace("{n}",old)}</button>`;}
+      const n=l.length,mini=!n&&!more;
+      return `<div class="po72col c-${st}${mini?" mini":""}${cur===st?" cur":""}" data-po72col="${st}"><div class="po72h"><span>${T1(UI[k])}</span><em>${n}</em>${st==="accepted"?`<small>${T1(UI.po72Week)}</small>`:""}</div>
+        ${l.map(a=>this.card(a)).join("")||(mini?"":`<div class="po72e">${T1(UI.po72Empty)}</div>`)}${more}</div>`;}).join("")}</div>`;},
+  toolHtml(){const B=this.all(),me=this.me();
+    const emps=[...new Set(B.filter(a=>this.col(a)!=="accepted").map(a=>this.exOf(a)).filter(e=>e&&e!==me.emp&&e!==me.login))];
+    return `<div class="po72tb"><label class="po72s">${this.ic("search")}<input id="po72q" placeholder="${T1(UI.po72Search)}" aria-label="${T1(UI.po72Search)}" value="${esc(this.q)}"></label>
+      ${emps.length>1?`<div class="po72avs">${emps.map(e=>{const l=B.filter(a=>this.exOf(a)===e&&this.col(a)!=="accepted"),bad=l.some(a=>this.late(a));
+        return `<button type="button" class="po72ab${this.emp===e?" on":""}" data-po72emp="${esc(e)}" title="${esc(dispName(e))}: ${T1(UI.po72Emp).replace("{n}",l.length)}" aria-pressed="${this.emp===e}">${this.ava(e)}<span class="k${bad?" bad":""}">${l.length}</span><span class="nm">${esc(this.first(e))}</span></button>`;}).join("")}</div>`:""}
+      <div class="po72fs">${Object.keys(this.FL).map(k=>{const n=B.filter(this.FL[k][1]).length;return `<button type="button" class="${k}${this.flt===k?" on":""}" data-po72f="${k}" aria-pressed="${this.flt===k}">${T1(UI[this.FL[k][0]])}${k==="all"?"":`<b class="${n?"":"z"}">${n}</b>`}</button>`;}).join("")}</div>
+      <button type="button" class="po72tg${this.urg?" on":""}" data-po72urg="1" aria-pressed="${this.urg}"><i>!!</i>${T1(UI.po72Urg)}</button><span class="po72sp"></span>
+      ${Org21.subs().length?`<button type="button" class="btn pri" data-po72new="">${this.ic("plus")}${T1(UI.po72Add)}</button>`:""}</div>`;},
+  html(){return `<div class="po72" id="po72">${this.toolHtml()}${this.tabsHtml()}${this.boardHtml()}</div>`;},
+  /* перерисовать только доску и счётчики отбора — поле поиска остаётся на месте */
+  paint(){const b=document.getElementById("po72b");if(!b)return;const sl=b.scrollLeft;b.outerHTML=this.boardHtml();const tb=document.getElementById("po72tabs");if(tb)tb.outerHTML=this.tabsHtml();const nb=document.getElementById("po72b");if(nb)nb.scrollLeft=sl;},
+  repaintAll(){const r=document.getElementById("po72");if(!r)return;const b=document.getElementById("po72b"),sl=b?b.scrollLeft:0;r.outerHTML=this.html();const nb=document.getElementById("po72b");if(nb)nb.scrollLeft=sl;},
+  async move(id,st){const a=S.assign[id];if(!a)return;const m=this.moves(a).find(x=>x[0]===st);if(!m)return;
+    if(m[2]==="report"||m[2]==="accept"||m[2]==="return"){this.openM({k:m[2],id,r:0});return;}
+    if(await this.act(id,m[2])){if(this.M&&this.M.k==="detail"&&this.M.id===id)this.renderM();this.refresh();}},
+
+  /* ── окна: поручение, выдача, отчёт, возврат, принятие ── */
+  ov(){let o=document.getElementById("po72ov");if(!o){o=document.createElement("div");o.id="po72ov";o.className="po72ov";document.body.appendChild(o);}return o;},
+  openM(m){this.M=m;this.att={files:[],voices:[]};this.renderM();},
+  closeM(){this.M=null;this.renderM();this.refresh();},
+  open(id){if(!S.assign[id])return;this.openM({k:"detail",id});},
+  create(to){if(!Org21.subs().length){toast(T1(UI.po72Nobody));return;}this.openM({k:"new",to:to||null});},
+  /* живое обновление, пока открыто окно: карточку поручения перерисовываем, формы с набранным текстом не трогаем */
+  liveM(){const M=this.M;if(!M)return;if(M.id&&!S.assign[M.id]){this.M=null;this.renderM();return;}
+    if(M.k!=="detail")return;const i=document.getElementById("po72cm"),v=i?i.value:"",f=i&&document.activeElement===i;this.renderM();
+    const n=document.getElementById("po72cm");if(n){n.value=v;if(f)n.focus();}},
+  attChip(x,voice,i){return voice
+    ?`<span class="po72ch"><button type="button" data-po72play="${esc(x.id)}">${this.ic(typeof Play30!=="undefined"&&Play30.cur&&Play30.cur.id===x.id?"x":"play")}${this.ic("mic")}${typeof NT30!=="undefined"?NT30.mmss(x.dur):Math.round(x.dur||0)+"s"}</button>${i!=null?`<button type="button" class="rm" data-po72rm="v${i}" aria-label="${T1(UI.po72Remove)}">${this.ic("x")}</button>`:""}</span>`
+    :`<span class="po72ch"><button type="button" data-po72file="${esc(x.id)}">${this.ic("clip")}${esc(x.name||"файл")}</button>${i!=null?`<button type="button" class="rm" data-po72rm="f${i}" aria-label="${T1(UI.po72Remove)}">${this.ic("x")}</button>`:""}</span>`;},
+  attList(files,voices,own){return (files||[]).map((x,i)=>this.attChip(x,false,own?i:null)).join("")+(voices||[]).map((x,i)=>this.attChip(x,true,own?i:null)).join("");},
+  paintAtt(){const e=document.getElementById("po72att");if(e)e.innerHTML=this.attList(this.att.files,this.att.voices,true);},
+  attBtns(){return `<div class="po72ab2"><button type="button" class="btn" data-po72up="file">${this.ic("clip")}${T1(UI.po72File)}</button><button type="button" class="btn" data-po72up="voice">${this.ic("mic")}${T1(UI.po72Voice)}</button></div><div class="po72al" id="po72att"></div>`;},
+  attArgs(){return {files:this.att.files.map(f=>({id:f.id})),voices:this.att.voices.map(v=>({id:v.id,dur:v.dur,wave:v.wave}))};},
+  findFile(id){const a=this.M&&this.M.id?S.assign[this.M.id]:null;const pools=[this.att.files];
+    if(a){pools.push(a.files||[]);(a.reports||[]).forEach(r=>pools.push(r.files||[]));(a.comments||[]).forEach(c=>pools.push(c.files||[]));}
+    for(const p of pools){const f=p.find(x=>x&&x.id===id);if(f)return f;}return null;},
+  head(t){return `<div class="po72mh"><h3>${t}</h3><button type="button" class="po72x" data-po72close="1" aria-label="${T1(UI.po72Close)}">${this.ic("x")}</button></div>`;},
+  formHtml(a){const subs=Org21.subs(),cur=a?this.exOf(a):(this.M.to&&subs.includes(this.M.to)?this.M.to:subs[0]);
+    const opts=[...new Set([cur,...subs])].filter(Boolean).map(e=>`<option value="${esc(e)}"${e===cur?" selected":""}>${esc(dispName(e))}${typeof roleOf25==="function"&&isPerson(e)?" — "+esc(roleOf25(e)):""}</option>`).join("");
+    const imp=a?(+a.imp||0):0,isNew=!a||this.col(a)==="new";
+    return this.head(T1(a?UI.po72EditT:UI.po72NewT))+`<div class="po72mb">
+      <div class="po72fd"><label for="po72fT">${T1(UI.po72Title)}</label><input class="fi" id="po72fT" maxlength="300" placeholder="${T1(UI.po72TitlePh)}" value="${esc(a?a.title||"":"")}"></div>
+      <div class="po72fd"><label for="po72fD">${T1(UI.po72Desc)}</label><textarea class="fi" id="po72fD" maxlength="5000" placeholder="${T1(UI.po72DescPh)}">${esc(a?a.desc||"":"")}</textarea></div>
+      <div class="po72g3"><div class="po72fd"><label for="po72fE">${T1(UI.po72To)}</label><select class="fi" id="po72fE">${opts}</select></div>
+        <div class="po72fd"><label for="po72fL">${T1(UI.po72Dl)}</label><input class="fi" id="po72fL" type="date" value="${esc(a?a.deadline||"":addDays(todayS(),3))}"></div>
+        ${isNew?`<div class="po72fd"><label for="po72fA">${T1(UI.po72AccByL)}</label><input class="fi" id="po72fA" type="date" value="${esc(a?a.acceptBy||todayS():todayS())}"></div>`:""}</div>
+      <div class="po72fd"><span class="po72lb">${T1(UI.po72Imp)}</span><div class="po72chs" id="po72fI">${[UI.po72Imp0,UI.po72Imp1,UI.po72Imp2].map((l,i)=>`<button type="button" class="${i===imp?"on":""}" data-po72imp="${i}">${T1(l)}${i?" "+(i===2?"!!":"!"):""}</button>`).join("")}</div></div>
+      ${a?"":`<span class="po72cap">${T1(UI.po72Att)}</span>${this.attBtns()}`}</div>
+      <div class="po72mf"><button type="button" class="btn" data-po72close="1">${T1(UI.po72Cancel)}</button><button type="button" class="btn pri" id="po72fOk">${T1(a?UI.po72Save:UI.po72Give)}</button></div>`;},
+  repBox(a,r){return `<div class="po72rep"><small>${esc(fmtDT(r.at))} · ${esc(accName(r.by))}</small><div class="tx">${esc(r.text||"")}</div>${(r.files||[]).length||(r.voices||[]).length?`<div class="po72al">${this.attList(r.files,r.voices)}</div>`:""}</div>`;},
+  detailHtml(a){const m=this.moves(a),c=this.col(a),me=this.me(),seen=a.seen&&typeof a.seen==="object"?(+a.seen[me.login]||0):(a.comments||[]).length,imp=+a.imp||0,cs=a.comments||[],rs=a.reports||[];
+    const k=PO72_COLS.find(x=>x[0]===c)[1],boss=this.isBoss(a);
+    return `<div class="po72mh c-${c}"><span class="po72p st">${T1(UI[k])}</span>${imp?`<span class="po72i i${imp}">${imp===2?"!! "+T1(UI.po72Imp2):"! "+T1(UI.po72Imp1)}</span>`:""}
+        ${this.late(a)?this.pill("late",this.ic("clock")+T1(UI.po72LateN).replace("{n}",this.lateDays(a))):""}${this.notAcc(a)?this.pill("na",T1(UI.po72NotAcc)):""}${a.lateAccept?this.pill("na",T1(UI.po72LateAcc)):""}${a.kind==="direct"?"":this.pill("gr",T1(UI.po72Council))}
+        <span class="po72sp"></span>${boss?`<button type="button" class="btn ghost sm" data-po72edit="1">${T1(UI.po72Edit)}</button><button type="button" class="btn ghost sm po72del" data-po72del="1">${T1(UI.po72Del)}</button>`:""}
+        <button type="button" class="po72x" data-po72close="1" aria-label="${T1(UI.po72Close)}">${this.ic("x")}</button></div>
+      <div class="po72mb"><h3 class="po72dt">${esc(a.title||"")}</h3>
+        <div class="po72meta"><div>${T1(UI.po72To)}<b>${esc(dispName(this.exOf(a)))}</b></div><div>${T1(UI.po72Giver)}<b>${esc(accName(a.from))}</b></div><div>${T1(UI.po72Dl)}<b>${a.deadline?esc(fmtD(a.deadline.slice(0,10))):"—"}</b></div>${a.acceptBy?`<div>${T1(UI.po72AccByL)}<b>${esc(fmtD(a.acceptBy))}</b></div>`:""}</div>
+        ${a.back?`<div class="po72bb"><b>${T1(UI.po72BackBox)}</b> ${esc(a.backWhy||"")}</div>`:""}
+        <span class="po72cap">${T1(UI.po72Desc)}</span><div class="po72ds">${a.desc?esc(a.desc):"—"}</div>
+        ${(a.files||[]).length||(a.voices||[]).length?`<span class="po72cap">${T1(UI.po72Files)}</span><div class="po72al">${this.attList(a.files,a.voices)}</div>`:""}
+        ${rs.length?`<span class="po72cap">${T1(UI.po72Reports)} · ${rs.length}${a.backN?" · "+T1(UI.po72BackN).replace("{n}",a.backN):""}</span>${rs.map(r=>this.repBox(a,r)).join("")}`:""}
+        ${a.rate?`<span class="po72cap">${T1(UI.po72RateBy)}</span><div class="po72rb">${this.stars(a.rate)}<b>${a.rate} — ${T1(UI["po72R"+a.rate])}</b>${a.rateNote?`<span>${esc(a.rateNote)}</span>`:""}</div>`:""}
+        <span class="po72cap">${T1(UI.po72Comments)} · ${cs.length}</span>
+        <div class="po72cm">${cs.map((x,i)=>{const nw=i>=seen&&x.by!==me.login;return `<div class="po72bu${x.by===me.login?" me":""}${nw?" newc":""}"><small>${esc(accName(x.by))} · ${esc(fmtDT(x.at))}${nw?`<u>${T1(UI.po72NewCm)}</u>`:""}</small>${x.text?`<div class="tx">${esc(x.text)}</div>`:""}${(x.files||[]).length||(x.voices||[]).length?`<div class="po72al">${this.attList(x.files,x.voices)}</div>`:""}</div>`;}).join("")||`<div class="po72hint">${T1(UI.po72NoCm)}</div>`}</div>
+        <div class="po72al" id="po72att">${this.attList(this.att.files,this.att.voices,true)}</div>
+        <div class="po72cp"><input class="fi" id="po72cm" maxlength="2000" placeholder="${T1(UI.po72CmPh)}" aria-label="${T1(UI.po72CmPh)}"><button type="button" class="po72ib" data-po72up="file" title="${T1(UI.po72File)}">${this.ic("clip")}</button><button type="button" class="po72ib" data-po72up="voice" title="${T1(UI.po72Voice)}">${this.ic("mic")}</button><button type="button" class="po72ib pri" id="po72cOk" title="${T1(UI.po72Send)}">${this.ic("send")}</button></div>
+        ${(a.history||[]).length?`<details class="po72hs"><summary>${T1(UI.po72History)} · ${a.history.length}</summary>${a.history.slice().reverse().map(h=>`<div>${esc(fmtDT(h.at))} · ${esc(accName(h.by))} — ${esc(h.what||"")}</div>`).join("")}</details>`:""}</div>
+      ${m.length?`<div class="po72mf c-${c}">${m.slice().reverse().map((x,i,r)=>`<button type="button" class="btn ${i===r.length-1?"pri":""}" data-po72mv="${x[0]}" data-id="${esc(a.id)}">${T1(UI[x[1]])}</button>`).join("")}</div>`:""}`;},
+  renderM(){const ov=this.ov(),M=this.M;ov.classList.toggle("open",!!M);if(!M){ov.innerHTML="";return;}
+    const a=M.id?S.assign[M.id]:null;if(M.id&&!a){this.M=null;ov.classList.remove("open");ov.innerHTML="";return;}
+    let h="";
+    if(M.k==="new")h=this.formHtml(null);
+    else if(M.k==="edit")h=this.formHtml(a);
+    else if(M.k==="report")h=this.head(T1(UI.po72RepT))+`<div class="po72mb"><div class="po72hint">«${esc(a.title||"")}»</div>
+        <div class="po72fd"><label for="po72rT">${T1(UI.po72RepL)}</label><textarea class="fi" id="po72rT" maxlength="5000" placeholder="${T1(UI.po72RepPh)}"></textarea><div class="po72hint">${T1(UI.po72RepHint)}</div></div>${this.attBtns()}</div>
+      <div class="po72mf"><button type="button" class="btn" data-po72close="1">${T1(UI.po72Cancel)}</button><button type="button" class="btn pri" id="po72rOk" disabled>${T1(UI.po72RepOk)}</button></div>`;
+    else if(M.k==="return")h=this.head(T1(UI.po72RetT))+`<div class="po72mb"><div class="po72hint">«${esc(a.title||"")}». ${T1(UI.po72RetNote)}</div>
+        <div class="po72fd"><label for="po72rT">${T1(UI.po72RetL)}</label><textarea class="fi" id="po72rT" maxlength="1000" placeholder="${T1(UI.po72RetPh)}"></textarea></div></div>
+      <div class="po72mf"><button type="button" class="btn" data-po72close="1">${T1(UI.po72Cancel)}</button><button type="button" class="btn pri" id="po72tOk" disabled>${T1(UI.po72Return)}</button></div>`;
+    else if(M.k==="accept"){const r=(a.reports||[])[(a.reports||[]).length-1];
+      h=this.head(T1(UI.po72AccT))+`<div class="po72mb"><div class="po72hint">«${esc(a.title||"")}» · ${esc(dispName(this.exOf(a)))}</div>${r?this.repBox(a,r):""}
+        <span class="po72cap">${T1(UI.po72Rate)}</span><div class="po72st" id="po72st" role="radiogroup" aria-label="${T1(UI.po72Rate)}"></div>
+        <div class="po72fd"><label for="po72aT">${T1(UI.po72RateNote)}</label><input class="fi" id="po72aT" maxlength="1000" placeholder="${T1(UI.po72RateNotePh)}"></div></div>
+      <div class="po72mf"><button type="button" class="btn" data-po72close="1">${T1(UI.po72Cancel)}</button><button type="button" class="btn pri" id="po72aOk" disabled>${T1(UI.po72AccOk)}</button></div>`;}
+    else h=this.detailHtml(a);
+    ov.innerHTML=`<div class="po72dl" role="dialog" aria-modal="true">${h}</div>`;
+    if(M.k==="accept")this.paintStars();
+    if(M.k==="new"||M.k==="report"||M.k==="return"||M.k==="edit"){this.paintAtt();const f=ov.querySelector("#po72fT,#po72rT");if(f)try{f.focus();}catch(e){}}
+    /* открыли поручение — комментарии прочитаны */
+    if(M.k==="detail"&&this.unread(a)>0)this.act(a.id,"read").then(d=>{if(d)try{Poruch21.refresh();}catch(e){}});},
+  paintStars(){const e=document.getElementById("po72st");if(!e||!this.M)return;const r=this.M.r||0;
+    e.innerHTML=[1,2,3,4,5].map(i=>`<button type="button" class="${i<=r?"on":""}" data-po72star="${i}" role="radio" aria-checked="${r===i}" aria-label="${i} / 5">${this.ic("star")}</button>`).join("")+`<span>${r?r+" — "+T1(UI["po72R"+r]):T1(UI.po72RateNo)}</span>`;
+    const b=document.getElementById("po72aOk");if(b)b.disabled=!r;},
+  async submitForm(){const M=this.M,a=M.id?S.assign[M.id]:null,g=id=>{const e=document.getElementById(id);return e?e.value:null;};
+    const title=String(g("po72fT")||"").trim();if(!title){document.getElementById("po72fT").focus();return;}
+    const impEl=document.querySelector("#po72fI .on"),args={title,desc:String(g("po72fD")||"").trim(),to:g("po72fE"),deadline:g("po72fL"),imp:impEl?+impEl.dataset.po72imp:0};
+    if(g("po72fA")!==null)args.acceptBy=g("po72fA");
+    if(!Org21.canGive(args.to)&&!(a&&args.to===this.exOf(a))){toast(T1("Этому сотруднику вы поручение дать не можете||您不能向该员工下达指令"));return;}
+    if(!a){const d=await this.act("","create",Object.assign(args,this.attArgs()));if(!d)return;
+      try{audit(`Поручение → ${dispName(d.to)}: «${String(d.title).slice(0,50)}»`);}catch(e){}toast(T1(UI.saved));this.closeM();return;}
+    const ch={};["title","desc","deadline","imp","acceptBy"].forEach(k=>{if(args[k]!==undefined&&String(args[k])!==String(a[k]===undefined?(k==="imp"?0:""):a[k]))ch[k]=args[k];});
+    if(args.to&&args.to!==this.exOf(a))ch.to=args.to;
+    if(!Object.keys(ch).length){this.openM({k:"detail",id:a.id});return;}
+    const d=await this.act(a.id,"edit",ch);if(!d)return;try{audit(`Изменено поручение: ${dispName(d.to)} — «${String(d.title).slice(0,40)}»`);}catch(e){}
+    toast(T1(UI.saved));this.openM({k:"detail",id:a.id});this.refresh();},
+  async del(){const a=this.M&&S.assign[this.M.id];if(!a)return;if(!await Dlg.confirm(T1(UI.po72Del),T1(UI.po72DelQ),true))return;
+    const d=await this.act(a.id,"delete");if(!d)return;(d.files||[]).forEach(f=>{try{NT30.dropFile(f);}catch(e){}});
+    try{audit(`Удалено поручение: ${dispName(this.exOf(a))} — «${String(a.title).slice(0,40)}»`);}catch(e){}this.closeM();},
+  upload(kind){if(kind==="voice"){if(typeof Rec30==="undefined"){toast(T1(UI.cm39NoMic||"Запись голоса недоступна||无法录音"));return;}Rec30.start({po72:1});return;}
+    Files.upload(f=>{if(!this.M)return;this.att.files.push({id:f.id,name:f.name,type:f.type,size:f.size});this.paintAtt();});},
+
+  /* ── нажатия (обработчики общие на документ: окно и доска перерисовываются целиком) ── */
+  async click(e){const t=e.target;if(!t||!t.closest)return;
+    if(this.noClick){this.noClick=false;return;}
+    if(t.id==="po72ov"){this.closeM();return;}
+    const b=t.closest("button"),inMine=t.closest("#po72,#po72ov");if(!inMine)return;
+    if(!b){const c=t.closest("[data-po72c]");if(c)this.open(c.dataset.po72c);return;}
+    const d=b.dataset;
+    if(d.po72close){this.closeM();return;}
+    if(d.po72mv){e.stopPropagation();this.move(d.id,d.po72mv);return;}
+    if(d.po72new!==undefined){this.create(d.po72new||null);return;}
+    if(d.po72f){this.flt=d.po72f;this.repaintAll();return;}
+    if(d.po72urg){this.urg=!this.urg;this.repaintAll();return;}
+    if(d.po72emp){this.emp=this.emp===d.po72emp?null:d.po72emp;this.repaintAll();return;}
+    if(d.po72arch){this.arch=!this.arch;this.paint();return;}
+    if(d.po72tab){this.tab=d.po72tab;this.paint();return;}
+    if(d.po72up){this.upload(d.po72up);return;}
+    if(d.po72rm){const i=+d.po72rm.slice(1);(d.po72rm[0]==="v"?this.att.voices:this.att.files).splice(i,1);this.paintAtt();return;}
+    if(d.po72file){const f=this.findFile(d.po72file);if(f)Files.open(f);return;}
+    if(d.po72play){if(typeof Play30!=="undefined")Play30.toggle(d.po72play);return;}
+    if(d.po72imp){b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));return;}
+    if(d.po72star){this.M.r=+d.po72star;this.paintStars();return;}
+    if(d.po72edit){this.openM({k:"edit",id:this.M.id});return;}
+    if(d.po72del){this.del();return;}
+    const M=this.M,a=M&&M.id?S.assign[M.id]:null,val=id=>String((document.getElementById(id)||{}).value||"").trim();
+    if(b.id==="po72fOk"){this.submitForm();return;}
+    if(b.id==="po72rOk"&&a){if(await this.act(a.id,"report",Object.assign({text:val("po72rT")},this.attArgs())))this.closeM();return;}
+    if(b.id==="po72tOk"&&a){if(await this.act(a.id,"return",{text:val("po72rT")}))this.closeM();return;}
+    if(b.id==="po72aOk"&&a){const d2_=await this.act(a.id,"accept",{rate:M.r,note:val("po72aT")});if(!d2_)return;
+      try{audit(`Принят отчёт по поручению: ${dispName(this.exOf(a))} — «${String(a.title).slice(0,40)}» · оценка ${M.r}`);}catch(er){}this.closeM();return;}
+    if(b.id==="po72cOk"&&a){const tx=val("po72cm");if(!tx&&!this.att.files.length&&!this.att.voices.length){const i=document.getElementById("po72cm");if(i)i.focus();return;}
+      if(await this.act(a.id,"comment",Object.assign({text:tx},this.attArgs()))){this.att={files:[],voices:[]};this.renderM();const i=document.getElementById("po72cm");if(i)i.focus();try{Poruch21.refresh();}catch(er){}}return;}}
+};
+window.Po72=Po72;
+document.addEventListener("click",e=>{try{Po72.click(e);}catch(er){console.warn("po72",er);}});
+document.addEventListener("input",e=>{const t=e.target;if(!t||!t.id)return;
+  if(t.id==="po72q"){Po72.q=t.value;Po72.paint();}
+  if(t.id==="po72rT"){const b=document.getElementById("po72rOk")||document.getElementById("po72tOk");if(b)b.disabled=!t.value.trim();}});
+document.addEventListener("keydown",e=>{const t=e.target;
+  if(e.key==="Escape"&&Po72.M&&!document.querySelector("#ovD.open")){e.stopPropagation();Po72.closeM();return;}
+  if(e.key==="Enter"&&t&&t.id==="po72cm"){e.preventDefault();const b=document.getElementById("po72cOk");if(b)b.click();return;}
+  if(e.key==="Enter"&&t&&t.dataset&&t.dataset.po72c)Po72.open(t.dataset.po72c);},true);
+/* перетаскивание карточек мышью: колонки, куда можно, подсвечиваются */
+document.addEventListener("dragstart",e=>{const c=e.target&&e.target.closest&&e.target.closest("[data-po72c]");if(!c)return;Po72.dragId=c.dataset.po72c;c.classList.add("drag");
+  try{e.dataTransfer.setData("text/plain",Po72.dragId);e.dataTransfer.effectAllowed="move";}catch(er){}
+  const a=S.assign[Po72.dragId],ok=a?Po72.moves(a).map(m=>m[0]):[];document.querySelectorAll("[data-po72col]").forEach(x=>x.classList.toggle("can",ok.includes(x.dataset.po72col)));});
+document.addEventListener("dragend",()=>{Po72.dragId=null;document.querySelectorAll("[data-po72col],[data-po72c]").forEach(x=>x.classList.remove("can","over","drag"));});
+document.addEventListener("dragover",e=>{if(!Po72.dragId)return;const c=e.target&&e.target.closest&&e.target.closest("[data-po72col].can");
+  document.querySelectorAll("[data-po72col].over").forEach(x=>{if(x!==c)x.classList.remove("over");});if(c){e.preventDefault();c.classList.add("over");}});
+document.addEventListener("drop",e=>{if(!Po72.dragId)return;const c=e.target&&e.target.closest&&e.target.closest("[data-po72col].can");if(c){e.preventDefault();Po72.move(Po72.dragId,c.dataset.po72col);}});
+/* прокрутка доски влево-вправо удержанием мыши на свободном месте */
+{let ds=null;
+  document.addEventListener("mousedown",e=>{const b=e.target&&e.target.closest&&e.target.closest("#po72b");if(!b||e.button||e.target.closest('[draggable="true"],button,input'))return;ds={b,x:e.pageX,l:b.scrollLeft,mv:false};});
+  document.addEventListener("mousemove",e=>{if(!ds)return;const dx=e.pageX-ds.x;if(Math.abs(dx)>4){ds.mv=true;ds.b.classList.add("grab");}if(ds.mv)ds.b.scrollLeft=ds.l-dx;});
+  document.addEventListener("mouseup",()=>{if(!ds)return;if(ds.mv){Po72.noClick=true;setTimeout(()=>{Po72.noClick=false;},60);}ds.b.classList.remove("grab");ds=null;});}
+
+/* ── подключение к прежним модулям (этот файл — последний в сборке) ── */
+/* «Принято» — в подписях прежних списков (карточка сотрудника, совет), даже если доска выключена */
+{const _stl72=Poruch21.stLabel.bind(Poruch21);Poruch21.stLabel=function(a){return a&&a.status==="taken"?T1(UI.po72Taken):_stl72(a);};
+  const _ac72=Assign.card.bind(Assign);Assign.card=function(a){const h=_ac72(a);return a&&a.status==="taken"?h.replace("</i>"+T1(UI.asAcc)+"</span>","</i>"+T1(UI.po72Taken)+"</span>"):h;};
+  if(typeof execProgress==="function"){execProgress=function(ag){const as=(ag.assignments||[]).map(i=>S.assign[i]).filter(Boolean);if(!as.length)return null;
+    const w={new:0,taken:.2,progress:.4,reported:.8,accepted:1};return {pct:Math.round(as.reduce((s,a)=>s+(w[a.status]||0),0)/as.length*100),n:as.length,done:as.filter(a=>a.status==="accepted").length};};}}
+{const _html72=Poruch21.html.bind(Poruch21);Poruch21.html=function(){Po72.ensure();return Po72.on()?Po72.html():_html72();};
+  /* цифра на иконке (решение владельца): исполнителю — только «Новое», руководителю — только «На проверке» */
+  const _bd72=Poruch21.badge.bind(Poruch21);Poruch21.badge=function(){Po72.ensure();if(!Po72.on())return _bd72();
+    return Po72.all().filter(a=>{const c=Po72.col(a);return (c==="new"&&Po72.isEx(a))||(c==="reported"&&Po72.isBoss(a)&&!Po72.isEx(a));}).length;};
+  const _open72=Assign.open.bind(Assign);Assign.open=function(id){if(Po72.on()&&S.assign[id]&&Po72.col(S.assign[id])){Po72.open(id);return;}return _open72(id);};
+  const _cl72=Assign.close.bind(Assign);Assign.close=function(){if(Po72.M&&Po72.M.k==="detail")Po72.closeM();return _cl72();};
+  const _cr72=Dir21.create.bind(Dir21);Dir21.create=function(to){if(Po72.on()){Po72.create(to);return;}return _cr72(to);};
+  /* каждое открытие окна — вкладка телефона выбирается заново (первая непустая) */
+  const _no72=Notif.open.bind(Notif);Notif.open=function(tab,peer){if((tab||"assign")==="assign")Po72.tab=null;return _no72(tab,peer);};
+  /* окно «Поручения» шире: пять колонок; место прокрутки доски сохраняется при живых обновлениях */
+  const _nr72=Notif.render.bind(Notif);Notif.render=function(){const b=document.getElementById("po72b"),sl=b?b.scrollLeft:0,q=document.activeElement&&document.activeElement.id==="po72q";
+    _nr72();const md=document.getElementById("mdN");if(md)md.classList.toggle("po72w",this.tab==="assign"&&Po72.on()&&!isClient());
+    const nb=document.getElementById("po72b");if(nb)nb.scrollLeft=sl;if(q){const i=document.getElementById("po72q");if(i){i.focus();try{i.setSelectionRange(i.value.length,i.value.length);}catch(e){}}}};}
+/* голосовое в поручении: запись тем же способом, что в заметках (Rec30), попадает во вложения открытого окна */
+if(typeof NT30!=="undefined"&&NT30.voiceDone){const _vd72=NT30.voiceDone.bind(NT30);
+  NT30.voiceDone=async function(target,file,dur,wave){if(!target||!target.po72)return _vd72(target,file,dur,wave);
+    const meta=await Rec30.upload(file);if(!meta||!Po72.M)return;Po72.att.voices.push({id:meta.id,dur:Math.round(dur*10)/10,wave});Po72.paintAtt();};}
+
+/* узбекский (латиница): ключ — русская надпись; помощь и «Что нового» — тоже здесь */
+window.UZ21=Object.assign(window.UZ21||{},{"Новое":"Yangi",
+  "Принято":"Qabul qilindi",
+  "В работе":"Ishda",
+  "На проверке":"Tekshiruvda",
+  "Сделано":"Bajarildi",
+  "Поручение":"Topshiriq",
+  "Поиск по поручениям":"Topshiriqlar boʻyicha qidiruv",
+  "Все":"Hammasi",
+  "Просрочено":"Muddati oʻtgan",
+  "Срок сегодня–завтра":"Muddat bugun–ertaga",
+  "Новые комментарии":"Yangi izohlar",
+  "Срочные":"Shoshilinch",
+  "Здесь пусто":"Bu yerda boʻsh",
+  "за 7 дней":"7 kun ichida",
+  "Архив · ещё {n}":"Arxiv · yana {n}",
+  "Скрыть архив":"Arxivni yashirish",
+  "Просрочено {n} дн.":"{n} kun kechikdi",
+  "Возвращено":"Qaytarildi",
+  "Не принято вовремя":"Oʻz vaqtida qabul qilinmadi",
+  "Принять до {d}":"{d} gacha qabul qilish",
+  "сегодня":"bugun",
+  "завтра":"ertaga",
+  "от":"kimdan:",
+  "Совет":"Kengash",
+  "Принять":"Qabul qilish",
+  "Начать работу":"Ishni boshlash",
+  "Сдать отчёт":"Hisobot topshirish",
+  "В «Принято»":"«Qabul qilindi»ga",
+  "Принять отчёт":"Hisobotni qabul qilish",
+  "Вернуть":"Qaytarish",
+  "Новое поручение":"Yangi topshiriq",
+  "Название":"Nomi",
+  "Что должно быть на выходе":"Natijada nima boʻlishi kerak",
+  "Описание":"Tavsif",
+  "Подробности, на что обратить внимание, в каком виде сдать":"Tafsilotlar, nimaga eʼtibor berish, qanday koʻrinishda topshirish",
+  "Исполнитель":"Ijrochi",
+  "Срок":"Muddat",
+  "Принять до":"Qabul qilish muddati",
+  "Важность":"Muhimlik",
+  "Обычное":"Oddiy",
+  "Важное":"Muhim",
+  "Срочное":"Shoshilinch",
+  "Вложения":"Ilovalar",
+  "Файл или фото":"Fayl yoki rasm",
+  "Голосовое":"Ovozli xabar",
+  "Поручить":"Topshirish",
+  "Отмена":"Bekor qilish",
+  "Сохранить":"Saqlash",
+  "Что сделано — обязательно":"Nima bajarildi — majburiy",
+  "Напишите коротко результат":"Natijani qisqacha yozing",
+  "Без текста отчёт не отправить. Файл, фото или голосовое — по желанию.":"Matnsiz hisobot yuborilmaydi. Fayl, rasm yoki ovozli xabar — ixtiyoriy.",
+  "Отправить на проверку":"Tekshiruvga yuborish",
+  "Вернуть на доработку":"Qayta ishlashga qaytarish",
+  "Поручение вернётся в «Новое» с красной отметкой. Исполнитель примет его заново.":"Topshiriq qizil belgi bilan «Yangi»ga qaytadi. Ijrochi uni qaytadan qabul qiladi.",
+  "Что доработать — обязательно":"Nimani qayta ishlash kerak — majburiy",
+  "Причина возврата":"Qaytarish sababi",
+  "Оценка — обязательно":"Baho — majburiy",
+  "поставьте оценку":"baho qoʻying",
+  "Комментарий к оценке":"Bahoga izoh",
+  "Что хорошо, что улучшить — исполнитель это увидит":"Nima yaxshi, nimani yaxshilash kerak — ijrochi buni koʻradi",
+  "Плохо":"Yomon",
+  "Слабо":"Sust",
+  "Нормально":"Oʻrtacha",
+  "Хорошо":"Yaxshi",
+  "Отлично":"Aʼlo",
+  "Оценка руководителя":"Rahbar bahosi",
+  "Поручил":"Topshirgan",
+  "Возвращено на доработку.":"Qayta ishlashga qaytarildi.",
+  "Отчёты":"Hisobotlar",
+  "Комментарии":"Izohlar",
+  "Пока никто не писал":"Hali hech kim yozmagan",
+  "Написать комментарий":"Izoh yozish",
+  "новое":"yangi",
+  "Отправить":"Yuborish",
+  "Изменить":"Oʻzgartirish",
+  "Удалить":"Oʻchirish",
+  "Поручение, его отчёты и комментарии будут удалены. Исполнитель получит уведомление.":"Topshiriq, uning hisobotlari va izohlari oʻchiriladi. Ijrochi xabar oladi.",
+  "История":"Tarix",
+  "Принято позже срока":"Muddatdan kech qabul qilindi",
+  "Возвратов: {n}":"Qaytarishlar: {n}",
+  "Сервер ещё не знает новые поручения — выполните миграцию 20261201000200_poruch_kanban.":"Server yangi topshiriqlarni hali bilmaydi — 20261201000200_poruch_kanban migratsiyasini bajaring.",
+  "Некому дать поручение":"Topshiriq beradigan xodim yoʻq",
+  "Изменить поручение":"Topshiriqni oʻzgartirish",
+  "Закрыть":"Yopish",
+  "Убрать":"Olib tashlash",
+  "в работе {n}":"ishda {n}",
+  "Примите поручение сегодня: «{title}»":"Topshiriqni bugun qabul qiling: «{title}»",
+  "Не принято вовремя: «{title}» — {who}":"Oʻz vaqtida qabul qilinmadi: «{title}» — {who}",
+  "Завтра срок поручения «{title}» ({d})":"«{title}» topshirigʻining muddati ertaga ({d})",
+  "Сегодня срок поручения «{title}»":"«{title}» topshirigʻining muddati bugun",
+  "Поручение «{title}» просрочено на {n} дн. — сдайте отчёт":"«{title}» topshirigʻi {n} kunga kechikdi — hisobot topshiring",
+  "Поручения даёт руководитель сотруднику по «Структуре». Кнопка «Поручения» вверху открывает доску из пяти колонок: «Новое» → «Принято» → «В работе» → «На проверке» → «Сделано». Карточку можно перетащить мышью или нажать кнопку на ней; на телефоне колонки — вкладками.":"Topshiriqlarni rahbar «Tuzilma» boʻyicha xodimga beradi. Yuqoridagi «Topshiriqlar» tugmasi besh ustunli doskani ochadi: «Yangi» → «Qabul qilindi» → «Ishda» → «Tekshiruvda» → «Bajarildi». Kartochkani sichqoncha bilan sudrash yoki undagi tugmani bosish mumkin; telefonda ustunlar yorliqlar koʻrinishida.",
+  "Исполнитель: «Принять» новое поручение в день выдачи (иначе появится отметка «Не принято вовремя»), «Начать работу», затем «Сдать отчёт» — текст отчёта обязателен, файл, фото или голосовое по желанию. Из «В работе» можно вернуть в «Принято». Возвращённое руководителем поручение снова стоит в «Новом» с красной отметкой и причиной — его нужно принять заново.":"Ijrochi: yangi topshiriqni berilgan kuni «Qabul qilish» (aks holda «Oʻz vaqtida qabul qilinmadi» belgisi paydo boʻladi), «Ishni boshlash», soʻng «Hisobot topshirish» — hisobot matni majburiy, fayl, rasm yoki ovozli xabar ixtiyoriy. «Ishda»dan «Qabul qilindi»ga qaytarish mumkin. Rahbar qaytargan topshiriq qizil belgi va sabab bilan yana «Yangi»da turadi — uni qaytadan qabul qilish kerak.",
+  "Нажатие на карточку открывает поручение: описание, вложения, отчёты, оценка, комментарии. Непрочитанные комментарии выделены фиолетовой рамкой и счётчиком. Число на кнопке «Поручения»: у исполнителя — новые поручения ему, у руководителя — отчёты на проверке. Напоминания приходят сами: за день до срока, в день срока и при просрочке — каждое рабочее утро.":"Kartochkani bosish topshiriqni ochadi: tavsif, ilovalar, hisobotlar, baho, izohlar. Oʻqilmagan izohlar binafsha hoshiya va hisoblagich bilan ajratilgan. «Topshiriqlar» tugmasidagi son: ijrochida — unga berilgan yangi topshiriqlar, rahbarda — tekshiruvdagi hisobotlar. Eslatmalar oʻzi keladi: muddatdan bir kun oldin, muddat kuni va kechikkanda — har ish kuni ertalab.",
+  "Руководитель (тот, кто дал поручение, или управляющий адвокат): «+ Поручение» — название, описание, исполнитель, срок, «принять до», важность (обычное, важное, срочное), вложения. «Принять отчёт» — с оценкой от 1 до 5 звёзд, без оценки принять нельзя; «Вернуть» — с причиной. В «Сделано» видны поручения за 7 дней, остальное — в архиве.":"Rahbar (topshiriq bergan kishi yoki boshqaruvchi advokat): «+ Topshiriq» — nomi, tavsif, ijrochi, muddat, «qabul qilish muddati», muhimlik (oddiy, muhim, shoshilinch), ilovalar. «Hisobotni qabul qilish» — 1 dan 5 gacha yulduzli baho bilan, bahosiz qabul qilib boʻlmaydi; «Qaytarish» — sabab bilan. «Bajarildi»da 7 kunlik topshiriqlar koʻrinadi, qolgani — arxivda.",
+  "Версия 3.6: поручения — доска":"3.6-versiya: topshiriqlar — doska",
+  "«Поручения» теперь — доска из пяти колонок: «Новое», «Принято», «В работе», «На проверке», «Сделано». Карточку можно перетащить или нажать кнопку на ней; пустые колонки сворачиваются; доску можно двигать, удерживая мышь.":"«Topshiriqlar» endi besh ustunli doska: «Yangi», «Qabul qilindi», «Ishda», «Tekshiruvda», «Bajarildi». Kartochkani sudrash yoki undagi tugmani bosish mumkin; boʻsh ustunlar torayadi; sichqonchani bosib turib doskani surish mumkin.",
+  "Новое поручение: название, описание, важность, «принять до», файл, фото или голосовое. В поручении — комментарии; непрочитанные выделены цветом.":"Yangi topshiriq: nomi, tavsif, muhimlik, «qabul qilish muddati», fayl, rasm yoki ovozli xabar. Topshiriqda — izohlar; oʻqilmaganlari rang bilan ajratilgan.",
+  "Отчёт без текста не отправить. Принимая отчёт, руководитель ставит оценку от 1 до 5; возврат — в «Новое» с причиной и красной отметкой.":"Matnsiz hisobot yuborilmaydi. Hisobotni qabul qilganda rahbar 1 dan 5 gacha baho qoʻyadi; qaytarish — sabab va qizil belgi bilan «Yangi»ga.",
+  "Напоминания приходят сами: «примите сегодня», за день до срока, в день срока, при просрочке — каждое рабочее утро; руководителю — «не принято вовремя».":"Eslatmalar oʻzi keladi: «bugun qabul qiling», muddatdan bir kun oldin, muddat kuni, kechikkanda — har ish kuni ertalab; rahbarga — «oʻz vaqtida qabul qilinmadi».",
+  "На телефоне колонки — вкладками, шаги — крупными кнопками.":"Telefonda ustunlar — yorliqlar, qadamlar — katta tugmalar."});
+(function(){const st=document.createElement("style");st.textContent=`
+:root{--po-new:#E5322D;--po-new-s:#FDE9E8;--po-new-t:#C3231F;--po-taken:#2F6FDB;--po-taken-s:#E7EFFC;--po-taken-t:#2459B5;--po-progress:#1F9D57;--po-progress-s:#E3F5EA;--po-progress-t:#177A43;
+  --po-reported:#F2B705;--po-reported-s:#FFF5D1;--po-reported-t:#8A6500;--po-accepted:#6B7686;--po-accepted-s:#ECEEF2;--po-accepted-t:#566070;--po-late:#7A1420;--po-unr:#7C3AED;--po-unr-s:#F0E9FE;--po-on-y:#3D2E00;
+  --po-sh:0 0 0 1px rgba(28,42,68,.05),0 1px 2px rgba(28,42,68,.06),0 4px 12px -4px rgba(28,42,68,.12);--po-shh:0 0 0 1px rgba(28,42,68,.07),0 10px 24px -8px rgba(28,42,68,.28)}
+:root[data-theme="dark"]{--po-new:#F0554F;--po-new-s:#3A2020;--po-new-t:#FF8A85;--po-taken:#5C92F0;--po-taken-s:#1E2B45;--po-taken-t:#8FB5F7;--po-progress:#3DB872;--po-progress-s:#1A3226;--po-progress-t:#6FD49A;
+  --po-reported:#F2C230;--po-reported-s:#39301A;--po-reported-t:#F5D36A;--po-accepted:#8B95A5;--po-accepted-s:#272C34;--po-accepted-t:#A9B2C0;--po-late:#B3293A;--po-unr:#A98BF5;--po-unr-s:#2C2445;
+  --po-sh:0 0 0 1px rgba(255,255,255,.05),0 4px 12px -4px rgba(0,0,0,.5);--po-shh:0 0 0 1px rgba(255,255,255,.09),0 10px 24px -8px rgba(0,0,0,.7)}
+.st.taken{background:var(--po-taken-s);color:var(--po-taken-t)}
+#mdN.po72w{width:min(1560px,100%)!important}
+.po72 svg,.po72ov svg{flex:none}
+.po72sp{flex:1}
+.po72tb{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin-bottom:14px}
+.po72tb>.btn{display:inline-flex;align-items:center;gap:6px}.po72tb>.btn svg{width:15px;height:15px}
+.po72s{display:flex;align-items:center;gap:8px;height:38px;padding:0 12px;border-radius:11px;background:var(--surface);box-shadow:var(--po-sh);flex:0 1 230px;min-width:160px;color:var(--ink-3)}
+.po72s svg{width:16px;height:16px}.po72s input{border:0;outline:0;background:none;width:100%;color:var(--ink);font:inherit}
+.po72avs{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.po72ab{position:relative;display:inline-flex;align-items:center;gap:7px;height:38px;border:0;background:none;border-radius:19px;padding:0 2px;font:inherit;font-weight:600;font-size:13px;color:var(--pri);cursor:pointer}
+.po72av{width:24px;height:24px;border-radius:50%;background:var(--pri-soft);color:var(--pri);display:inline-grid;place-items:center;font-size:10px;font-weight:700;flex:none;object-fit:cover}
+.po72ab .po72av{width:34px;height:34px;font-size:11.5px;box-shadow:var(--po-sh)}
+.po72ab .k{position:absolute;left:23px;top:-3px;min-width:16px;height:16px;padding:0 4px;border-radius:8px;background:var(--ink-2);color:var(--surface);font:700 10px/16px var(--font,inherit);text-align:center}
+.po72ab .k.bad{background:var(--po-late);color:#fff}.po72ab .nm{display:none}
+.po72ab.on{background:var(--pri-soft);padding-right:12px}.po72ab.on .po72av{outline:2px solid var(--pri);outline-offset:1px}.po72ab.on .nm{display:inline}
+.po72fs{display:inline-flex;background:var(--po-accepted-s);border-radius:11px;padding:3px;gap:2px;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.po72fs button{display:inline-flex;align-items:center;gap:6px;border:0;background:none;border-radius:8px;height:32px;padding:0 11px;font:inherit;font-weight:600;font-size:12.5px;color:var(--ink-2);white-space:nowrap;cursor:pointer}
+.po72fs button.on{background:var(--surface);color:var(--ink);box-shadow:var(--po-sh)}
+.po72fs b{min-width:18px;height:18px;padding:0 5px;border-radius:9px;font-size:11px;line-height:18px;font-weight:700;text-align:center;background:var(--line);color:var(--ink-2);font-variant-numeric:tabular-nums}
+.po72fs .late b{background:var(--po-late);color:#fff}.po72fs .unread b{background:var(--po-unr);color:#fff}.po72fs b.z{background:var(--line);color:var(--ink-3)}
+.po72tg{display:inline-flex;align-items:center;gap:6px;height:38px;border:0;border-radius:11px;padding:0 12px;background:var(--surface);box-shadow:var(--po-sh);font:inherit;font-weight:600;font-size:12.5px;color:var(--ink-2);cursor:pointer}
+.po72tg i{font-style:normal;font-weight:700;color:var(--po-new)}.po72tg.on{background:var(--po-new);color:#fff}.po72tg.on i{color:#fff}
+.po72b{display:flex;gap:12px;overflow-x:auto;padding:4px 2px 12px;cursor:grab;scrollbar-width:thin;align-items:stretch}
+.po72b.grab{cursor:grabbing;user-select:none}
+.po72col,.po72mh,.po72mf{--c:var(--po-accepted);--ct:var(--po-accepted-t);--con:#fff}
+.c-new{--c:var(--po-new);--ct:var(--po-new-t)}.c-taken{--c:var(--po-taken);--ct:var(--po-taken-t)}.c-progress{--c:var(--po-progress);--ct:var(--po-progress-t)}
+.c-reported{--c:var(--po-reported);--ct:var(--po-reported-t);--con:var(--po-on-y)}.c-accepted{--c:var(--po-accepted);--ct:var(--po-accepted-t)}
+.po72col{flex:1 0 262px;min-width:262px;border-radius:16px;padding:10px;min-height:340px;position:relative;background:color-mix(in srgb,var(--c) 7%,var(--surface2));box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 16%,transparent)}
+.po72col::before{content:"";position:absolute;left:14px;right:14px;top:0;height:4px;border-radius:0 0 4px 4px;background:var(--c)}
+.po72col.can{box-shadow:inset 0 0 0 2px var(--c)}.po72col.over{background:color-mix(in srgb,var(--c) 22%,var(--surface2))}
+.po72h{display:flex;align-items:center;gap:8px;padding:8px 6px 12px;font-family:"Montserrat","Manrope","Noto Sans SC",sans-serif;font-weight:700;font-size:13.5px}
+.po72h em{font-style:normal;min-width:24px;height:22px;padding:0 7px;border-radius:11px;background:var(--c);color:var(--con);font-size:12px;line-height:22px;text-align:center;font-variant-numeric:tabular-nums}
+.po72h small{margin-left:auto;font-weight:500;font-size:11.5px;color:var(--ink-3)}
+.po72col.mini{flex:0 0 54px;min-width:54px;padding:10px 6px}
+.po72col.mini .po72h{flex-direction:column;padding:8px 0;gap:10px}
+.po72col.mini .po72h span{writing-mode:vertical-rl;transform:rotate(180deg);color:var(--ink-3);white-space:nowrap}
+.po72col.mini .po72h em{background:none;color:var(--ink-3);box-shadow:inset 0 0 0 1.5px var(--line)}
+.po72col.mini .po72h small{display:none}.po72col.mini.can{flex-basis:150px}
+.po72c{position:relative;background:var(--surface);border-radius:13px;box-shadow:var(--po-sh);padding:12px 12px 11px;margin-bottom:9px;cursor:pointer;transition:box-shadow .15s,transform .15s}
+.po72c:hover{box-shadow:var(--po-shh);transform:translateY(-1px)}
+.po72c[draggable=true]{cursor:grab}.po72c.drag{opacity:.4}
+.po72c.back{box-shadow:var(--po-sh),inset -5px 0 0 var(--po-new)}.po72c.back:hover{box-shadow:var(--po-shh),inset -5px 0 0 var(--po-new)}
+.po72c.unr{outline:2px solid var(--po-unr);outline-offset:-1px}
+.po72t{display:flex;gap:8px;align-items:flex-start}
+.po72i{min-width:24px;height:22px;padding:0 6px;border-radius:7px;display:inline-grid;place-items:center;font-weight:700;font-size:12px;flex:none;white-space:nowrap}
+.po72i.i1{background:var(--po-reported-s);color:var(--po-reported-t)}.po72i.i2{background:var(--ink);color:var(--surface)}
+.po72tt{font-weight:600;font-size:13.5px;line-height:1.38;overflow-wrap:anywhere;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.po72why{font-size:12.5px;color:var(--po-new-t);margin-top:6px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.po72pl{display:flex;flex-wrap:wrap;gap:5px;margin-top:8px}
+.po72p{display:inline-flex;align-items:center;gap:4px;border-radius:999px;padding:2px 9px;font-size:11.5px;font-weight:600;white-space:nowrap;font-variant-numeric:tabular-nums}
+.po72p svg{width:12px;height:12px}
+.po72p.late{background:var(--po-late);color:#fff}.po72p.na{background:var(--po-reported-s);color:var(--po-reported-t)}.po72p.bk{background:var(--po-new-s);color:var(--po-new-t)}
+.po72p.gr{background:var(--po-accepted-s);color:var(--po-accepted-t)}.po72p.st{background:var(--c);color:var(--con)}
+.po72f{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:12px;color:var(--ink-3)}
+.po72nm{color:var(--ink-2);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.po72m{display:inline-flex;align-items:center;gap:3px;font-weight:600;font-variant-numeric:tabular-nums;white-space:nowrap}
+.po72m svg{width:14px;height:14px}
+.po72m.unr{background:var(--po-unr);color:#fff;border-radius:999px;padding:2px 8px 2px 6px}.po72m.bad{color:var(--po-late)}.po72m.warn{color:var(--po-reported-t)}
+:root[data-theme="dark"] .po72m.bad{color:var(--po-new-t)}
+.po72a{display:flex;gap:6px;margin-top:10px}
+.po72a .btn{flex:1;padding:6px 8px;font-size:12.5px;border-radius:9px;justify-content:center}
+.po72 .po72a .btn.pri{background:var(--c)!important;border-color:var(--c)!important;color:var(--con)!important;box-shadow:none}.po72a .btn.ghost{flex:0 1 auto}
+.po72more{display:block;width:100%;border:0;background:none;font:inherit;font-size:12.5px;font-weight:600;color:var(--ink-3);text-align:center;padding:6px 0 2px;cursor:pointer}
+.po72e{color:var(--ink-3);font-size:12.5px;padding:10px 6px}
+.po72rt{display:inline-flex;gap:1px}.po72rt i{display:grid;color:var(--line)}.po72rt i.on{color:var(--po-reported)}.po72rt svg{width:13px;height:13px;fill:currentColor}
+.po72ov{position:fixed;inset:0;z-index:157;background:var(--ov-bg,rgba(15,22,36,.5));display:none;align-items:flex-start;justify-content:center;padding:5vh 16px;overflow-y:auto}
+body.nb64on .po72ov{z-index:651}
+.po72ov.open{display:flex}
+.po72dl{width:100%;max-width:660px;background:var(--surface);color:var(--ink);border-radius:18px;box-shadow:0 0 0 1px rgba(28,42,68,.08),0 30px 70px -20px rgba(15,25,45,.5);overflow:hidden}
+.po72mh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:16px 18px 0}
+.po72mh h3{font-family:"Montserrat","Manrope","Noto Sans SC",sans-serif;font-weight:700;font-size:17px;margin:0;flex:1}
+.po72x{width:34px;height:34px;border:0;border-radius:10px;background:var(--po-accepted-s);display:grid;place-items:center;color:var(--ink-2);cursor:pointer}.po72x svg{width:16px;height:16px}
+.po72del{color:var(--po-new-t)!important}
+.po72mb{padding:14px 18px 18px}
+.po72mf{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;padding:12px 18px;border-top:1px solid var(--line);background:var(--surface2)}
+.po72dt{font-family:"Montserrat","Manrope","Noto Sans SC",sans-serif;font-weight:700;font-size:18px;line-height:1.3;margin:0;overflow-wrap:anywhere}
+.po72fd{margin-bottom:12px}.po72fd label,.po72lb{display:block;font-size:12px;font-weight:600;color:var(--ink-2);margin-bottom:5px}
+.po72fd .fi{width:100%}.po72fd textarea.fi{min-height:92px;resize:vertical;line-height:1.45}
+.po72g3{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:10px}
+.po72cap{display:block;margin:16px 0 6px;text-transform:uppercase;letter-spacing:.08em;font-size:11px;font-weight:600;color:var(--ink-3)}
+.po72chs{display:flex;gap:6px;flex-wrap:wrap}
+.po72chs button{border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:6px 13px;font:inherit;font-size:12.5px;font-weight:600;color:var(--ink-2);cursor:pointer}
+.po72chs button.on{background:var(--pri);border-color:var(--pri);color:#fff}
+.po72ab2{display:flex;gap:8px;flex-wrap:wrap}.po72ab2 .btn{display:inline-flex;align-items:center;gap:6px;border-style:dashed;color:var(--ink-2)}.po72ab2 .btn svg{width:15px;height:15px}
+.po72al{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}.po72al:empty{display:none}
+.po72ch{display:inline-flex;align-items:center;background:var(--pri-soft);color:var(--pri);border-radius:9px;font-size:12.5px;font-weight:600;overflow:hidden}
+.po72ch button{display:inline-flex;align-items:center;gap:6px;border:0;background:none;color:inherit;font:inherit;font-weight:600;padding:5px 9px;cursor:pointer;max-width:260px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.po72ch button.rm{padding:5px 7px 5px 0;opacity:.7}.po72ch svg{width:14px;height:14px}
+.po72hint{font-size:12.5px;color:var(--ink-3);margin:0 0 10px}.po72fd .po72hint{margin:6px 0 0}
+.po72meta{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px;padding:12px;border-radius:12px;background:var(--surface2)}
+.po72meta div{font-size:12px;color:var(--ink-3)}.po72meta b{display:block;font-size:13px;color:var(--ink);margin-top:2px;overflow-wrap:anywhere}
+.po72bb{margin-top:12px;padding:10px 12px;border-radius:12px;background:var(--po-new-s);color:var(--po-new-t);font-size:13px;box-shadow:inset -5px 0 0 var(--po-new)}
+.po72ds{color:var(--ink-2);white-space:pre-wrap;overflow-wrap:anywhere}
+.po72rep{padding:10px 12px;border-radius:12px;background:var(--po-reported-s);margin-bottom:8px;font-size:13px}
+.po72rep small{display:block;color:var(--po-reported-t);font-weight:600;margin-bottom:3px}.po72rep .tx,.po72bu .tx{white-space:pre-wrap;overflow-wrap:anywhere}
+.po72rb{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border-radius:12px;background:var(--surface2)}
+.po72rb .po72rt svg{width:18px;height:18px}.po72rb>span:last-child{flex-basis:100%;color:var(--ink-2);font-size:13px}
+.po72cm{display:flex;flex-direction:column;gap:8px}
+.po72bu{max-width:84%;padding:8px 11px;border-radius:13px;background:var(--po-accepted-s);font-size:13px;align-self:flex-start}
+.po72bu.me{align-self:flex-end;background:var(--pri-soft)}.po72bu.newc{box-shadow:inset 3px 0 0 var(--po-unr);background:var(--po-unr-s)}
+.po72bu small{display:block;font-size:11.5px;color:var(--ink-3);font-weight:600;margin-bottom:2px}.po72bu small u{text-decoration:none;color:var(--po-unr);margin-left:6px}
+.po72cp{display:flex;gap:6px;align-items:center;margin-top:12px}.po72cp .fi{flex:1;min-width:0}
+.po72ib{width:40px;height:40px;border:1px solid var(--line);border-radius:10px;background:var(--surface);display:grid;place-items:center;color:var(--ink-2);cursor:pointer;flex:none}
+.po72ib svg{width:17px;height:17px}.po72ib.pri{background:var(--pri);border-color:var(--pri);color:#fff}
+.po72st{display:flex;align-items:center;gap:4px;margin-bottom:12px}
+.po72st button{width:40px;height:40px;border:0;background:none;padding:0;display:grid;place-items:center;color:var(--line);border-radius:10px;cursor:pointer}
+.po72st button svg{width:30px;height:30px;fill:currentColor}.po72st button.on{color:var(--po-reported)}
+.po72st span{margin-left:10px;font-weight:600;color:var(--ink-2)}
+.po72hs{margin-top:16px;font-size:12.5px;color:var(--ink-3)}.po72hs summary{cursor:pointer;font-weight:600}.po72hs div{margin-top:5px}
+.po72tabs{display:none;gap:6px;overflow-x:auto;padding:2px 2px 12px;scrollbar-width:none}
+.po72tabs::-webkit-scrollbar{display:none}
+.po72tabs{--c:var(--po-accepted);--con:#fff}
+.po72tabs button{display:inline-flex;align-items:center;gap:7px;border:0;border-radius:999px;height:40px;padding:0 14px;background:var(--surface);box-shadow:var(--po-sh);font:inherit;font-weight:600;font-size:13.5px;color:var(--ink-2);white-space:nowrap;cursor:pointer;flex:none}
+.po72tabs button i{width:8px;height:8px;border-radius:50%;background:var(--c)}.po72tabs button b{font-variant-numeric:tabular-nums;color:var(--ink-3)}
+.po72tabs button.on{background:var(--c);color:var(--con)}.po72tabs button.on i{background:var(--con)}.po72tabs button.on b{color:var(--con)}
+@media (max-width:760px){.po72g3{grid-template-columns:1fr}.po72meta{grid-template-columns:1fr 1fr}}
+@media (max-width:700px){
+  .po72tabs{display:flex}
+  .po72tb{gap:8px}.po72s{flex:1 1 100%;height:42px;order:1}.po72tb>.btn{order:0;width:100%;justify-content:center;height:44px}.po72tb>.po72sp{display:none}
+  .po72avs{order:2;flex-wrap:nowrap;overflow-x:auto;max-width:100%;scrollbar-width:none;padding-top:4px}.po72fs{order:3}.po72tg{order:4}
+  .po72b{display:block;overflow:visible;cursor:default;padding-bottom:0}
+  .po72col,.po72col.mini{display:none;min-width:0;min-height:220px;padding:10px}.po72col.cur{display:block}
+  .po72col .po72h,.po72col::before{display:none}
+  .po72a .btn{padding:10px 8px;font-size:13.5px}.po72tt{font-size:14.5px}
+  .po72ov{padding:0;align-items:flex-end}
+  .po72dl{max-width:none;border-radius:22px 22px 0 0;max-height:92vh;max-height:92dvh;overflow-y:auto;padding-bottom:env(safe-area-inset-bottom,0px)}
+  .po72mf .btn{flex:1;min-height:44px;justify-content:center}.po72x{width:40px;height:40px}
+  .po72st button{width:46px;height:46px}.po72bu{max-width:92%}
+}
+@media (prefers-reduced-motion:reduce){.po72c{transition:none}}
+`;document.head.appendChild(st);})();
 
 
 /* ═══════════════════════════ v6/v17: ОФОРМЛЕНИЕ (две темы) ═══════════════════════════
