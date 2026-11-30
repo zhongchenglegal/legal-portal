@@ -10447,7 +10447,7 @@ const Mob20={
    появляется плашка «Доступна новая версия» с кнопкой «Обновить». Сам страницу не перезагружает (чтобы не потерять
    набранный текст). Вход при обновлении сохраняется. Номер сборки вписывает build.js. Не работает с файла (file://). */
 Object.assign(UI,{upd20:"Доступна новая версия портала||门户有新版本",updBtn20:"Обновить||刷新",updLater20:"Позже||稍后"});
-const ZC_BUILD="634bbee771ae";
+const ZC_BUILD="fd6f726d4ce0";
 const Upd20={
   id:ZC_BUILD,shown:false,last:0,
   async check(){
@@ -26180,7 +26180,7 @@ const Po72={ready:null,pinging:false,busy:false,q:"",flt:"all",urg:false,emp:nul
       <div class="po72fs">${Object.keys(this.FL).map(k=>{const n=B.filter(this.FL[k][1]).length;return `<button type="button" class="${k}${this.flt===k?" on":""}" data-po72f="${k}" aria-pressed="${this.flt===k}">${T1(UI[this.FL[k][0]])}${k==="all"?"":`<b class="${n?"":"z"}">${n}</b>`}</button>`;}).join("")}</div>
       <button type="button" class="po72tg${this.urg?" on":""}" data-po72urg="1" aria-pressed="${this.urg}"><i>!!</i>${T1(UI.po72Urg)}</button><span class="po72sp"></span>
       ${Org21.subs().length?`<button type="button" class="btn pri" data-po72new="">${this.ic("plus")}${T1(UI.po72Add)}</button>`:""}</div>`;},
-  html(){return `<div class="po72" id="po72">${this.toolHtml()}${this.tabsHtml()}${this.boardHtml()}</div>`;},
+  html(){const me=this.me();return `<div class="po72" id="po72">${me.emp?Poruch21.bossLine(me.emp,true):""}${this.toolHtml()}${this.tabsHtml()}${this.boardHtml()}</div>`;},
   /* перерисовать только доску и счётчики отбора — поле поиска остаётся на месте */
   paint(){const b=document.getElementById("po72b");if(!b)return;const sl=b.scrollLeft;b.outerHTML=this.boardHtml();const tb=document.getElementById("po72tabs");if(tb)tb.outerHTML=this.tabsHtml();const nb=document.getElementById("po72b");if(nb)nb.scrollLeft=sl;},
   repaintAll(){const r=document.getElementById("po72");if(!r)return;const b=document.getElementById("po72b"),sl=b?b.scrollLeft:0;r.outerHTML=this.html();const nb=document.getElementById("po72b");if(nb)nb.scrollLeft=sl;},
@@ -26476,6 +26476,7 @@ window.UZ21=Object.assign(window.UZ21||{},{"Новое":"Yangi",
 #mdN.po72w{width:min(1560px,100%)!important}
 .po72 svg,.po72ov svg{flex:none}
 .po72sp{flex:1}
+.po72 .po21b{margin:0 0 10px;font-size:12.5px;color:var(--ink-3)}
 .po72tb{display:flex;flex-wrap:wrap;gap:10px 12px;align-items:center;margin-bottom:14px}
 .po72tb>.btn{display:inline-flex;align-items:center;gap:6px}.po72tb>.btn svg{width:15px;height:15px}
 .po72s{display:flex;align-items:center;gap:8px;height:38px;padding:0 12px;border-radius:11px;background:var(--surface);box-shadow:var(--po-sh);flex:0 1 230px;min-width:160px;color:var(--ink-3)}
