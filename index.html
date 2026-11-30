@@ -10447,7 +10447,7 @@ const Mob20={
    появляется плашка «Доступна новая версия» с кнопкой «Обновить». Сам страницу не перезагружает (чтобы не потерять
    набранный текст). Вход при обновлении сохраняется. Номер сборки вписывает build.js. Не работает с файла (file://). */
 Object.assign(UI,{upd20:"Доступна новая версия портала||门户有新版本",updBtn20:"Обновить||刷新",updLater20:"Позже||稍后"});
-const ZC_BUILD="d7b9d2c3760a";
+const ZC_BUILD="4656e9e77279";
 const Upd20={
   id:ZC_BUILD,shown:false,last:0,
   async check(){
@@ -15093,7 +15093,7 @@ Object.assign(UI,{nAgx37:"ИИ-агенты||AI 助理"});
 ICON.agents="M5 8h14v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2zM12 4v4M9.5 13h.01M14.5 13h.01M9.5 16.5h5";
 const Agx37={
   root:null,api:null,run:null,
-  can(){return !!U()&&!isClient()&&(isFounder()||hasF("managing"));},
+  can(){return !!U()&&!isClient()&&hasF("managing");},   /* только УП (решение владельца 01.12.2026) */
   page(){if(!this.can())return `<div class="empty">${esc(T1("Раздел доступен только управляющему партнёру||仅管理合伙人可用"))}</div>`;return `<div id="agxSlot"></div>`;},
   API(){const sb=()=>typeof SB19!=="undefined"&&SB19.on&&SB19.T?SB19.T:null;
     /* запись голоса — в хранилище портала тем же способом, что голосовые в «Чатах» */
@@ -15511,7 +15511,7 @@ AGX37_css();
 Object.assign(UI,{ag37Ai:"ИИ-сотрудник||AI 员工",ag37Tr:"Расшифровка для ИИ-агента||AI助理的语音转写",ag37Hint:"Обратиться к ИИ-агенту: «@ИИ …» — он ответит внутренним сообщением (клиент не видит)||呼叫AI助理：«@ИИ …»，其回复为内部消息（客户不可见）"});
 const AgxChat37={
   list:[],loaded:false,busy:false,
-  srv(){return typeof SB19!=="undefined"&&SB19.on&&!!SB19.T&&!!U()&&!isClient();},
+  srv(){return typeof SB19!=="undefined"&&SB19.on&&!!SB19.T&&!!U()&&!isClient()&&hasF("managing");},   /* агенты общаются только с УП (01.12.2026) */
   async load(){if(!this.srv())return;try{const r=await SB19.T.rpc("ai_agents",{});this.list=Array.isArray(r)?r:[];}catch(e){this.list=[];}this.loaded=true;this.ensure();},
   is(l){return this.list.some(a=>a.login===l);},
   on(l){const a=this.list.find(x=>x.login===l);return !!a&&a.on!==false;},
@@ -15572,7 +15572,7 @@ const _bubIt38=Chat22.bubble;Chat22.bubble=function(m,mine,peerRead,last){const 
   return add?h.replace('<span class="mt22">',add+'<span class="mt22">'):h;};
 /* «Сообщения об ошибках»: у автора в карточке — просьба проверить и вопрос Даниила */
 const _cardIt38=B26.card;B26.card=function(r){const h=_cardIt38.apply(this,arguments),d=(r&&r.data)||{};
-  if(!r||r.author!==ItFb38.me())return h;let add="";
+  if(!r||r.author!==ItFb38.me()||!hasF("managing"))return h;   /* отвечает Даниилу только УП (01.12.2026) */let add="";
   if(r.status==="fixed"&&d.itAsk&&!d.itAsk.answer)add=`<div class="itfb38c"><b>${esc(accName("ai.it"))}:</b> ${T1("исправлено в версии||已在版本中修复")} ${esc(d.itAsk.fixedIn||d.fixedIn||"")}. ${T1("Проверьте, пожалуйста, и ответьте||请检查并回复")}.${ItFb38.btns(r.id)}</div>`;
   else if(r.status==="new"&&d.itQ&&!d.itQ.answered)add=`<div class="itfb38c"><b>${esc(accName("ai.it"))}:</b> ${esc(d.itQ.q||"")}<div class="itfb38f"><textarea rows="2" maxlength="2000" placeholder="${esc(T1("Ваш ответ||您的回答"))}"></textarea>`+
     `<button type="button" class="btn sm pri" data-itrep="${esc(r.id)}">${T1("Ответить||回复")}</button></div></div>`;
@@ -21974,7 +21974,7 @@ const Tt59={
     else if(m.state==="open"){ml=T1(UI.tt59Open).replace("{d}",m.test?this.fmt(m.test.deadline):"");mb=btn("month",UI.tt59Cont);}else if(m.state==="missed")ml=T1(UI.tt59Missed);else ml=this.stLabel({status:m.state})+(m.test&&m.test.pct!=null?" · "+this.pct(m.test):"");
     /* устный экзамен (этап 4): после письменной части месячного теста — звонок Амине Ли; оценка хранится в тесте (oral) */
     if(m.test&&m.test.status!=="open"&&m.test.status!=="missed"){if(m.test.oral!=null)ml+=" · "+T1(UI.tt59OralDone).replace("{s}",String(m.test.oral).replace(".",","));
-      else mb+=`<button type="button" class="btn" data-tt59oral="${esc(m.test.id)}" style="margin-left:8px">📞 ${T1(UI.tt59Oral)}</button><div class="fhint">${T1(UI.tt59OralHint)}</div>`;}
+      else if(typeof AgxChat37!=="undefined"&&AgxChat37.is("ai.tr"))mb+=`<button type="button" class="btn" data-tt59oral="${esc(m.test.id)}" style="margin-left:8px">📞 ${T1(UI.tt59Oral)}</button><div class="fhint">${T1(UI.tt59OralHint)}</div>`;}
     const hist=(s.history||[]);
     const pr=(s.practice||[]).map(t=>{const later=t.status!=="open"&&t.opensAt&&s.now&&t.opensAt>s.now;const c=t.cfg||{};
       const rule=t.kind==="pcustom"?T1(UI.tt59PRulesC).replace("{w}",T1({week:UI.tt59PWw,month:UI.tt59PWm,all:UI.tt59PWa,topic:UI.tt59PWt,hard:UI.tt59PWh}[c.words]||UI.tt59PWw)+(c.topic?" «"+c.topic+"»":"")).replace("{m}",c.minutes||40):T1(t.kind==="pweek"?UI.tt59PRulesW:UI.tt59PRulesM);
