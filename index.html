@@ -10447,7 +10447,7 @@ const Mob20={
    появляется плашка «Доступна новая версия» с кнопкой «Обновить». Сам страницу не перезагружает (чтобы не потерять
    набранный текст). Вход при обновлении сохраняется. Номер сборки вписывает build.js. Не работает с файла (file://). */
 Object.assign(UI,{upd20:"Доступна новая версия портала||门户有新版本",updBtn20:"Обновить||刷新",updLater20:"Позже||稍后"});
-const ZC_BUILD="4656e9e77279";
+const ZC_BUILD="8d910b239083";
 const Upd20={
   id:ZC_BUILD,shown:false,last:0,
   async check(){
@@ -20288,6 +20288,33 @@ if(typeof SB19!=="undefined"&&SB19.reset){const _rs65=SB19.reset.bind(SB19);SB19
 .pt65cm span{white-space:pre-wrap;overflow-wrap:anywhere}.pt65cm .pt65x{position:absolute;top:6px;right:6px}
 .pt65ci{display:flex;gap:8px;margin-top:10px}.pt65ci input{flex:1;min-width:0;border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:8px 11px;font:inherit}
 @media (max-width:860px){.pt65cols,.pt65grid{grid-template-columns:minmax(0,1fr)}.pt65row{flex-wrap:wrap}}`;document.head.appendChild(st);})();
+
+
+/* ═══════════════════════════ sections/pwa · ЦИФРА НА ЗНАЧКЕ ПРИЛОЖЕНИЯ (решение владельца 01.12.2026) ═══════════════════════════
+   Правила — sections/pwa/ПРАВИЛА.md (Пв-1 … Пв-3). Сервер не участвует.
+   • Пв-1: число на значке портала, поставленного на экран «Домой» (iPhone iOS 16.4+, Android — по возможностям телефона)
+     или установленного на компьютере (Chrome, Edge): сумма красных счётчиков шапки — «События» (колокольчик), «Сообщения»,
+     «Поручения». «Требует внимания» не считается. В кабинете клиента — его колокольчик.
+   • Пв-2: пока портал открыт, число совпадает со счётчиками и меняется вместе с ними; прочитали — уменьшилось или пропало.
+     Число записывается в кэш zc-badge — служебный скрипт (pwa/sw.js) прибавляет к нему 1 за каждое push-уведомление,
+     пришедшее, когда портал закрыт или свёрнут. Открыли портал — снова точное число.
+   • Пв-3: при выходе из портала цифра убирается. */
+const Badge54={
+  IDS:["bellBadge","ms21Bd","po21Bd"],last:null,
+  num(id){const e=document.getElementById(id);if(!e||e.style.display==="none"||e.hidden)return 0;const t=(e.textContent||"").trim();if(/^\d+\+$/.test(t))return parseInt(t,10);const v=parseInt(t,10);return v>0?v:0;},
+  count(){try{if(!U())return 0;}catch(e){return 0;}return this.IDS.reduce((s,id)=>s+this.num(id),0);},
+  async put(v){v=Math.max(0,Math.min(9999,v|0));if(v===this.last)return;this.last=v;
+    /* ответа не ждём: в некоторых браузерах обещание значка не завершается */
+    try{if(navigator.setAppBadge){const pr=v?navigator.setAppBadge(v):navigator.clearAppBadge&&navigator.clearAppBadge();if(pr&&pr.catch)pr.catch(()=>{});}}catch(e){}
+    try{if(window.caches&&window.isSecureContext)await (await caches.open("zc-badge")).put(new URL("./__zc_badge",location.href).href,new Response(String(v)));}catch(e){}},
+  sync(){if(document.visibilityState==="hidden")return;this.put(this.count());}
+};
+(function(){
+  if(typeof Notif!=="undefined"&&Notif.badge){const _b=Notif.badge.bind(Notif);Notif.badge=function(){const r=_b.apply(this,arguments);try{Badge54.sync();}catch(e){}return r;};}
+  /* вернулись в портал — точное число вместо того, что насчитали push-уведомления */
+  document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible"){Badge54.last=null;setTimeout(()=>Badge54.sync(),400);}});
+  if(typeof Auth!=="undefined"&&Auth.logout){const _lo=Auth.logout.bind(Auth);Auth.logout=function(){try{Badge54.put(0);}catch(e){}return _lo.apply(this,arguments);};}
+})();
 
 /* ══ Раздел «Юридическое сопровождение» · этап 1 — главный экран списка (макет design-support.html, решение владельца 19.10.2026) ══
    Как списки разовых услуг и судов (L25, v25_list.js): шапка с ⋯, плитки-фильтры, одна строка управления, таблица или карточки.
