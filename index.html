@@ -10447,7 +10447,7 @@ const Mob20={
    появляется плашка «Доступна новая версия» с кнопкой «Обновить». Сам страницу не перезагружает (чтобы не потерять
    набранный текст). Вход при обновлении сохраняется. Номер сборки вписывает build.js. Не работает с файла (file://). */
 Object.assign(UI,{upd20:"Доступна новая версия портала||门户有新版本",updBtn20:"Обновить||刷新",updLater20:"Позже||稍后"});
-const ZC_BUILD="907174bd9692";
+const ZC_BUILD="4a9cde6cef23";
 const Upd20={
   id:ZC_BUILD,shown:false,last:0,
   async check(){
@@ -12068,7 +12068,7 @@ const HELP21={
     "Исполнитель: «Принять» новое поручение в день выдачи (иначе появится отметка «Не принято вовремя»), «Начать работу», затем «Сдать отчёт» — текст отчёта обязателен, файл, фото или голосовое по желанию. Из «В работе» можно вернуть в «Принято». Возвращённое руководителем поручение снова стоит в «Новом» с красной отметкой и причиной — его нужно принять заново.||执行人：新指令须在下达当天“接受”（否则出现“未按时接受”标记），然后“开始执行”，再“提交报告”——报告必须有文字，文件、照片或语音可选。可从“进行中”退回“已接受”。被上级退回的指令会带红色标记和原因重新出现在“新指令”，需重新接受。",
     "Нажатие на карточку открывает поручение: описание, вложения, отчёты, оценка, комментарии. Непрочитанные комментарии выделены фиолетовой рамкой и счётчиком. Число на кнопке «Поручения»: у исполнителя — новые поручения ему, у руководителя — отчёты на проверке. Напоминания приходят сами: за день до срока, в день срока и при просрочке — каждое рабочее утро.||点击卡片打开指令：说明、附件、报告、评分、评论。未读评论以紫色边框和计数标出。“指令”按钮上的数字：执行人——交给自己的新指令；上级——待审核的报告。系统自动提醒：到期前一天、到期当天，逾期后每个工作日早晨。",
     "Руководитель (тот, кто дал поручение, или управляющий адвокат): «+ Поручение» — название, описание, исполнитель, срок, «принять до», важность (обычное, важное, срочное), вложения. «Принять отчёт» — с оценкой от 1 до 5 звёзд, без оценки принять нельзя; «Вернуть» — с причиной. В «Сделано» видны поручения за 7 дней, остальное — в архиве.||上级（下达人或管理律师）：“+ 指令”——名称、说明、执行人、期限、“接受期限”、重要程度（普通、重要、紧急）、附件。“通过报告”须给出1–5星评分，不评分无法通过；“退回”须填写原因。“已完成”显示近7天的指令，其余在归档中。",
-    "Повторяющиеся поручения: в окне нового поручения выберите дни недели (например, понедельник и суббота) и срок выполнения — портал сам будет выдавать поручение в эти дни с 08:00, принять его нужно в день выдачи. Кнопка «Повторы» на доске показывает все повторы: пауза, возобновление, удаление; выданные поручения при удалении остаются. На телефоне кнопка «Поручения» стоит в шапке.||重复指令：新建指令时选择星期（例如周一和周六）和完成期限，系统将在这些日期 08:00 起自动下达，须在下达当天接受。看板上的“重复指令”按钮显示全部规则：暂停、恢复、删除；删除后已下达的指令保留。手机上“指令”按钮位于顶部栏。",
+    "Повторяющиеся поручения: в окне нового поручения выберите дни недели (например, понедельник и суббота) и срок выполнения — портал сам будет выдавать поручение в эти дни с 08:00, принять его нужно в день выдачи. Кнопка «Повторы» на доске показывает все повторы: изменить, пауза, возобновление, удаление; выданные поручения при удалении остаются. На телефоне кнопка «Поручения» стоит в шапке.||重复指令：新建指令时选择星期（例如周一和周六）和完成期限，系统将在这些日期 08:00 起自动下达，须在下达当天接受。看板上的“重复指令”按钮显示全部规则：修改、暂停、恢复、删除；删除后已下达的指令保留。手机上“指令”按钮位于顶部栏。",
     "Задачи по делу создаются внутри дела; комментарии к задаче приходят участникам в «События».||案件任务在案件内创建；任务评论会通过“事件”通知参与者。"]},
    {id:"msg",t:"Сообщения и уведомления||消息与通知",b:[
     "Сообщения коллегам приходят сразу, без обновления страницы, и считаются только в «Сообщениях».||同事消息即时送达，无需刷新页面，仅计入“消息”。",
@@ -12132,7 +12132,7 @@ const HELP21={
   ]
  },
  news:[
-{id:"v36po",d:"2026-12-01",t:"Версия 3.6: поручения — доска||3.6版：指令看板",b:["«Поручения» теперь — доска из пяти колонок: «Новое», «Принято», «В работе», «На проверке», «Сделано». Карточку можно перетащить или нажать кнопку на ней; пустые колонки сворачиваются; доску можно двигать, удерживая мышь.||“指令”现为五列看板：“新指令”“已接受”“进行中”“待审核”“已完成”。卡片可拖动或点击按钮；空列自动收窄；按住鼠标可左右拖动看板。","Новое поручение: название, описание, важность, «принять до», файл, фото или голосовое. В поручении — комментарии; непрочитанные выделены цветом.||新指令：名称、说明、重要程度、“接受期限”、文件、照片或语音。指令内可评论；未读评论以颜色标出。","Отчёт без текста не отправить. Принимая отчёт, руководитель ставит оценку от 1 до 5; возврат — в «Новое» с причиной и красной отметкой.||报告必须有文字。上级通过报告时须给出1–5星评分；退回的指令带原因和红色标记回到“新指令”。","Напоминания приходят сами: «примите сегодня», за день до срока, в день срока, при просрочке — каждое рабочее утро; руководителю — «не принято вовремя».||系统自动提醒：“请今日接受”、到期前一天、到期当天，逾期后每个工作日早晨；上级会收到“未按时接受”。","На телефоне колонки — вкладками, шаги — крупными кнопками.||手机上各列以标签页显示，操作为大按钮。","Повторяющиеся поручения: в окне нового поручения выберите дни недели (например, понедельник и суббота) и срок выполнения — портал сам будет выдавать поручение в эти дни с 08:00, принять его нужно в день выдачи. Кнопка «Повторы» на доске показывает все повторы: пауза, возобновление, удаление; выданные поручения при удалении остаются. На телефоне кнопка «Поручения» стоит в шапке.||重复指令：新建指令时选择星期（例如周一和周六）和完成期限，系统将在这些日期 08:00 起自动下达，须在下达当天接受。看板上的“重复指令”按钮显示全部规则：暂停、恢复、删除；删除后已下达的指令保留。手机上“指令”按钮位于顶部栏。"]},
+{id:"v36po",d:"2026-12-01",t:"Версия 3.6: поручения — доска||3.6版：指令看板",b:["«Поручения» теперь — доска из пяти колонок: «Новое», «Принято», «В работе», «На проверке», «Сделано». Карточку можно перетащить или нажать кнопку на ней; пустые колонки сворачиваются; доску можно двигать, удерживая мышь.||“指令”现为五列看板：“新指令”“已接受”“进行中”“待审核”“已完成”。卡片可拖动或点击按钮；空列自动收窄；按住鼠标可左右拖动看板。","Новое поручение: название, описание, важность, «принять до», файл, фото или голосовое. В поручении — комментарии; непрочитанные выделены цветом.||新指令：名称、说明、重要程度、“接受期限”、文件、照片或语音。指令内可评论；未读评论以颜色标出。","Отчёт без текста не отправить. Принимая отчёт, руководитель ставит оценку от 1 до 5; возврат — в «Новое» с причиной и красной отметкой.||报告必须有文字。上级通过报告时须给出1–5星评分；退回的指令带原因和红色标记回到“新指令”。","Напоминания приходят сами: «примите сегодня», за день до срока, в день срока, при просрочке — каждое рабочее утро; руководителю — «не принято вовремя».||系统自动提醒：“请今日接受”、到期前一天、到期当天，逾期后每个工作日早晨；上级会收到“未按时接受”。","На телефоне колонки — вкладками, шаги — крупными кнопками.||手机上各列以标签页显示，操作为大按钮。","Повторяющиеся поручения: в окне нового поручения выберите дни недели (например, понедельник и суббота) и срок выполнения — портал сам будет выдавать поручение в эти дни с 08:00, принять его нужно в день выдачи. Кнопка «Повторы» на доске показывает все повторы: изменить, пауза, возобновление, удаление; выданные поручения при удалении остаются. На телефоне кнопка «Поручения» стоит в шапке.||重复指令：新建指令时选择星期（例如周一和周六）和完成期限，系统将在这些日期 08:00 起自动下达，须在下达当天接受。看板上的“重复指令”按钮显示全部规则：修改、暂停、恢复、删除；删除后已下达的指令保留。手机上“指令”按钮位于顶部栏。"]},
 {id:"v32osh",d:"2026-11-05",t:"Версия 3.2: исправления по вашим сообщениям, новый вид блоков и «Рост фирмы»||3.2版：根据您的反馈修复、新版区块样式与“事务所增长”",b:["«История» дела открывается без ожидания: сервер больше не ищет дело по тексту записи; журнал по делу загружается при открытии вкладки, при обрыве связи — понятное сообщение и «Обновить».||案件“历史”即时打开：服务器不再按记录文本查找案件；日志在打开标签页时加载，断网时给出明确提示和“刷新”。","Скриншот оплаты открывается у управляющего партнёра и участников дела (раньше — «Нет доступа»); файлы показываются во встроенном окне с кнопками «Скачать» и «Открыть в новой вкладке»; при обрыве загрузки — «Повторить загрузку».||付款截图现在管理合伙人和案件参与人都能打开（之前显示“无权访问”）；文件在内置窗口中显示，带“下载”和“在新标签页打开”；上传中断时可“重新上传”。","Задачи ИИ об оплате закрываются сами, когда дело оплачено; метки «Сделано» больше нет; «Просроченных задач» у сотрудника считает только его задачи.||案件付款后，AI 的收款任务自动关闭；取消了“已完成”标签；员工的“逾期任务”只统计本人任务。","Календарь: событие можно удалить (кнопка «Удалить», с записью в «Истории» дела); в списке «Ответственный» всегда есть вы сами.||日历：可以删除事件（“删除”按钮，记入案件“历史”）；“负责人”列表中始终包含您本人。","Уведомление о сообщении приходит всегда, кроме случая, когда у вас открыт именно этот чат; в «Проверке уведомлений» — пошаговая инструкция для Windows и телефона.||消息通知总会送达，除非您正打开着该聊天；“通知检查”中提供 Windows 与手机的分步说明。","Новый вид блоков на всех страницах: сапфировая шапка со значком, мягкая тень по краям. Суммы в полях вводятся с разрядами (6 000 000). Логотип в боковой панели ведёт на главную.||所有页面区块采用新样式：带图标的蓝宝石色标题栏与柔和阴影。金额输入自动分组（6 000 000）。侧栏徽标返回首页。","Главная, «Рост фирмы»: открыто и закрыто всего, сравнение по месяцам со средним, текущий месяц с отметкой «где надо быть сегодня» и своя цель вместо среднего.||首页“事务所增长”：开立与结案总数、按月与平均值比较、本月进度及“今日应达”标记，可设自定目标代替平均值。"]},
 {id:"v31docs",d:"2026-11-02",t:"Версия 3.1: документы дела и юрист в разовых услугах||3.1版：案件文件与法务参与单次服务",b:["Документы дела: файл или ссылку можно удалить кнопкой 🗑 (управляющий адвокат, ведущий, исполнитель; удаление — в «Истории» дела). Не удаляются файл, который виден клиенту, КП, договор и важный документ.||案件文件：可用 🗑 删除文件或链接（管理律师、主办律师、执行人；删除记入案件“历史”）。客户可见的文件、报价、合同和重要文件不可删除。","В «Прикрепить файл» можно выбрать сразу несколько файлов; перетаскивание и вставка через Ctrl+V тоже принимают несколько.||“附加文件”可同时选择多个文件；拖放和 Ctrl+V 粘贴同样支持多个文件。","В разовой услуге адвокатской фирмы юрист может быть исполнителем и участником команды. Вести такое дело по-прежнему может только адвокат.||在律所的单次服务中，法务可担任执行人和团队成员。主办此类案件的仍只能是律师。"]},
 {id:"v30pay",d:"2026-11-02",t:"Версия 3.0: работу можно начать и без оплаты||3.0版：未收到付款也可开始工作",b:["Неоплата больше не закрывает начало работы и задачи по делу. Ведущий и управляющий адвокат получают уведомление, в карточке дела видно, чего ждём по оплате. «Результат готов», выдача результата клиенту и архив — как раньше.||未付款不再阻止开始工作和案件任务。主办律师和管理律师会收到通知，案件卡片显示等待的款项。“成果已完成”、向客户交付成果和归档规则不变。"]},
@@ -26183,7 +26183,7 @@ Object.assign(UI,{
   po72RpHint:"Поручение будет выдаваться само в выбранные дни с 08:00. Принять его нужно в день выдачи. Вложения к повтору не прикладываются.||指令将在所选日期 08:00 起自动下达，须在下达当天接受。重复指令不带附件。",
   po72Rules:"Повторы||重复指令",po72RulesT:"Повторяющиеся поручения||重复指令",po72RulesNo:"Повторов пока нет. Чтобы создать, в окне нового поручения выберите дни недели.||暂无重复指令。新建指令时选择星期即可创建。",
   po72RuleOn:"работает||运行中",po72RuleOff:"на паузе||已暂停",po72Pause:"Пауза||暂停",po72Resume:"Возобновить||恢复",po72RuleDelQ:"Повтор будет удалён. Уже выданные по нему поручения останутся.||重复规则将被删除，已下达的指令保留。",
-  po72RuleLast:"выдано {n}, последний раз {d}||已下达 {n} 次，最近 {d}",po72RuleNever:"ещё не выдавалось||尚未下达",po72RuleSaved:"Повтор создан||已创建重复指令",po72RepMark:"Повторяющееся||重复指令",po72GiveRep:"Создать повтор||创建重复",
+  po72RuleLast:"выдано {n}, последний раз {d}||已下达 {n} 次，最近 {d}",po72RuleNever:"ещё не выдавалось||尚未下达",po72RuleSaved:"Повтор создан||已创建重复指令",po72RepMark:"Повторяющееся||重复指令",po72GiveRep:"Создать повтор||创建重复",po72RuleEditT:"Изменить повтор||修改重复指令",po72RuleEdited:"Повтор изменён||重复指令已修改",po72NeedDays:"Выберите дни недели||请选择星期",
   po72Nobody:"Некому дать поручение||没有可下达指令的人员",po72EditT:"Изменить поручение||修改指令",po72Close:"Закрыть||关闭",po72Remove:"Убрать||移除",po72Emp:"в работе {n}||进行中 {n}"
 });
 if(typeof NTPL18!=="undefined")Object.assign(NTPL18,{po72Racc:"Примите поручение сегодня: «{title}»||请于今日接受指令：“{title}”",po72RaccB:"Не принято вовремя: «{title}» — {who}||未按时接受：“{title}”——{who}",
@@ -26314,20 +26314,20 @@ const Po72={ready:null,pinging:false,busy:false,q:"",flt:"all",urg:false,emp:nul
     if(a){pools.push(a.files||[]);(a.reports||[]).forEach(r=>pools.push(r.files||[]));(a.comments||[]).forEach(c=>pools.push(c.files||[]));}
     for(const p of pools){const f=p.find(x=>x&&x.id===id);if(f)return f;}return null;},
   head(t){return `<div class="po72mh"><h3>${t}</h3><button type="button" class="po72x" data-po72close="1" aria-label="${T1(UI.po72Close)}">${this.ic("x")}</button></div>`;},
-  formHtml(a){const subs=Org21.subs(),cur=a?this.exOf(a):(this.M.to&&subs.includes(this.M.to)?this.M.to:subs[0]);
+  formHtml(a,ru){const subs=Org21.subs(),s0=a||ru,cur=ru?ru.to:a?this.exOf(a):(this.M.to&&subs.includes(this.M.to)?this.M.to:subs[0]);
     const opts=[...new Set([cur,...subs])].filter(Boolean).map(e=>`<option value="${esc(e)}"${e===cur?" selected":""}>${esc(dispName(e))}${typeof roleOf25==="function"&&isPerson(e)?" — "+esc(roleOf25(e)):""}</option>`).join("");
-    const imp=a?(+a.imp||0):0,isNew=!a||this.col(a)==="new";
-    return this.head(T1(a?UI.po72EditT:UI.po72NewT))+`<div class="po72mb">
-      <div class="po72fd"><label for="po72fT">${T1(UI.po72Title)}</label><input class="fi" id="po72fT" maxlength="300" placeholder="${T1(UI.po72TitlePh)}" value="${esc(a?a.title||"":"")}"></div>
-      <div class="po72fd"><label for="po72fD">${T1(UI.po72Desc)}</label><textarea class="fi" id="po72fD" maxlength="5000" placeholder="${T1(UI.po72DescPh)}">${esc(a?a.desc||"":"")}</textarea></div>
+    const imp=s0?(+s0.imp||0):0,isNew=!a||this.col(a)==="new",rd=ru&&Array.isArray(ru.days)?ru.days:[],dues=[...new Set([0,1,2,3,5,7].concat(ru?[+ru.due||0]:[]))].sort((x,y)=>x-y);
+    return this.head(T1(ru?UI.po72RuleEditT:a?UI.po72EditT:UI.po72NewT))+`<div class="po72mb">
+      <div class="po72fd"><label for="po72fT">${T1(UI.po72Title)}</label><input class="fi" id="po72fT" maxlength="300" placeholder="${T1(UI.po72TitlePh)}" value="${esc(s0?s0.title||"":"")}"></div>
+      <div class="po72fd"><label for="po72fD">${T1(UI.po72Desc)}</label><textarea class="fi" id="po72fD" maxlength="5000" placeholder="${T1(UI.po72DescPh)}">${esc(s0?s0.desc||"":"")}</textarea></div>
       <div class="po72g3"><div class="po72fd"><label for="po72fE">${T1(UI.po72To)}</label><select class="fi" id="po72fE">${opts}</select></div>
-        <div class="po72fd po72norep"><label for="po72fL">${T1(UI.po72Dl)}</label><input class="fi" id="po72fL" type="date" value="${esc(a?a.deadline||"":addDays(todayS(),3))}"></div>
-        ${isNew?`<div class="po72fd po72norep"><label for="po72fA">${T1(UI.po72AccByL)}</label><input class="fi" id="po72fA" type="date" value="${esc(a?a.acceptBy||todayS():todayS())}"></div>`:""}</div>
+        ${ru?"":`<div class="po72fd po72norep"><label for="po72fL">${T1(UI.po72Dl)}</label><input class="fi" id="po72fL" type="date" value="${esc(a?a.deadline||"":addDays(todayS(),3))}"></div>`}
+        ${isNew&&!ru?`<div class="po72fd po72norep"><label for="po72fA">${T1(UI.po72AccByL)}</label><input class="fi" id="po72fA" type="date" value="${esc(a?a.acceptBy||todayS():todayS())}"></div>`:""}</div>
       <div class="po72fd"><span class="po72lb">${T1(UI.po72Imp)}</span><div class="po72chs" id="po72fI">${[UI.po72Imp0,UI.po72Imp1,UI.po72Imp2].map((l,i)=>`<button type="button" class="${i===imp?"on":""}" data-po72imp="${i}">${T1(l)}${i?" "+(i===2?"!!":"!"):""}</button>`).join("")}</div></div>
-      ${a||this.rules===null?"":`<div class="po72fd"><span class="po72lb">${T1(UI.po72RpL)}</span><div class="po72chs po72dw" id="po72fW">${[1,2,3,4,5,6,7].map(d=>`<button type="button" data-po72dow="${d}" aria-pressed="false">${T1(UI["po72D"+d])}</button>`).join("")}</div>
-        <div class="po72rp" id="po72fRp" hidden><label for="po72fU">${T1(UI.po72RpDue)}</label><select class="fi" id="po72fU">${[0,1,2,3,5,7].map(n=>`<option value="${n}">${this.dueText(n)}</option>`).join("")}</select><div class="po72hint">${T1(UI.po72RpHint)}</div></div></div>`}
-      ${a?"":`<div class="po72norep"><span class="po72cap">${T1(UI.po72Att)}</span>${this.attBtns()}</div>`}</div>
-      <div class="po72mf"><button type="button" class="btn" data-po72close="1">${T1(UI.po72Cancel)}</button><button type="button" class="btn pri" id="po72fOk">${T1(a?UI.po72Save:UI.po72Give)}</button></div>`;},
+      ${a||this.rules===null?"":`<div class="po72fd"><span class="po72lb">${T1(UI.po72RpL)}</span><div class="po72chs po72dw" id="po72fW">${[1,2,3,4,5,6,7].map(d=>`<button type="button" class="${rd.includes(d)?"on":""}" data-po72dow="${d}" aria-pressed="${rd.includes(d)}">${T1(UI["po72D"+d])}</button>`).join("")}</div>
+        <div class="po72rp" id="po72fRp"${ru?"":" hidden"}><label for="po72fU">${T1(UI.po72RpDue)}</label><select class="fi" id="po72fU">${dues.map(n=>`<option value="${n}"${ru&&(+ru.due||0)===n?" selected":""}>${this.dueText(n)}</option>`).join("")}</select><div class="po72hint">${T1(UI.po72RpHint)}</div></div></div>`}
+      ${s0?"":`<div class="po72norep"><span class="po72cap">${T1(UI.po72Att)}</span>${this.attBtns()}</div>`}</div>
+      <div class="po72mf"><button type="button" class="btn" ${ru?'data-po72rules="1"':'data-po72close="1"'}>${T1(UI.po72Cancel)}</button><button type="button" class="btn pri" id="po72fOk">${T1(s0?UI.po72Save:UI.po72Give)}</button></div>`;},
   repBox(a,r){return `<div class="po72rep"><small>${esc(fmtDT(r.at))} · ${esc(accName(r.by))}</small><div class="tx">${esc(r.text||"")}</div>${(r.files||[]).length||(r.voices||[]).length?`<div class="po72al">${this.attList(r.files,r.voices)}</div>`:""}</div>`;},
   detailHtml(a){const m=this.moves(a),c=this.col(a),me=this.me(),seen=a.seen&&typeof a.seen==="object"?(+a.seen[me.login]||0):(a.comments||[]).length,imp=+a.imp||0,cs=a.comments||[],rs=a.reports||[];
     const k=PO72_COLS.find(x=>x[0]===c)[1],boss=this.isBoss(a);
@@ -26353,6 +26353,7 @@ const Po72={ready:null,pinging:false,busy:false,q:"",flt:"all",urg:false,emp:nul
     let h="";
     if(M.k==="new")h=this.formHtml(null);
     else if(M.k==="edit")h=this.formHtml(a);
+    else if(M.k==="rule"){const ru=(this.rules||[]).find(x=>x.id===M.rid);if(!ru){this.M={k:"rules"};this.renderM();return;}h=this.formHtml(null,ru);}
     else if(M.k==="report")h=this.head(T1(UI.po72RepT))+`<div class="po72mb"><div class="po72hint">«${esc(a.title||"")}»</div>
         <div class="po72fd"><label for="po72rT">${T1(UI.po72RepL)}</label><textarea class="fi" id="po72rT" maxlength="5000" placeholder="${T1(UI.po72RepPh)}"></textarea><div class="po72hint">${T1(UI.po72RepHint)}</div></div>${this.attBtns()}</div>
       <div class="po72mf"><button type="button" class="btn" data-po72close="1">${T1(UI.po72Cancel)}</button><button type="button" class="btn pri" id="po72rOk" disabled>${T1(UI.po72RepOk)}</button></div>`;
@@ -26368,12 +26369,12 @@ const Po72={ready:null,pinging:false,busy:false,q:"",flt:"all",urg:false,emp:nul
       h=this.head(T1(UI.po72RulesT))+`<div class="po72mb">${L.map(r=>`<div class="po72ru${r.active?"":" off"}"><div class="t">${+r.imp?`<span class="po72i i${+r.imp}">${+r.imp===2?"!!":"!"}</span>`:""}<b>${esc(r.title||"")}</b><span class="po72p ${r.active?"on":"gr"}">${T1(r.active?UI.po72RuleOn:UI.po72RuleOff)}</span></div>
           <div class="m"><span>${this.ic("repeat")}${esc(this.dowText(r.days))}</span><span>${T1(UI.po72To)}: <b>${esc(dispName(r.to))}</b></span><span>${T1(UI.po72RpDue)}: <b>${this.dueText(r.due)}</b></span>${r.from!==this.me().login?`<span>${T1(UI.po72Giver)}: <b>${esc(accName(r.from))}</b></span>`:""}</div>
           <div class="m"><span>${r.count?T1(UI.po72RuleLast).replace("{n}",r.count).replace("{d}",r.lastRun?fmtD(r.lastRun):"—"):T1(UI.po72RuleNever)}</span></div>
-          <div class="a"><button type="button" class="btn sm" data-po72rp="${r.active?"pause":"resume"}" data-id="${esc(r.id)}">${T1(r.active?UI.po72Pause:UI.po72Resume)}</button><button type="button" class="btn sm ghost po72del" data-po72rp="delete" data-id="${esc(r.id)}">${T1(UI.po72Del)}</button></div></div>`).join("")||`<div class="po72hint">${T1(UI.po72RulesNo)}</div>`}</div>
+          <div class="a"><button type="button" class="btn sm" data-po72rpe="${esc(r.id)}">${T1(UI.po72Edit)}</button><button type="button" class="btn sm" data-po72rp="${r.active?"pause":"resume"}" data-id="${esc(r.id)}">${T1(r.active?UI.po72Pause:UI.po72Resume)}</button><button type="button" class="btn sm ghost po72del" data-po72rp="delete" data-id="${esc(r.id)}">${T1(UI.po72Del)}</button></div></div>`).join("")||`<div class="po72hint">${T1(UI.po72RulesNo)}</div>`}</div>
         <div class="po72mf"><button type="button" class="btn" data-po72close="1">${T1(UI.po72Close)}</button><button type="button" class="btn pri" data-po72new="">${this.ic("plus")}${T1(UI.po72Add)}</button></div>`;}
     else h=this.detailHtml(a);
-    ov.innerHTML=`<div class="po72dl" role="dialog" aria-modal="true">${h}</div>`;
+    ov.innerHTML=`<div class="po72dl${M.k==="rule"?" po72isrep":""}" role="dialog" aria-modal="true">${h}</div>`;
     if(M.k==="accept")this.paintStars();
-    if(M.k==="new"||M.k==="report"||M.k==="return"||M.k==="edit"){this.paintAtt();const f=ov.querySelector("#po72fT,#po72rT");if(f)try{f.focus();}catch(e){}}
+    if(M.k==="new"||M.k==="report"||M.k==="return"||M.k==="edit"||M.k==="rule"){this.paintAtt();const f=ov.querySelector("#po72fT,#po72rT");if(f)try{f.focus();}catch(e){}}
     /* открыли поручение — комментарии прочитаны */
     if(M.k==="detail"&&this.unread(a)>0)this.act(a.id,"read").then(d=>{if(d)try{Poruch21.refresh();}catch(e){}});},
   paintStars(){const e=document.getElementById("po72st");if(!e||!this.M)return;const r=this.M.r||0;
@@ -26383,8 +26384,13 @@ const Po72={ready:null,pinging:false,busy:false,q:"",flt:"all",urg:false,emp:nul
     const title=String(g("po72fT")||"").trim();if(!title){document.getElementById("po72fT").focus();return;}
     const impEl=document.querySelector("#po72fI .on"),args={title,desc:String(g("po72fD")||"").trim(),to:g("po72fE"),deadline:g("po72fL"),imp:impEl?+impEl.dataset.po72imp:0};
     if(g("po72fA")!==null)args.acceptBy=g("po72fA");
-    if(!Org21.canGive(args.to)&&!(a&&args.to===this.exOf(a))){toast(T1("Этому сотруднику вы поручение дать не можете||您不能向该员工下达指令"));return;}
+    const ru=M.k==="rule"?(this.rules||[]).find(x=>x.id===M.rid):null;
+    if(!Org21.canGive(args.to)&&!(a&&args.to===this.exOf(a))&&!(ru&&args.to===ru.to)){toast(T1("Этому сотруднику вы поручение дать не можете||您不能向该员工下达指令"));return;}
     const days=[...document.querySelectorAll("#po72fW .on")].map(x=>+x.dataset.po72dow);
+    if(M.k==="rule"){if(!ru){this.openM({k:"rules"});return;}if(!days.length){toast(T1(UI.po72NeedDays));return;}
+      const r=await this.ruleAct(ru.id,"edit",{title:args.title,desc:args.desc,to:args.to,imp:args.imp,days,due:+(g("po72fU")||0)});if(!r)return;
+      try{audit(`Изменён повтор поручения → ${dispName(r.to)}: «${String(r.title).slice(0,50)}» (${this.dowText(r.days)})`);}catch(e){}toast(T1(UI.po72RuleEdited));
+      this.openM({k:"rules"});await this.loadRules();return;}
     if(!a&&days.length){const r=await this.ruleAct("","create",{title:args.title,desc:args.desc,to:args.to,imp:args.imp,days,due:+(g("po72fU")||0)});if(!r)return;
       try{audit(`Повтор поручения → ${dispName(r.to)}: «${String(r.title).slice(0,50)}» (${this.dowText(r.days)})`);}catch(e){}toast(T1(UI.po72RuleSaved));
       /* первое поручение могло быть выдано сразу — перечитываем */
@@ -26422,9 +26428,10 @@ const Po72={ready:null,pinging:false,busy:false,q:"",flt:"all",urg:false,emp:nul
     if(d.po72file){const f=this.findFile(d.po72file);if(f)Files.open(f);return;}
     if(d.po72play){if(typeof Play30!=="undefined")Play30.toggle(d.po72play);return;}
     if(d.po72imp){b.parentNode.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b));return;}
-    if(d.po72dow){b.classList.toggle("on");b.setAttribute("aria-pressed",b.classList.contains("on"));const on=!!document.querySelector("#po72fW .on"),dl=b.closest(".po72dl");if(dl)dl.classList.toggle("po72isrep",on);
+    if(d.po72dow){b.classList.toggle("on");b.setAttribute("aria-pressed",b.classList.contains("on"));if(this.M&&this.M.k==="rule")return;const on=!!document.querySelector("#po72fW .on"),dl=b.closest(".po72dl");if(dl)dl.classList.toggle("po72isrep",on);
       const rp=document.getElementById("po72fRp");if(rp)rp.hidden=!on;const okb=document.getElementById("po72fOk");if(okb)okb.textContent=T1(on?UI.po72GiveRep:UI.po72Give);return;}
     if(d.po72rules){this.openM({k:"rules"});this.loadRules();return;}
+    if(d.po72rpe){this.openM({k:"rule",rid:d.po72rpe});return;}
     if(d.po72rp){if(d.po72rp==="delete"&&!await Dlg.confirm(T1(UI.po72Del),T1(UI.po72RuleDelQ),true))return;if(await this.ruleAct(d.id,d.po72rp))await this.loadRules();return;}
     if(d.po72star){this.M.r=+d.po72star;this.paintStars();return;}
     if(d.po72edit){this.openM({k:"edit",id:this.M.id});return;}
@@ -26589,7 +26596,7 @@ window.UZ21=Object.assign(window.UZ21||{},{"Новое":"Yangi",
   "Отчёт без текста не отправить. Принимая отчёт, руководитель ставит оценку от 1 до 5; возврат — в «Новое» с причиной и красной отметкой.":"Matnsiz hisobot yuborilmaydi. Hisobotni qabul qilganda rahbar 1 dan 5 gacha baho qoʻyadi; qaytarish — sabab va qizil belgi bilan «Yangi»ga.",
   "Напоминания приходят сами: «примите сегодня», за день до срока, в день срока, при просрочке — каждое рабочее утро; руководителю — «не принято вовремя».":"Eslatmalar oʻzi keladi: «bugun qabul qiling», muddatdan bir kun oldin, muddat kuni, kechikkanda — har ish kuni ertalab; rahbarga — «oʻz vaqtida qabul qilinmadi».",
   "На телефоне колонки — вкладками, шаги — крупными кнопками.":"Telefonda ustunlar — yorliqlar, qadamlar — katta tugmalar."});
-window.UZ21=Object.assign(window.UZ21||{},{"Повторяющиеся поручения: в окне нового поручения выберите дни недели (например, понедельник и суббота) и срок выполнения — портал сам будет выдавать поручение в эти дни с 08:00, принять его нужно в день выдачи. Кнопка «Повторы» на доске показывает все повторы: пауза, возобновление, удаление; выданные поручения при удалении остаются. На телефоне кнопка «Поручения» стоит в шапке.":"Takrorlanuvchi topshiriqlar: yangi topshiriq oynasida hafta kunlarini (masalan, dushanba va shanba) va bajarish muddatini tanlang — portal shu kunlari soat 08:00 dan topshiriqni oʻzi beradi, uni berilgan kuni qabul qilish kerak. Doskadagi «Takrorlar» tugmasi barcha takrorlarni koʻrsatadi: toʻxtatish, davom ettirish, oʻchirish; oʻchirilganda berilgan topshiriqlar qoladi. Telefonda «Topshiriqlar» tugmasi yuqori panelda turadi.",
+window.UZ21=Object.assign(window.UZ21||{},{"Повторяющиеся поручения: в окне нового поручения выберите дни недели (например, понедельник и суббота) и срок выполнения — портал сам будет выдавать поручение в эти дни с 08:00, принять его нужно в день выдачи. Кнопка «Повторы» на доске показывает все повторы: изменить, пауза, возобновление, удаление; выданные поручения при удалении остаются. На телефоне кнопка «Поручения» стоит в шапке.":"Takrorlanuvchi topshiriqlar: yangi topshiriq oynasida hafta kunlarini (masalan, dushanba va shanba) va bajarish muddatini tanlang — portal shu kunlari soat 08:00 dan topshiriqni oʻzi beradi, uni berilgan kuni qabul qilish kerak. Doskadagi «Takrorlar» tugmasi barcha takrorlarni koʻrsatadi: oʻzgartirish, toʻxtatish, davom ettirish, oʻchirish; oʻchirilganda berilgan topshiriqlar qoladi. Telefonda «Topshiriqlar» tugmasi yuqori panelda turadi.",
   "Пн":"Du",
   "Вт":"Se",
   "Ср":"Ch",
@@ -26614,6 +26621,9 @@ window.UZ21=Object.assign(window.UZ21||{},{"Повторяющиеся пору�
   "выдано {n}, последний раз {d}":"{n} marta berildi, oxirgi marta {d}",
   "ещё не выдавалось":"hali berilmagan",
   "Повтор создан":"Takror yaratildi",
+  "Изменить повтор":"Takrorni oʻzgartirish",
+  "Повтор изменён":"Takror oʻzgartirildi",
+  "Выберите дни недели":"Hafta kunlarini tanlang",
   "Повторяющееся":"Takrorlanuvchi",
   "Создать повтор":"Takror yaratish"});
 (function(){const st=document.createElement("style");st.textContent=`
