@@ -10447,7 +10447,7 @@ const Mob20={
    появляется плашка «Доступна новая версия» с кнопкой «Обновить». Сам страницу не перезагружает (чтобы не потерять
    набранный текст). Вход при обновлении сохраняется. Номер сборки вписывает build.js. Не работает с файла (file://). */
 Object.assign(UI,{upd20:"Доступна новая версия портала||门户有新版本",updBtn20:"Обновить||刷新",updLater20:"Позже||稍后"});
-const ZC_BUILD="2ee343550f12";
+const ZC_BUILD="907174bd9692";
 const Upd20={
   id:ZC_BUILD,shown:false,last:0,
   async check(){
@@ -18866,6 +18866,80 @@ const Mob70={
   if(document.readyState==="complete")setTimeout(run,0);else window.addEventListener("load",()=>setTimeout(run,0));
   const mo=new MutationObserver(m=>{if(m.some(x=>[...x.addedNodes].some(n=>(n.nodeName==="STYLE"||n.nodeName==="LINK")&&n.id!=="mb70css"&&n.id!=="mb70fonts"))){clearTimeout(Mob70._t3);Mob70._t3=setTimeout(run,150);}});
   mo.observe(document.head,{childList:true});if(document.body)mo.observe(document.body,{childList:true});
+})();
+
+
+/* ═══════════════════════════ sections/mobile · ТЕЛЕФОН: ОБНОВИТЬ — КНОПКА В ШАПКЕ И «ПОТЯНУТЬ ВНИЗ» (слово владельца 02.12.2026) ═══════════════════════════
+   Правила — sections/mobile/ПРАВИЛА.md (Тф-16, Тф-17). Только ширина до 700. Сервер не участвует.
+   • Тф-16: в шапке телефона — круглая кнопка «Обновить» (та же, что в окне приложения на компьютере), слева от «Плана на день».
+     Нажатие перезагружает портал: подтягивается всё новое и новая версия, если её опубликовали.
+   • Тф-17: страница, прокрученная до самого верха, обновляется, если потянуть её пальцем вниз: появляется круглый значок,
+     на 80 точках он поворачивается и пишет «Отпустите — обновить»; отпустили — обновление, вернули палец назад — ничего.
+     Не срабатывает: в открытых окнах, в «Плане на день», в меню «Ещё», в переписке чата, когда страница не в самом верху
+     и во время перетаскивания заметок.
+   Прежний запрет «резинки» по краям (Тф-1) не меняется: браузер сам страницу не тянет, это делает только этот модуль. */
+Object.assign(UI,{mb73Pull:"Потяните, чтобы обновить||下拉刷新",mb73Rel:"Отпустите — обновить||松开即可刷新",mb73Go:"Обновляю…||正在刷新…"});
+window.UZ21=Object.assign(window.UZ21||{},{"Потяните, чтобы обновить":"Yangilash uchun torting","Отпустите — обновить":"Qoʻyib yuboring — yangilanadi","Обновляю…":"Yangilanmoqda…"});
+const Mob73={
+  TH:80,MAX:130,
+  on(){return typeof Mob70!=="undefined"&&Mob70.on()&&Mob70.staff();},
+  reload(){location.reload();},   /* в тестах подменяется */
+  /* Тф-16: кнопка в шапке — та же, что делает Push21 в окне приложения; на телефоне её делаем всегда */
+  btn(){if(!this.on()||document.getElementById("rl21Btn"))return;try{if(!U())return;}catch(e){return;}
+    const first=document.querySelector("#whoBox .hb21")||document.getElementById("bellBtn");if(!first)return;
+    const b=document.createElement("button");b.type="button";b.id="rl21Btn";b.className="bell hb21";b.title=T1(UI.pw21Reload||"Обновить||刷新");b.setAttribute("aria-label",b.title);
+    const NS="http://www.w3.org/2000/svg",s=document.createElementNS(NS,"svg");s.setAttribute("viewBox","0 0 24 24");s.setAttribute("aria-hidden","true");
+    ["M21 12a9 9 0 1 1-2.64-6.36","M21 3v6h-6"].forEach(d=>{const p=document.createElementNS(NS,"path");p.setAttribute("d",d);s.appendChild(p);});
+    b.appendChild(s);b.onclick=e=>{e.stopPropagation();Mob73.reload();};first.before(b);},
+  /* Тф-17: где можно тянуть */
+  BLOCK:".ov.open,#msheet,#pl36.open,#nt30pop.open,#mb70sh,.filters.mb70flo,#nbmenu64,#ch22msgs,.nbghost",
+  can(t){if(!this.on())return null;const vp=document.getElementById("viewPage");if(!vp||!t||!t.closest||!vp.contains(t))return null;
+    if(document.querySelector(".ov.open,#msheet,#pl36.open,#nt30pop.open,#mb70sh,.filters.mb70flo,#nbmenu64,.nbghost"))return null;
+    if(t.closest("#ch22msgs,input,textarea,select,[contenteditable]"))return null;
+    if(vp.scrollTop>0)return null;
+    /* внутренний прокручиваемый блок, который сам не в начале, — тянет он, а не страница */
+    for(let e=t;e&&e!==vp;e=e.parentElement){const cs=getComputedStyle(e);if(/(auto|scroll)/.test(cs.overflowY)&&e.scrollHeight>e.clientHeight+1&&e.scrollTop>0)return null;}
+    return vp;},
+  ind(){let d=document.getElementById("mb73");if(d)return d;d=document.createElement("div");d.id="mb73";d.setAttribute("aria-hidden","true");
+    d.innerHTML='<i><svg viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 3v6h-6"/></svg></i><span></span>';document.body.appendChild(d);return d;},
+  show(dy){const d=this.ind(),k=Math.min(1,dy/this.TH),top=document.querySelector(".app>.top"),h=top?top.getBoundingClientRect().bottom:56;
+    d.style.top=(h-46+Math.min(dy,this.MAX)*0.75)+"px";d.style.opacity=String(Math.min(1,dy/30));d.querySelector("svg").style.transform=`rotate(${Math.round(k*300)}deg)`;
+    d.classList.toggle("ready",dy>=this.TH);d.querySelector("span").textContent=T1(dy>=this.TH?UI.mb73Rel:UI.mb73Pull);},
+  hide(){const d=document.getElementById("mb73");if(d){d.classList.add("back");setTimeout(()=>d.remove(),220);}}
+};
+(function(){const st=document.createElement("style");st.id="mb73css";st.textContent=`
+#mb73{display:none}
+@media (max-width:700px){
+  /* Тф-16: кнопка «Обновить» видна и на телефоне (раньше на узком экране пряталась в меню «Ещё») */
+  body.mb70st:not(.client-ui) .top #rl21Btn{display:inline-flex!important;width:44px!important;height:44px!important;margin-left:0!important;flex:none;align-items:center;justify-content:center}
+  body.mb70st:not(.client-ui) .top #rl21Btn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  body.mb70st:not(.client-ui) .top .mb70t{font-size:17px}
+  /* Тф-17: значок «потяните — обновить» */
+  #mb73{display:flex;position:fixed;left:50%;z-index:140;transform:translateX(-50%);align-items:center;gap:8px;padding:6px 14px 6px 6px;border-radius:999px;background:var(--surface);color:var(--ink-2);
+    box-shadow:0 6px 20px -6px rgba(0,0,0,.35),0 0 0 1px var(--line);font:600 13px var(--font,inherit);white-space:nowrap;pointer-events:none;transition:background .15s,color .15s}
+  #mb73 i{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;background:var(--surface2)}
+  #mb73 svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  #mb73.ready{background:var(--pri);color:#fff}#mb73.ready i{background:rgba(255,255,255,.18)}
+  #mb73.spin svg{animation:mb73r .7s linear infinite}
+  #mb73.back{opacity:0!important;transition:opacity .2s}
+  @keyframes mb73r{to{transform:rotate(360deg)}}
+}`;document.head.appendChild(st);
+  /* кнопка: после каждой перерисовки шапки (как у Push21) */
+  if(typeof renderWho==="function"){const _rw=renderWho;renderWho=function(){const r=_rw.apply(this,arguments);try{Mob73.btn();}catch(e){console.warn("mob73",e);}return r;};}
+  const mqOn=()=>{try{Mob73.btn();}catch(e){}};if(Mob70.mq.addEventListener)Mob70.mq.addEventListener("change",mqOn);else if(Mob70.mq.addListener)Mob70.mq.addListener(mqOn);
+  setTimeout(mqOn,0);
+  /* потянуть вниз */
+  let P=null;
+  document.addEventListener("touchstart",e=>{if(e.touches.length!==1){P=null;return;}const vp=Mob73.can(e.target);if(!vp){P=null;return;}const t=e.touches[0];P={x:t.clientX,y:t.clientY,dy:0,on:false};},{passive:true});
+  document.addEventListener("touchmove",e=>{if(!P)return;const t=e.touches[0],dx=t.clientX-P.x,dy=t.clientY-P.y;
+    if(!P.on){if(Math.abs(dx)>Math.abs(dy)&&Math.abs(dx)>8){P=null;return;}if(dy<6){if(dy<-6)P=null;return;}
+      const vp=document.getElementById("viewPage");if(!vp||vp.scrollTop>0||document.querySelector(".nbghost")){P=null;return;}P.on=true;}
+    /* сопротивление: чем дальше тянут, тем медленнее идёт значок */
+    P.dy=dy>0?dy*0.6:0;if(e.cancelable)e.preventDefault();Mob73.show(P.dy);},{passive:false});
+  const end=()=>{if(!P)return;const p=P;P=null;if(!p.on)return;
+    if(p.dy>=Mob73.TH){const d=Mob73.ind();d.classList.add("spin","ready");d.querySelector("span").textContent=T1(UI.mb73Go);setTimeout(()=>Mob73.reload(),150);}
+    else Mob73.hide();};
+  document.addEventListener("touchend",end);document.addEventListener("touchcancel",()=>{if(P&&P.on)Mob73.hide();P=null;});
 })();
 
 
