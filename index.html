@@ -10447,7 +10447,7 @@ const Mob20={
    появляется плашка «Доступна новая версия» с кнопкой «Обновить». Сам страницу не перезагружает (чтобы не потерять
    набранный текст). Вход при обновлении сохраняется. Номер сборки вписывает build.js. Не работает с файла (file://). */
 Object.assign(UI,{upd20:"Доступна новая версия портала||门户有新版本",updBtn20:"Обновить||刷新",updLater20:"Позже||稍后"});
-const ZC_BUILD="5fd7ff25039c";
+const ZC_BUILD="46f1db314934";
 const Upd20={
   id:ZC_BUILD,shown:false,last:0,
   async check(){
@@ -10530,7 +10530,7 @@ const _side21=renderSide;renderSide=function(){const r=_side21.apply(this,argume
 const SET21_ICO={gear:"M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z",
   bell:"M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0",key:"M15.5 7.5a3.5 3.5 0 1 1-4.9 4.9L4 19v2h2l.5-.5V19h2v-2h2l1.6-1.6a3.5 3.5 0 0 1 3.4-7.9z",
   out:"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"};
-const APP_VERSION21="3.6";   // версия системы для пользователей — показывается в нижнем левом углу
+const APP_VERSION21="3.7";   // версия системы для пользователей — показывается в нижнем левом углу
 const Set21={
   svg(d){return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;},
   ensure(){
@@ -12070,6 +12070,13 @@ const HELP21={
     "Руководитель (тот, кто дал поручение, или управляющий адвокат): «+ Поручение» — название, описание, исполнитель, срок, «принять до», важность (обычное, важное, срочное), вложения. «Принять отчёт» — с оценкой от 1 до 5 звёзд, без оценки принять нельзя; «Вернуть» — с причиной. В «Сделано» видны поручения за 7 дней, остальное — в архиве.||上级（下达人或管理律师）：“+ 指令”——名称、说明、执行人、期限、“接受期限”、重要程度（普通、重要、紧急）、附件。“通过报告”须给出1–5星评分，不评分无法通过；“退回”须填写原因。“已完成”显示近7天的指令，其余在归档中。",
     "Повторяющиеся поручения: в окне нового поручения выберите дни недели (например, понедельник и суббота) и срок выполнения — портал сам будет выдавать поручение в эти дни с 08:00, принять его нужно в день выдачи. Кнопка «Повторы» на доске показывает все повторы: изменить, пауза, возобновление, удаление; выданные поручения при удалении остаются. На телефоне кнопка «Поручения» стоит в шапке.||重复指令：新建指令时选择星期（例如周一和周六）和完成期限，系统将在这些日期 08:00 起自动下达，须在下达当天接受。看板上的“重复指令”按钮显示全部规则：修改、暂停、恢复、删除；删除后已下达的指令保留。手机上“指令”按钮位于顶部栏。",
     "Задачи по делу создаются внутри дела; комментарии к задаче приходят участникам в «События».||案件任务在案件内创建；任务评论会通过“事件”通知参与者。"]},
+   {id:"asst",t:"Помощник адвоката||律师助理",b:[
+    "«Помощник адвоката» работает у одного или нескольких адвокатов и юристов. У кого он работает, задаёт управляющий адвокат. Дело помощник сам не ведёт, деньги (стоимость, оплаты, доли) не видит.||“律师助理”协助一名或多名律师、法务。协助对象由管理律师指定。助理不独立办案，看不到金额（费用、付款、分成）。",
+    "Добавить помощника в дело: карточка дела → «Команда» → строка «Помощники» → «Изменить». Ведущий дела добавляет только своего помощника, управляющий адвокат — любого. Помощник видит только те дела, куда его добавили.||将助理加入案件：案件卡片 →“团队”→“助理”一行 →“修改”。主办律师只能添加自己的助理，管理律师可添加任何助理。助理只能看到被加入的案件。",
+    "В своём деле помощник добавляет файлы, события и сроки, загружает важные документы и их новые версии — они остаются черновиком. Отметки «проверен» и «подписан» ставит адвокат. Удалять помощник ничего не может; каждое его действие записывается в историю дела.||助理可在自己的案件中添加文件、事件和期限，上传重要文件及其新版本——均为草稿。“已审核”和“已签署”由律师标记。助理不能删除任何内容；其每一步操作都记录在案件历史中。",
+    "Заявка от помощника: кнопка «+ Новая заявка» на его главной. Он указывает, кого предложить ведущим, — из тех, у кого работает. Ведущего и условия назначает управляющий адвокат обычным порядком.||助理登记委托：其首页的“+ 新委托”按钮。助理须从协助对象中选择建议的主办律师。主办律师及条件由管理律师按常规流程指定。",
+    "Поручение помощнику даёт тот, у кого он работает, или управляющий адвокат; сам помощник поручений не даёт. Работу проверяет тот, кто дал поручение: принимает с оценкой или возвращает. На доске поручений — строка «Загрузка помощников»: сколько поручений и дел у каждого.||向助理下达指令的是其协助对象或管理律师；助理本人不下达指令。工作由下达指令者审核：评分通过或退回。指令看板上有“助理工作量”一行：每位助理的指令数和案件数。",
+    "Если привязку к адвокату сняли, помощник остаётся в делах, куда уже добавлен, пока его не уберут из дела, и доводит выданные поручения до конца. Новые поручения прежний адвокат дать ему уже не может.||解除与律师的协助关系后，助理仍留在已加入的案件中，直到被移出，并完成已下达的指令。原律师不能再向其下达新指令。"]},
    {id:"msg",t:"Сообщения и уведомления||消息与通知",b:[
     "Сообщения коллегам приходят сразу, без обновления страницы, и считаются только в «Сообщениях».||同事消息即时送达，无需刷新页面，仅计入“消息”。",
     "В «События» попадают события по делам и задачам, сообщения и файлы клиента, комментарии к задачам.||“事件”中显示案件与任务事件、客户消息与文件、任务评论。",
@@ -12104,6 +12111,7 @@ const HELP21={
    {id:"acc",t:"Учётки и доступы||账号与权限",b:[
     "«Управление» → «Доступы и журнал» → вкладка «Доступы» → «+ Создать аккаунт»: логин, ФИО, должность, подразделение и роль доступа: «Управляющий адвокат», «Адвокат» или «Юрист». Пароль — без символов l, I, O, 0, 1.||“管理”→“权限与日志”→“账号权限”标签→“+ 创建账号”：登录名、姓名、职位、部门及权限角色：“管理合伙人”或“律师”。密码中不要使用l、I、O、0、1。",
     "«Юрист» — всё как у адвоката, но без судебных дел: раздела «Судебные дела» у него нет, в судебное дело его не поставить. Юрист работает в ООО: в дела адвокатской фирмы его не добавить. Ставка — как у адвоката. Если его дело перевели в суд, в деле видна пометка «Дело переведено в суд» с номером судебного дела.||“法务”——与律师相同，但不处理诉讼案件：没有“诉讼案件”栏目，不能被加入诉讼案件。法务属于有限公司：不能被加入律师事务所的案件。费率与律师相同。如其案件已移交法院，案件中会显示“案件已移交法院”及诉讼案件编号。",
+    "«Помощник адвоката» — роль учётки: «Создать учётку» или «Изменить доступ» → «Помощник адвоката», затем кнопка «Работает у» — выберите адвокатов и юристов. Перевести помощника к другому адвокату может только управляющий адвокат. Как с ним работать — в теме «Помощник адвоката».||“律师助理”——账号角色：“创建账号”或“修改权限”→“律师助理”，然后点击“协助对象”按钮——选择律师和法务。只有管理律师可以将助理调至其他律师。使用方法见“律师助理”主题。",
     "«Изменить доступ» меняет роль. Матрица прав показывает, какие разделы видит каждая роль.||“修改权限”可更改角色。权限矩阵显示各角色可见的栏目。",
     "Адвокат видит только свои дела (где он участник), их клиентов, корреспонденцию и свои финансы.||律师只能看到自己参与的案件、其客户、函件及本人财务。"]},
    {id:"cal",t:"Календарь||日历",b:[
@@ -12122,6 +12130,7 @@ const HELP21={
     "Полный набор: компания — название, ИНН, руководитель, адрес, банк, счёт, МФО, контактное лицо, телефон; физлицо — ФИО, ПИНФЛ, паспорт, адрес, телефон.||完整信息：公司——名称、税号、负责人、地址、银行、账号、MFO、联系人、电话；个人——姓名、个人识别号、护照、地址、电话。"]},
    {id:"fin",t:"Финансы и зарплата||财务与工资",b:[
     "Параметры оплаты (проценты, минимумы, налоги, курс) задаёт управляющий адвокат в «Финансах». Адвокат видит свои ставки в «Мой доход» и «Обзоре».||付款参数（比例、保底、税费、汇率）由管理合伙人在“财务”中设定。律师可在“我的收入”和“概览”中查看本人费率。",
+    "Помощник адвоката в «Зарплатах» — только оклад в сумах: кнопка «Изменить оклад» в его строке. Процентов от дел и минимума исполнителя у него нет. Оклад задаёт только управляющий адвокат.||律师助理在“工资”中仅有底薪（苏姆）：其所在行的“修改底薪”按钮。没有案件提成和执行人保底。底薪仅由管理律师设定。",
     "Расчёт зарплаты утверждается после проверки; система пересчитывает его по данным сервера и не даёт утвердить, если числа не совпадают.||工资核算须核对后批准；系统会按服务器数据重新计算，数据不一致时无法批准。"]},
    {id:"trlog",t:"Переводчик: история и нарушения||翻译：记录与违规",b:[
     "«Помощь» → «Переводы»: что требует внимания (с текстом и причиной), последний перевод каждого сотрудника и число переводов за 30 дней. Тексты обычных переводов не хранятся.||“帮助”→“翻译记录”：需关注的记录（含原文与原因）、每位员工最近一次翻译及30天翻译次数。普通翻译内容不保存。",
@@ -12132,6 +12141,7 @@ const HELP21={
   ]
  },
  news:[
+{id:"v37as",d:"2026-12-03",t:"Версия 3.7: роль «Помощник адвоката»||3.7版：“律师助理”角色",b:["Новая роль — «Помощник адвоката». Работает у одного или нескольких адвокатов и юристов (кнопка «Работает у» в учётке), видит только дела, куда его добавили, без денег. Добавляет файлы, события и черновики документов, регистрирует заявки с предложенным ведущим, выполняет поручения. В «Зарплатах» — только оклад. Подробности — «Помощь» → «Помощник адвоката».||新角色——“律师助理”。协助一名或多名律师、法务（账号中的“协助对象”按钮），只能看到被加入的案件，不显示金额。可添加文件、事件和文件草稿，登记委托并建议主办律师，执行指令。“工资”中仅有底薪。详见“帮助”→“律师助理”。"]},
 {id:"v36po",d:"2026-12-01",t:"Версия 3.6: поручения — доска||3.6版：指令看板",b:["«Поручения» теперь — доска из пяти колонок: «Новое», «Принято», «В работе», «На проверке», «Сделано». Карточку можно перетащить или нажать кнопку на ней; пустые колонки сворачиваются; доску можно двигать, удерживая мышь.||“指令”现为五列看板：“新指令”“已接受”“进行中”“待审核”“已完成”。卡片可拖动或点击按钮；空列自动收窄；按住鼠标可左右拖动看板。","Новое поручение: название, описание, важность, «принять до», файл, фото или голосовое. В поручении — комментарии; непрочитанные выделены цветом.||新指令：名称、说明、重要程度、“接受期限”、文件、照片或语音。指令内可评论；未读评论以颜色标出。","Отчёт без текста не отправить. Принимая отчёт, руководитель ставит оценку от 1 до 5; возврат — в «Новое» с причиной и красной отметкой.||报告必须有文字。上级通过报告时须给出1–5星评分；退回的指令带原因和红色标记回到“新指令”。","Напоминания приходят сами: «примите сегодня», за день до срока, в день срока, при просрочке — каждое рабочее утро; руководителю — «не принято вовремя».||系统自动提醒：“请今日接受”、到期前一天、到期当天，逾期后每个工作日早晨；上级会收到“未按时接受”。","На телефоне колонки — вкладками, шаги — крупными кнопками.||手机上各列以标签页显示，操作为大按钮。","Повторяющиеся поручения: в окне нового поручения выберите дни недели (например, понедельник и суббота) и срок выполнения — портал сам будет выдавать поручение в эти дни с 08:00, принять его нужно в день выдачи. Кнопка «Повторы» на доске показывает все повторы: изменить, пауза, возобновление, удаление; выданные поручения при удалении остаются. На телефоне кнопка «Поручения» стоит в шапке.||重复指令：新建指令时选择星期（例如周一和周六）和完成期限，系统将在这些日期 08:00 起自动下达，须在下达当天接受。看板上的“重复指令”按钮显示全部规则：修改、暂停、恢复、删除；删除后已下达的指令保留。手机上“指令”按钮位于顶部栏。"]},
 {id:"v32osh",d:"2026-11-05",t:"Версия 3.2: исправления по вашим сообщениям, новый вид блоков и «Рост фирмы»||3.2版：根据您的反馈修复、新版区块样式与“事务所增长”",b:["«История» дела открывается без ожидания: сервер больше не ищет дело по тексту записи; журнал по делу загружается при открытии вкладки, при обрыве связи — понятное сообщение и «Обновить».||案件“历史”即时打开：服务器不再按记录文本查找案件；日志在打开标签页时加载，断网时给出明确提示和“刷新”。","Скриншот оплаты открывается у управляющего партнёра и участников дела (раньше — «Нет доступа»); файлы показываются во встроенном окне с кнопками «Скачать» и «Открыть в новой вкладке»; при обрыве загрузки — «Повторить загрузку».||付款截图现在管理合伙人和案件参与人都能打开（之前显示“无权访问”）；文件在内置窗口中显示，带“下载”和“在新标签页打开”；上传中断时可“重新上传”。","Задачи ИИ об оплате закрываются сами, когда дело оплачено; метки «Сделано» больше нет; «Просроченных задач» у сотрудника считает только его задачи.||案件付款后，AI 的收款任务自动关闭；取消了“已完成”标签；员工的“逾期任务”只统计本人任务。","Календарь: событие можно удалить (кнопка «Удалить», с записью в «Истории» дела); в списке «Ответственный» всегда есть вы сами.||日历：可以删除事件（“删除”按钮，记入案件“历史”）；“负责人”列表中始终包含您本人。","Уведомление о сообщении приходит всегда, кроме случая, когда у вас открыт именно этот чат; в «Проверке уведомлений» — пошаговая инструкция для Windows и телефона.||消息通知总会送达，除非您正打开着该聊天；“通知检查”中提供 Windows 与手机的分步说明。","Новый вид блоков на всех страницах: сапфировая шапка со значком, мягкая тень по краям. Суммы в полях вводятся с разрядами (6 000 000). Логотип в боковой панели ведёт на главную.||所有页面区块采用新样式：带图标的蓝宝石色标题栏与柔和阴影。金额输入自动分组（6 000 000）。侧栏徽标返回首页。","Главная, «Рост фирмы»: открыто и закрыто всего, сравнение по месяцам со средним, текущий месяц с отметкой «где надо быть сегодня» и своя цель вместо среднего.||首页“事务所增长”：开立与结案总数、按月与平均值比较、本月进度及“今日应达”标记，可设自定目标代替平均值。"]},
 {id:"v31docs",d:"2026-11-02",t:"Версия 3.1: документы дела и юрист в разовых услугах||3.1版：案件文件与法务参与单次服务",b:["Документы дела: файл или ссылку можно удалить кнопкой 🗑 (управляющий адвокат, ведущий, исполнитель; удаление — в «Истории» дела). Не удаляются файл, который виден клиенту, КП, договор и важный документ.||案件文件：可用 🗑 删除文件或链接（管理律师、主办律师、执行人；删除记入案件“历史”）。客户可见的文件、报价、合同和重要文件不可删除。","В «Прикрепить файл» можно выбрать сразу несколько файлов; перетаскивание и вставка через Ctrl+V тоже принимают несколько.||“附加文件”可同时选择多个文件；拖放和 Ctrl+V 粘贴同样支持多个文件。","В разовой услуге адвокатской фирмы юрист может быть исполнителем и участником команды. Вести такое дело по-прежнему может только адвокат.||在律所的单次服务中，法务可担任执行人和团队成员。主办此类案件的仍只能是律师。"]},
@@ -25781,6 +25791,253 @@ document.addEventListener("click",ev=>{if(!ev.target.closest)return;const b=ev.t
 if(typeof Ov36!=="undefined"){if(!Ov36.BL.some(x=>x[0]==="cn"))Ov36.BL.splice(1,0,["cn",UI.cn4Ov,"oneoff"]);Ov36.ICO.cn=Ov36.ICO.oneoff;
   const _c=Ov36.calc.bind(Ov36);Ov36.calc=function(){const d=_c();if(d&&!d.cn)d.cn=[];return d;};}
 
+/* ═══════════════════════════ версия 3.7 · РОЛЬ «ПОМОЩНИК АДВОКАТА», ЭТАП 1 — СЛОЙ ПОРТАЛА (решения владельца 02.12.2026) ═══════════════════════════
+   Правила — sections/advassist/ПРАВИЛА.md (Па-1 … Па-7), сервер — миграция 20261202000200_adv_assist.sql. Файл подключается последним (build.js, tail).
+   Все проверки — на сервере; здесь только вид:
+   • роль учётки: data.access = "advassist"; подпись, «Создать учётку», «Изменить доступ»;
+   • привязка «у кого работает»: кнопка в списке учёток (только УП), окно с отметками; хранится в public.assist_links,
+     меняется через public.assist_links_set; в портале — S.assistLinks = { помощник: [адвокаты и юристы] };
+   • помощника нет в списках «ведущий», «исполнитель», «проверяющий», «команда» формы дела (дело он не ведёт);
+   • меню помощника на этапе 1: Главная, Календарь, Помощь (дела — этап 2, заявки — этап 3, окончательное меню — этап 5);
+   • запись дела напрямую запрещена. */
+Object.assign(UI,{acc21As:"Помощник адвоката||律师助理",as1NoRight:"Помощник адвоката не меняет дело напрямую||律师助理不能直接修改案件",
+  as1RoleHint:"Помощник адвоката — работает при адвокатах и юристах, дело сам не ведёт, деньги не видит; у кого работает — задаёт управляющий адвокат||律师助理——协助律师和法务工作，不独立办案，不可查看金额；由管理律师指定其协助对象",
+  as1Btn:"Работает у||协助对象",as1None:"не назначено||未指定",as1Title:"У кого работает помощник||助理的协助对象",
+  as1Text:"Отметьте адвокатов и юристов, у которых работает помощник. Можно несколько. Доступ к делам помощник получает отдельно — когда его добавят в дело.||请勾选该助理协助的律师和法务，可多选。案件访问权限需另行添加到案件后获得。",
+  as1Whom:"Адвокаты и юристы||律师和法务",as1OnlyMp:"Привязку помощника меняет только управляющий адвокат||仅管理律师可修改助理的协助对象",
+  as1NotLead:"Помощник адвоката дело не ведёт — выберите адвоката или юриста||律师助理不独立办案——请选择律师或法务"});
+window.UZ21=Object.assign(window.UZ21||{},{"Помощник адвоката":"Advokat yordamchisi","Помощник адвоката не меняет дело напрямую":"Advokat yordamchisi ishni bevosita oʻzgartirmaydi",
+  "Помощник адвоката — работает при адвокатах и юристах, дело сам не ведёт, деньги не видит; у кого работает — задаёт управляющий адвокат":"Advokat yordamchisi — advokat va yuristlar qoshida ishlaydi, ishni oʻzi yuritmaydi, pulni koʻrmaydi; kimda ishlashini boshqaruvchi advokat belgilaydi",
+  "Работает у":"Kimda ishlaydi","не назначено":"belgilanmagan","У кого работает помощник":"Yordamchi kimda ishlaydi",
+  "Отметьте адвокатов и юристов, у которых работает помощник. Можно несколько. Доступ к делам помощник получает отдельно — когда его добавят в дело.":"Yordamchi ishlaydigan advokat va yuristlarni belgilang. Bir nechtasini tanlash mumkin. Ishlarga kirishni yordamchi alohida oladi — uni ishga qoʻshishganda.",
+  "Адвокаты и юристы":"Advokatlar va yuristlar","Привязку помощника меняет только управляющий адвокат":"Yordamchi biriktiruvini faqat boshqaruvchi advokat oʻzgartiradi",
+  "Помощник адвоката дело не ведёт — выберите адвоката или юриста":"Advokat yordamchisi ishni yuritmaydi — advokat yoki yuristni tanlang"});
+S.assistLinks=S.assistLinks||{};
+const As1={
+  isAcc(a){a=a||{};if((a.funcs||[]).some(f=>f==="founder"||f==="managing"))return false;return a.access==="advassist";},
+  on(){const u=typeof U==="function"?U():null;return !!u&&!(typeof isClient==="function"&&isClient())&&this.isAcc((S.accounts||{})[u.login]||u);},
+  isEmp(e){const a=typeof accByEmp==="function"?accByEmp(e):null;return !!a&&this.isAcc(a);},
+  people(){return Object.values(S.accounts||{}).filter(a=>a&&a.active!==false&&a.emp&&this.isAcc(a)).map(a=>a.emp);},
+  /* у кого может быть помощник: действующие адвокат, юрист, управляющий адвокат */
+  bosses(){return Object.values(S.accounts||{}).filter(a=>a&&a.active!==false&&a.emp&&["advocate","lawyer","mp"].includes(Adv21.kind(a))).map(a=>a.emp);},
+  bossesOf(e){return (S.assistLinks[e]||[]).slice();},
+  assistantsOf(b){return Object.keys(S.assistLinks).filter(a=>(S.assistLinks[a]||[]).includes(b));},
+  srv(){return typeof SB19!=="undefined"&&!!SB19.T&&!!S.db;},
+  async load(){if(!this.srv())return;try{const rows=await SB19.T.select("assist_links");const m={};(rows||[]).forEach(r=>{(m[r.assistant]=m[r.assistant]||[]).push(r.boss);});S.assistLinks=m;}
+    catch(e){if(!/assist_links|does not exist|schema cache/i.test(String(e&&e.message||e)))console.warn("as1",e);}},
+  canSet(){return typeof isFounder==="function"&&(hasF("managing"))&&!(typeof Fo60!=="undefined"&&Fo60.on&&Fo60.on());},
+  async setLinks(login){const a=(S.accounts||{})[login];if(!a||!a.emp||!this.isAcc(a))return;if(!this.canSet()){toast(T1(UI.as1OnlyMp));return;}
+    const cur=this.bossesOf(a.emp),ppl=this.bosses();cur.forEach(e=>{if(!ppl.includes(e))ppl.push(e);});
+    const v=await Dlg.ask({title:T1(UI.as1Title)+" · "+(a.name||login),text:T1(UI.as1Text),fields:[{k:"bosses",label:T1(UI.as1Whom),type:"multi",value:cur,options:ppl.map(e=>[e,dispName(e)])}]});if(!v)return;
+    const want=(v.bosses||[]).slice().sort();if(want.join()===cur.slice().sort().join())return;
+    if(this.srv()){try{await SB19.T.rpc("assist_links_set",{emp:a.emp,bosses:want});}catch(e){toast(typeof Acc20!=="undefined"&&Acc20.msg?Acc20.msg(e):String(e&&e.message||e));return;}await this.load();}
+    else{if(want.length)S.assistLinks[a.emp]=want;else delete S.assistLinks[a.emp];audit(`Помощник адвоката ${a.name||login}: работает у ${want.map(dispName).join(", ")||"никого"}`);}
+    toast(T1(UI.saved));Cabinet.render&&Cabinet.render();}
+};
+/* роль учётки; правила адвоката («только своё») действуют; лицензии нет */
+{const _k=Adv21.kind;Adv21.kind=function(a){return As1.isAcc(a)?"advassist":_k.apply(this,arguments);};
+ const _l=Adv21.label;Adv21.label=function(k){return k==="advassist"?T1(UI.acc21As):_l.apply(this,arguments);};
+ const _o=Adv21.on;Adv21.on=function(){return As1.on()||_o.apply(this,arguments);};
+ const _lic=licensedOf;licensedOf=function(e){if(e&&As1.isEmp(e))return false;return _lic.apply(this,arguments);};}
+/* режим сервера: привязки загружаются после входа; запись дела напрямую запрещена */
+if(typeof SB19!=="undefined"){
+  const _ds=SB19.docSet.bind(SB19);SB19.docSet=async function(name,id,obj){if(name==="matters"&&this.access==="advassist")throw new Error(T1(UI.as1NoRight));return _ds(name,id,obj);};
+  if(SB19.start){const _st=SB19.start.bind(SB19);SB19.start=async function(){const r=await _st.apply(this,arguments);S.assistLinks={};if(this.kind!=="client"&&S.db)As1.load().then(()=>{if(typeof Cabinet!=="undefined"&&Cabinet.render&&document.querySelector("[data-acc21]"))Cabinet.render();});return r;};}
+  if(SB19.reset){const _rs=SB19.reset.bind(SB19);SB19.reset=function(){const r=_rs.apply(this,arguments);S.assistLinks={};return r;};}
+}
+/* форма дела: помощника нет среди ведущих, исполнителей, проверяющих и команды */
+{const _mf=Matter.fields;Matter.fields=function(m){const f=_mf.apply(this,arguments);const as=new Set(As1.people());if(!as.size)return f;
+  (f||[]).forEach(x=>{if(!x||!Array.isArray(x.options)||!["lead","reviewer","team","executors","translator","cnLawyer"].includes(x.k))return;
+    x.options=x.options.filter(o=>!(Array.isArray(o)&&as.has(o[0])));});return f;};}
+/* учётки: роль в «Создать учётку» и «Изменить доступ»; кнопка «Работает у» в списке учёток */
+if(typeof Acc20!=="undefined"){
+  const withOpt=fn=>async function(){const _ask=Dlg.ask;
+    Dlg.ask=async function(o){try{((o&&o.fields)||[]).forEach(f=>{if(f&&f.k==="access"&&Array.isArray(f.options)&&!f.options.some(x=>x[0]==="advassist")){
+        const i=f.options.findIndex(x=>x[0]==="mp");f.options.splice(i<0?f.options.length:i,0,["advassist",T1(UI.acc21As)]);f.hint=(f.hint?f.hint+". ":"")+T1(UI.as1RoleHint);}});}catch(e){}
+      return _ask.apply(this,arguments);};
+    try{return await fn.apply(this,arguments);}finally{Dlg.ask=_ask;}};
+  Acc20.newStaff=withOpt(Acc20.newStaff);Acc20.setAccess=withOpt(Acc20.setAccess);
+  const _acc=Cabinet.acc.bind(Cabinet);Cabinet.acc=function(){let h=_acc();if(!Acc20.on())return h;
+    Object.values(S.accounts||{}).forEach(a=>{if(!a||!a.login||!a.emp||!As1.isAcc(a))return;const at=`<button class="btn sm ghost" data-acc21="${esc(a.login)}">`;
+      const nm=As1.bossesOf(a.emp).map(dispName).join(", ")||T1(UI.as1None);
+      h=h.replace(at,`<button class="btn sm ghost" data-as1="${esc(a.login)}">${T1(UI.as1Btn)}: ${esc(nm)}</button> `+at);});return h;};
+  const _bind=Cabinet.bind.bind(Cabinet);Cabinet.bind=function(b){_bind(b);b.querySelectorAll("[data-as1]").forEach(el=>el.onclick=()=>As1.setLinks(el.dataset.as1));};
+}
+/* меню и переходы помощника (этап 1): дела и заявки появятся на этапах 2–3 */
+const AS1_ALLOW=new Set(["home","cal","chats","help","tasks","task","notif"]);
+{const _nav=navFor;navFor=function(){const g=_nav.apply(this,arguments);if(!As1.on())return g;
+  let help=null;g.forEach(x=>(x[1]||[]).forEach(it=>{if(it&&it[0]==="help")help=it;}));
+  const items=[["home",UI.nHome,"home"],["cal",UI.nCal,"cal"]];if(help)items.push(help);return [[UI.gWork,items]];};
+ if(typeof Route17!=="undefined"){const _nk=Route17.navKeys.bind(Route17);Route17.navKeys=function(){const s=_nk();if(!As1.on())return s;
+   [...s].forEach(k=>{if(!AS1_ALLOW.has(k))s.delete(k);});AS1_ALLOW.forEach(k=>s.add(k));return s;};}
+ const _go=Router.go.bind(Router);Router.go=function(r,arg){if(As1.on()&&!AS1_ALLOW.has(r)){r="home";arg=null;}return _go(r,arg);};}
+
+/* ═══════════════════════════ версия 3.7 · «ПОМОЩНИК АДВОКАТА», ЭТАП 2 — ДОСТУП К ДЕЛАМ, СЛОЙ ПОРТАЛА (решения владельца 02.12.2026) ═══════════════════════════
+   Правила — sections/advassist/ПРАВИЛА.md (Па-8 … Па-13), сервер — миграция 20261203000100_adv_assist_matter.sql. Подключается после as_role.js.
+   Все проверки — на сервере; здесь только вид:
+   • помощники дела — список m.assistants; в карточке, блок «Команда», строка «Помощники» и кнопка «Изменить» (УП и ведущий);
+     окно с отметками: ведущий видит только своих помощников, УП — всех; запись — public.matter_assist_set;
+   • помощник: дела читаются из public.matters_as (без денег и долей), обновление опросом раз в 20 с;
+   • меню помощника: Главная, Разовые услуги, Судебные дела, Юридическое сопровождение, Календарь, Помощь;
+   • карточка дела у помощника — как у переводчика: без сумм, оплаты и вкладки «Финансы», без кнопок этапов и правки дела
+     (что помощник может делать в деле — этап 3);
+   • главная помощника: мои дела, события, задачи, «Работаю у». */
+Object.assign(UI,{as2Row:"Помощники||助理",as2Edit:"Изменить||修改",as2Title:"Помощники дела||案件助理",as2None:"нет||无",
+  as2TextMp:"Отметьте помощников, которые работают по этому делу. Помощник увидит дело без сумм и оплаты.||请勾选参与本案的助理。助理可查看案件，但不含金额与付款。",
+  as2TextLead:"Отметьте своих помощников, которые работают по этому делу. Помощник увидит дело без сумм и оплаты. Чужого помощника добавит управляющий адвокат.||请勾选参与本案的本人助理。助理可查看案件，但不含金额与付款。其他助理由管理律师添加。",
+  as2NoPpl:"У вас пока нет помощников. Привязку задаёт управляющий адвокат: «Кадры» → учётка помощника → «Работает у».||您暂无助理。由管理律师指定：“人事”→ 助理账号 →“协助对象”。",
+  as2NoRight:"Помощника в дело добавляет управляющий адвокат или ведущий дела||助理由管理律师或主办律师添加",as2Mine:"Мои дела||我的案件",as2Boss:"Работаю у||协助对象",
+  as2Empty:"Вас пока не добавили ни в одно дело||您尚未被添加到任何案件"});
+window.UZ21=Object.assign(window.UZ21||{},{"Помощники":"Yordamchilar","Помощники дела":"Ish yordamchilari","нет":"yoʻq",
+  "Отметьте помощников, которые работают по этому делу. Помощник увидит дело без сумм и оплаты.":"Ushbu ish boʻyicha ishlaydigan yordamchilarni belgilang. Yordamchi ishni summalar va toʻlovsiz koʻradi.",
+  "Отметьте своих помощников, которые работают по этому делу. Помощник увидит дело без сумм и оплаты. Чужого помощника добавит управляющий адвокат.":"Ushbu ish boʻyicha ishlaydigan oʻz yordamchilaringizni belgilang. Yordamchi ishni summalar va toʻlovsiz koʻradi. Boshqa yordamchini boshqaruvchi advokat qoʻshadi.",
+  "У вас пока нет помощников. Привязку задаёт управляющий адвокат: «Кадры» → учётка помощника → «Работает у».":"Sizda hozircha yordamchilar yoʻq. Biriktiruvni boshqaruvchi advokat belgilaydi: «Kadrlar» → yordamchi hisobi → «Kimda ishlaydi».",
+  "Помощника в дело добавляет управляющий адвокат или ведущий дела":"Yordamchini ishga boshqaruvchi advokat yoki ishning yetakchisi qoʻshadi","Работаю у":"Kimda ishlayman",
+  "Вас пока не добавили ни в одно дело":"Sizni hozircha hech bir ishga qoʻshishmagan"});
+Object.assign(As1,{
+  _st:null,
+  of(m){return ((m&&m.assistants)||[]).filter(Boolean);},
+  mm(){const me=(U()||{}).emp;return Object.values(S.matters||{}).filter(m=>m&&!m._fact20&&this.of(m).includes(me));},
+  isMp(){const u=U();return !!u&&!isClient()&&Adv21.kind((S.accounts||{})[u.login]||u)==="mp";},
+  /* кто меняет список помощников дела: УП или ведущий (адвокат, юрист) */
+  canMatter(m){const u=U();if(!u||!m||m.status==="closed"||isClient()||this.on())return false;if(this.isMp())return true;
+    return m.lead===u.emp&&["advocate","lawyer"].includes(Adv21.kind((S.accounts||{})[u.login]||u));},
+  async setMatter(id){const m=matter(id);if(!m)return;if(!this.canMatter(m)){toast(T1(UI.as2NoRight));return;}
+    const mp=this.isMp(),me=U().emp,cur=this.of(m);let ppl=mp?this.people():this.assistantsOf(me).filter(e=>this.isEmp(e));cur.forEach(e=>{if(!ppl.includes(e))ppl.push(e);});
+    if(!ppl.length){toast(T1(UI.as2NoPpl));return;}
+    const v=await Dlg.ask({title:T1(UI.as2Title)+" · "+(m.no||""),text:T1(mp?UI.as2TextMp:UI.as2TextLead),fields:[{k:"as",label:T1(UI.as2Row),type:"multi",value:cur,options:ppl.map(e=>[e,dispName(e)])}]});if(!v)return;
+    const want=(v.as||[]).slice().sort();if(want.join()===cur.slice().sort().join())return;
+    if(this.srv()){let r;try{r=await SB19.T.rpc("matter_assist_set",{mid:id,emps:want});}catch(e){toast(String((e&&e.message)||e));return;}const m2=matter(id);if(m2)m2.assistants=Array.isArray(r)?r:want;}
+    else{const m2=matter(id);m2.assistants=want;m2.history=m2.history||[];m2.history.push({at:nowS(),by:me,what:"Помощники дела: "+(want.map(dispName).join(", ")||"нет")});await saveDoc("matters",m2);}
+    toast(T1(UI.saved));Router.render();},
+  sync(){const now=this.on();if(now===this._st)return;this._st=now;try{renderSide();Router.render();}catch(e){}},
+  first(){const mm=this.mm();return ["oneoff","court","support"].find(k=>mm.some(m=>m.svc===k))||"oneoff";}
+});
+/* «дело касается меня»: помощник — где он в списке помощников */
+{const _t=Adv21.touches;Adv21.touches=function(m){const me=(U()||{}).emp;if(m&&me&&As1.of(m).includes(me))return true;return _t.apply(this,arguments);};}
+/* режим сервера: дела помощника — из matters_as (без денег), обновление опросом */
+if(typeof SB19!=="undefined"){
+  const _tb=SB19.table.bind(SB19);SB19.table=function(n){if(n==="matters"&&this.access==="advassist")return "matters_as";return _tb(n);};
+  const _st=SB19.start.bind(SB19);SB19.start=async function(){const r=await _st.apply(this,arguments);As1._st=null;setTimeout(()=>As1.sync(),0);return r;};
+  const _cs=SB19.colSub.bind(SB19);SB19.colSub=function(name,cb,err){
+    if(name==="accounts")return _cs(name,function(){const r=cb.apply(this,arguments);setTimeout(()=>As1.sync(),0);return r;},err);
+    if(!(name==="matters"&&this.access==="advassist"))return _cs(name,cb,err);
+    let alive=true;const docs={};const push=(list,ch)=>cb(this.snap(list,ch));
+    const load=async first=>{let list;try{list=await this.colDocs("matters");}catch(e){if(first&&err)err(e);return;}if(!alive)return;
+      if(first){list.forEach(d=>docs[d.id]=d);push(list);return;}
+      const ch=[],seen={};list.forEach(d=>{seen[d.id]=1;const o=docs[d.id];if(!o)ch.push({type:"added",doc:d});else if(JSON.stringify(o.data)!==JSON.stringify(d.data))ch.push({type:"modified",doc:d});docs[d.id]=d;});
+      Object.keys(docs).forEach(id=>{if(!seen[id]){ch.push({type:"removed",doc:{id,data:{}}});delete docs[id];}});
+      if(ch.length)push(Object.values(docs),ch);};
+    load(true);const t=setInterval(()=>load(false),20000);const off=()=>{alive=false;clearInterval(t);};this.subs.push(off);return off;};
+}
+/* помощник: вид «только чтение, без денег» (тот же, что у переводчика — класс tr57ro прячет плашки оплаты и сортировку по стоимости) */
+{const _rs=renderSide;renderSide=function(){As1._st=As1.on();const r=_rs.apply(this,arguments);if(As1._st)document.body.classList.add("tr57ro");return r;};}
+{const _can=can;can=function(action,emp){if(As1.on()&&["mattersCreate","mattersEdit","corrEdit","clientsEdit","clientsCreate","payments","finance","cabinet"].includes(action))return false;return _can.apply(this,arguments);};
+ const _cv=costVisible;costVisible=function(m){if(As1.on())return false;return _cv.apply(this,arguments);};
+
+ const _sn=Stage.next;Stage.next=function(m){if(As1.on())return [];return _sn.apply(this,arguments);};
+ if(typeof Pipe!=="undefined"){const _pc=Pipe.can.bind(Pipe);Pipe.can=function(m){if(As1.on())return false;return _pc(m);};}
+ if(typeof Info5!=="undefined"){const _ci=Info5.card.bind(Info5);Info5.card=function(m){if(As1.on()&&!this.crim(m))return "";return _ci(m);};}
+ if(typeof Pay5!=="undefined"){const _cp=Pay5.card.bind(Pay5);Pay5.card=function(m){return As1.on()?"":_cp(m);};}
+ /* важные документы (этап 3): помощник загружает документ и новую версию — черновик; отметки «проверен», «подписан» ставит адвокат */
+ if(typeof Doc42!=="undefined"){const _ce=Doc42.canEd.bind(Doc42);Doc42.canEd=function(m){if(As1.on())return !!m&&m.status!=="closed"&&As1.of(m).includes(U().emp);return _ce(m);};
+   const _it=Doc42.item.bind(Doc42);Doc42.item=function(m,d,isTr){let h=_it(m,d,isTr);if(As1.on())h=h.replace(/<button[^>]*data-dc42="(rev|ok|sign)"[^>]*>[\s\S]*?<\/button>/g,"");return h;};}}
+/* карточка дела: строка «Помощники» в блоке «Команда»; у помощника нет вкладки «Финансы» */
+if(typeof Card22!=="undefined"){
+  if(Card22.teamCard){const _tc=Card22.teamCard;Card22.teamCard=function(m,MP,q){const card=_tc.apply(this,arguments);
+    try{const dl=card&&card.querySelector&&card.querySelector("dl.c22kv");const as=As1.of(m),can=As1.canMatter(m);
+      if(dl&&(as.length||can)){dl.appendChild(this.el("dt","",T1(UI.as2Row)));
+        dl.appendChild(this.hx("dd","",`<span data-as2list>${as.length?esc(as.map(dispName).join(", ")):T1(UI.as2None)}</span>`+(can?` <button type="button" class="btn sm ghost" data-as2="${esc(m.id)}">${T1(UI.as2Edit)}</button>`:"")));}}catch(e){console.warn("as2",e);}
+    return card;};}
+  const _b=Card22.build.bind(Card22);Card22.build=function(id,html,m){const out=_b(id,html,m);if(!As1.on())return out;
+    const t=document.createElement("template");t.innerHTML=out;const r=t.content;r.querySelectorAll('[data-c22tab="4"],[data-c22pane="4"]').forEach(e=>e.remove());
+    const w=r.firstElementChild;return w?w.outerHTML:out;};
+}
+document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-as2]");if(!b)return;e.preventDefault();e.stopPropagation();As1.setMatter(b.dataset.as2);},true);
+/* меню и переходы помощника (заменяет список этапа 1) */
+["matters","oneoff","court","support","matter"].forEach(k=>AS1_ALLOW.add(k));
+{const _nav=navFor;navFor=function(){const g=_nav.apply(this,arguments);if(!As1.on())return g;
+  const it=(g[0]&&g[0][1])||[];const help=it.find(x=>x&&x[0]==="help");
+  const items=[["home",UI.nHome,"home"],["oneoff",UI.nOneoff,"tasks"],["court",UI.nCourt11,"matters"],["support",UI.nSupport11,"cab"],["cal",UI.nCal,"cal"]];if(help)items.push(help);return [[UI.gWork,items]];};
+ const _go=Router.go.bind(Router);Router.go=function(r,arg){if(As1.on()&&r==="matters"&&!arg)r=As1.first();return _go(r,arg);};}
+/* главная помощника */
+{const _ws=wsType;wsType=function(){return As1.on()?"advassist":_ws.apply(this,arguments);};}
+Home.advassist=function(){const me=U().emp,mm=As1.mm().filter(m=>m.status!=="closed"),ids=new Set(As1.mm().map(m=>m.id)),
+    ev=EE().filter(e=>e.emp===me||ids.has(e.matterId||"")),tod=ev.filter(e=>e.date===todayS()),
+    ts=Object.values(S.tasks||{}).filter(t=>t.emp===me&&t.status!=="done").sort((a,b)=>(a.due||"9").localeCompare(b.due||"9")),boss=As1.bossesOf(me);
+  return `<div class="tiles">${F.tile(mm.length,UI.as2Mine,"",null,"matters")}${F.tile(tod.length,UI.tEvToday,tod.length?"red":"",null,"cal")}${F.tile(ts.length,UI.tOpen,"blue",null,"tasks")}</div>
+    <div class="empty2" data-as2boss style="text-align:left;margin:0 0 14px">${T1(UI.as2Boss)}: <b>${boss.length?esc(boss.map(dispName).join(", ")):T1(UI.as1None)}</b></div>
+    <div class="cols"><div style="display:grid;gap:14px">${F.card(UI.as2Mine,mm.length?F.matters(mm,8):`<div class="empty2">${T1(UI.as2Empty)}</div>`,["matters",UI.all])}</div>
+    <div style="display:grid;gap:14px">${F.card(UI.hEvents,F.events(ev.filter(e=>daysTo(e.date)>=0),7),["cal",UI.all])}${F.card(UI.hTasks,F.tasks(ts,7),["tasks",UI.all])}</div></div>`;};
+
+/* ═══════════════════════════ версия 3.7 · «ПОМОЩНИК АДВОКАТА», ЭТАП 3 — РАБОТА В ДЕЛЕ И ЗАЯВКИ, СЛОЙ ПОРТАЛА (решения владельца 02.12.2026) ═══════════════════════════
+   Правила — sections/advassist/ПРАВИЛА.md (Па-14 … Па-20), сервер — миграция 20261203000400_adv_assist_work.sql. Подключается после as_matter.js.
+   Все проверки — на сервере; здесь только вид:
+   • в своём деле помощник добавляет файлы (public.as_file_add), события и сроки (от своего имени), важные документы и их версии
+     (черновик; отметки ставит адвокат); остальные кнопки, которые меняют дело, скрыты;
+   • «+ Новая заявка» на главной: обычная форма заявки, поле «Ведущий» — только адвокаты и юристы, у которых помощник работает
+     (обязательное); заявка уходит через public.as_intake_new — без ведущего и условий, ведущего назначает УП;
+   • новый клиент из формы заявки — через public.as_client_new. */
+Object.assign(UI,{as3New:"+ Новая заявка||+ 新委托",as3Lead:"Предложить ведущим||建议主办",
+  as3LeadH:"Только адвокаты и юристы, у которых вы работаете. Ведущего назначает управляющий адвокат||仅限您协助的律师和法务。主办律师由管理律师指定",
+  as3NoBoss:"Вы пока ни у кого не работаете — заявку зарегистрировать нельзя. Привязку задаёт управляющий адвокат||您尚未被指定协助对象——无法登记委托。由管理律师指定",
+  as3NeedLead:"Укажите, кого предложить ведущим||请选择建议的主办律师",as3Sent:"Заявка зарегистрирована. Ведущего и условия назначит управляющий адвокат||委托已登记。主办律师及条件由管理律师指定",
+  as3Want:"Предложен ведущим||建议主办"});
+window.UZ21=Object.assign(window.UZ21||{},{"+ Новая заявка":"+ Yangi ariza","Предложить ведущим":"Yetakchi etib taklif qilish",
+  "Только адвокаты и юристы, у которых вы работаете. Ведущего назначает управляющий адвокат":"Faqat siz ishlaydigan advokat va yuristlar. Yetakchini boshqaruvchi advokat tayinlaydi",
+  "Вы пока ни у кого не работаете — заявку зарегистрировать нельзя. Привязку задаёт управляющий адвокат":"Siz hozircha hech kimda ishlamaysiz — arizani roʻyxatga olib boʻlmaydi. Biriktiruvni boshqaruvchi advokat belgilaydi",
+  "Укажите, кого предложить ведущим":"Kimni yetakchi etib taklif qilishni koʻrsating",
+  "Заявка зарегистрирована. Ведущего и условия назначит управляющий адвокат":"Ariza roʻyxatga olindi. Yetakchi va shartlarni boshqaruvchi advokat belgilaydi","Предложен ведущим":"Yetakchi etib taklif qilingan"});
+Object.assign(As1,{
+  sent:{},_intake:false,_lead:"",
+  /* кого помощник может предложить ведущим: действующие адвокаты и юристы из «Работаю у» */
+  leads(){const ok=new Set(this.bosses());return this.bossesOf((U()||{}).emp).filter(e=>ok.has(e));},
+  newIntake(){if(!this.on())return;if(!this.leads().length){toast(T1(UI.as3NoBoss));return;}return Pre24.newMatter("req");}
+});
+/* права на экранах: помощник создаёт заявку и клиента, добавляет в дело; остальное, что меняет дело, выключено (сервер всё равно откажет) */
+{const _can=can;can=function(k){if(As1.on()){if(["mattersCreate","clientsCreate","mattersEdit"].includes(k))return true;
+    if(["clientsEdit","careEdit","corrEdit","team","finance","payroll","payments","paySettings","reqManage","cabinet","deleteTask","editPersonal","editWork","editSalary","remark","assign","accounts"].includes(k))return false;}return _can.apply(this,arguments);};
+ const off=(o,f,v)=>{if(o&&typeof o[f]==="function"){const _o=o[f];o[f]=function(){return As1.on()?v:_o.apply(this,arguments);};}};
+ if(typeof Pre24!=="undefined")off(Pre24,"can",false);if(typeof KP!=="undefined")off(KP,"canStep",false);
+ if(typeof Card22!=="undefined"){off(Card22,"folderEd",false);off(Card22,"corrCan",false);off(Card22,"boardCan",false);}
+ if(typeof CF3!=="undefined")off(CF3,"can",false);if(typeof CReq!=="undefined")off(CReq,"canHandle",false);if(typeof Org21!=="undefined")off(Org21,"canGive",false);
+ if(typeof Ct27!=="undefined")off(Ct27,"can",false);if(typeof Ie33!=="undefined")off(Ie33,"can",false);
+ if(typeof Kp33!=="undefined"){off(Kp33,"canDel",false);off(Kp33,"canEdit",false);}if(typeof Dup40!=="undefined")off(Dup40,"mp",false);
+ if(typeof Cli21!=="undefined"&&Cli21.fillMin){const _f=Cli21.fillMin.bind(Cli21);Cli21.fillMin=async function(){if(As1.on())return true;return _f.apply(this,arguments);};}
+ const _lic=licensedOf;licensedOf=function(e){if(As1._intake&&!e)return true;return _lic.apply(this,arguments);};
+ const _mc=Matter.create;Matter.create=async function(){if(As1.on()&&Matter._mode24!=="req")return As1.newIntake();return _mc.apply(this,arguments);};}
+/* форма заявки: «Ведущий» — кого предложить, из «Работаю у»; в дело ведущий не записывается */
+{const _mf=Matter.fields;Matter.fields=function(m){const f=_mf.apply(this,arguments);if(!As1.on()||(m&&m.id&&(S.matters||{})[m.id]))return f;const ppl=As1.leads();
+   return (f||[]).map(x=>{if(!x||x.k!=="lead")return x;const y=Object.assign({},x,{label:T1(UI.as3Lead),type:"select",value:ppl.length===1?ppl[0]:"",options:[["","—"],...ppl.map(e=>[e,dispName(e)])],hint:T1(UI.as3LeadH),required:true});
+     delete y._hide24;delete y.check;return y;});};
+ const _ma=Matter.apply;Matter.apply=function(m,v){const isNew=!m.no&&!(S.matters||{})[m.id];const mine=As1.on()&&isNew;
+   if(mine){As1._lead=(v&&v.lead)||"";if(v)v.lead="";}let r;As1._intake=mine;try{r=_ma.apply(this,arguments);}finally{As1._intake=false;}
+   if(!mine)return r;m.lead="";m.executors=[];m.team=[];m.cnLawyer="";m.reviewer="";m.translator="";if(Array.isArray(m.assignments))m.assignments=[];
+   if(m.intake23){delete m.intake23.assign;delete m.intake23.accepted;m.intake23.src="as";m.intake23.by=U().emp;}if(v)v.pipeline="lead";m.pipeline="lead";return r;};}
+/* запись: новый клиент, новая заявка, новый файл в деле, событие от своего имени — через сервер */
+{const _sd=saveDoc;saveDoc=async function(col,obj){if(!(As1.on()&&As1.srv()))return _sd.apply(this,arguments);
+  if(col==="events"&&obj&&!(S.events||{})[obj.id]){obj.emp=U().emp;return _sd.apply(this,arguments);}
+  try{
+    if(col==="clients"&&obj&&!(S.clients||{})[obj.id]){const d=await SB19.T.rpc("as_client_new",{p:obj});S.clients[obj.id]=d||obj;obj.createdBy=(d||{}).createdBy;return;}
+    if(col==="matters"&&obj&&!(S.matters||{})[obj.id]&&obj.intake23){if(!As1._lead){toast(T1(UI.as3NeedLead));throw new Error(T1(UI.as3NeedLead));}
+      const d=await SB19.T.rpc("as_intake_new",{d:obj,lead_:As1._lead});As1._lead="";S.matters[obj.id]=d;Object.assign(obj,d);toast(T1(UI.as3Sent));return;}
+    if(col==="matters"&&obj&&(S.matters||{})[obj.id]){const known=As1.sent[obj.id]||(As1.sent[obj.id]=new Set());const me=U().emp;
+      const fresh=(obj.files||[]).filter(f=>f&&f.id&&!known.has(f.id)&&(!f.by||f.by===me)&&!f.doc25);
+      for(const f of fresh){const l=await SB19.T.rpc("as_file_add",{mid:obj.id,f});known.add(f.id);if(Array.isArray(l))obj.files=l;}
+      S.matters[obj.id]=obj;return;}
+  }catch(e){toast(String((e&&e.message)||e));throw e;}
+  return _sd.apply(this,arguments);};}
+/* файлы, которые уже есть в деле на сервере, повторно не отправляются */
+{const _rr=Router.render.bind(Router);Router.render=function(){try{if(As1.on())Object.values(S.matters||{}).forEach(m=>{if(!m||m._fact20)return;const k=As1.sent[m.id]||(As1.sent[m.id]=new Set());if(!k._init){(m.files||[]).forEach(f=>f&&f.id&&k.add(f.id));k._init=true;}});}catch(e){}return _rr.apply(this,arguments);};}
+/* главная: кнопка «+ Новая заявка»; в заявке — кого предложили ведущим */
+{const _h=Home.advassist;Home.advassist=function(){const h=_h.apply(this,arguments);
+   return `<div style="display:flex;justify-content:flex-end;margin:0 0 10px"><button type="button" class="btn pri" data-as3new="1">${T1(UI.as3New)}</button></div>`+h;};}
+document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-as3new]");if(!b)return;e.preventDefault();e.stopPropagation();As1.newIntake();},true);
+if(typeof Card22!=="undefined"&&Card22.teamCard){const _tc=Card22.teamCard;Card22.teamCard=function(m,MP,q){const card=_tc.apply(this,arguments);
+  try{const w=m&&m.intake23&&m.intake23.wantLead;const dl=card&&card.querySelector&&card.querySelector("dl.c22kv");
+    if(dl&&w&&!m.lead){dl.appendChild(this.el("dt","",T1(UI.as3Want)));dl.appendChild(this.hx("dd","",`<span data-as3want>${esc(dispName(w))}</span>`));}}catch(e){console.warn("as3",e);}
+  return card;};}
+
 /* ═══════════════════════════ версия 3.5 · АДВОКАТЫ-ПАРТНЁРЫ, этап 2: партнёр в деле (решения владельца 21.11.2026) ═══════════════════════════
    Макет — design-partners.html (экран «Что добавится в дело»). Правила — sections/partners/ПРАВИЛА.md (АП-13 …), сервер — миграция 20261121000200_partner_matter.sql.
    Регистрация и карточка дела не перерисовываются — в них только добавляется:
@@ -26789,6 +27046,128 @@ body.nb64on .po72ov{z-index:651}
 }
 @media (prefers-reduced-motion:reduce){.po72c{transition:none}}
 `;document.head.appendChild(st);})();
+
+/* ═══════════════════════════ версия 3.7 · «ПОМОЩНИК АДВОКАТА», ЭТАП 4 — ПОРУЧЕНИЯ И ЗАГРУЗКА, СЛОЙ ПОРТАЛА (решения владельца 02.12.2026) ═══════════════════════════
+   Правила — sections/advassist/ПРАВИЛА.md (Па-21 … Па-25), сервер — миграция 20261203000500_adv_assist_poruch.sql.
+   Подключается после sections/poruch/late/board.js. Все проверки — на сервере; здесь только вид:
+   • в списке «кому дать поручение» помощник есть у управляющего адвоката (любой) и у тех, у кого он работает; у самого помощника
+     кнопки «Новое поручение» и «Повторы» нет;
+   • на доске поручений у помощника вместо «Мой руководитель» — «Работаю у»;
+   • на доске у адвоката, юриста и управляющего адвоката — строка «Загрузка помощников»: только числа (public.assist_load). */
+Object.assign(UI,{as4Load:"Загрузка помощников||助理工作量",as4At:"Работаю у||协助对象",as4New:"новые||新",as4Taken:"принято||已接受",as4Prog:"в работе||进行中",
+  as4Rep:"на проверке||待审核",as4Over:"просрочено||逾期",as4Mat:"дел||案件",as4Free:"свободен||空闲",
+  as4Hint:"Все поручения помощника — от всех, у кого он работает. Только числа||该助理的全部指令（来自所有协助对象），仅显示数量"});
+window.UZ21=Object.assign(window.UZ21||{},{"Загрузка помощников":"Yordamchilar yuklamasi","Работаю у":"Kimda ishlayman","новые":"yangi","принято":"qabul qilingan",
+  "в работе":"ishda","на проверке":"tekshiruvda","просрочено":"muddati oʻtgan","дел":"ish","свободен":"boʻsh",
+  "Все поручения помощника — от всех, у кого он работает. Только числа":"Yordamchining barcha topshiriqlari — u ishlaydigan hamma rahbarlardan. Faqat sonlar"});
+{const st=document.createElement("style");st.textContent=`.as4load{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;margin:0 0 10px;font-size:13px;color:var(--mut,#667)}
+.as4load>b{font-weight:600;color:var(--tx,inherit)}.as4p{display:inline-flex;gap:6px;align-items:center;padding:4px 10px;border:1px solid var(--line,#d9dee7);border-radius:999px;background:var(--card,#fff);color:var(--tx,inherit)}
+.as4p i{font-style:normal;color:var(--mut,#667)}.as4p .as4red{color:#b3261e;font-weight:600}`;document.head.appendChild(st);}
+Object.assign(As1,{
+  work:null,_workAt:0,_workBusy:false,
+  /* кому показывать загрузку: УП и те, у кого есть помощники */
+  workFor(){const u=U();return !!u&&!!u.emp&&!isClient()&&!this.on()&&this.srv()&&(this.isMp()||this.assistantsOf(u.emp).length>0);},
+  async loadWork(force){if(!this.workFor()||this._workBusy)return;if(!force&&Date.now()-this._workAt<30000)return;this._workBusy=true;
+    try{const r=await SB19.T.rpc("assist_load",{});const was=JSON.stringify(this.work);this.work=Array.isArray(r)?r:[];this._workAt=Date.now();
+      if(was!==JSON.stringify(this.work)&&document.getElementById("po72"))try{Po72.refresh();}catch(e){}}
+    catch(e){this._workAt=Date.now();console.warn("as4 load",e);}finally{this._workBusy=false;}},
+  workHtml(){if(!this.workFor()||!Array.isArray(this.work)||!this.work.length)return "";
+    const one=x=>{const open=(+x.new||0)+(+x.taken||0)+(+x.progress||0)+(+x.reported||0);
+      const parts=[[x.new,UI.as4New],[x.taken,UI.as4Taken],[x.progress,UI.as4Prog],[x.reported,UI.as4Rep]].filter(p=>+p[0]>0).map(p=>`${T1(p[1])} ${+p[0]}`);
+      if(+x.overdue>0)parts.push(`<span class="as4red">${T1(UI.as4Over)} ${+x.overdue}</span>`);
+      return `<span class="as4p" data-as4emp="${esc(x.emp)}" data-as4open="${open}"><b>${esc(dispName(x.emp))}</b><i>${parts.length?parts.join(" · "):T1(UI.as4Free)}${+x.matters>0?` · ${T1(UI.as4Mat)} ${+x.matters}`:""}</i></span>`;};
+    return `<div class="as4load" data-as4load title="${esc(T1(UI.as4Hint))}"><b>${T1(UI.as4Load)}:</b>${this.work.map(one).join("")}</div>`;}
+});
+/* кому можно дать поручение: помощнику — УП или тот, у кого он работает (Па-21); сам помощник не даёт (Па-22) */
+if(typeof Org21!=="undefined"){const _cg=Org21.canGive;Org21.canGive=function(to){if(As1.on())return false;
+    if(to&&As1.isEmp(to)&&!As1.isMp()){const me=U();if(!me||!me.emp||to===me.emp||isClient())return false;return As1.bossesOf(to).includes(me.emp);}
+    return _cg.apply(this,arguments);};}
+/* доска: у помощника — «Работаю у»; у руководителя — строка загрузки */
+if(typeof Poruch21!=="undefined"&&Poruch21.bossLine){const _bl=Poruch21.bossLine;Poruch21.bossLine=function(emp,mine){
+    if(emp&&As1.isEmp(emp)){const b=As1.bossesOf(emp);return `<div class="po21b" data-as4at>${T1(UI.as4At)}: <b>${b.length?esc(b.map(dispName).join(", ")):T1(UI.as1None)}</b></div>`;}
+    return _bl.apply(this,arguments);};}
+if(typeof Po72!=="undefined"){const _h=Po72.html;Po72.html=function(){const h=_h.apply(this,arguments);As1.loadWork(false);const w=As1.workHtml();if(!w)return h;
+    const i=h.indexOf(">")+1;return h.slice(0,i)+w+h.slice(i);};
+  const _act=Po72.act;if(typeof _act==="function")Po72.act=async function(){const r=await _act.apply(this,arguments);if(r)As1._workAt=0;return r;};}
+
+/* ═══════════════════════════ версия 3.7 · «ПОМОЩНИК АДВОКАТА», ЭТАП 5 — ОКЛАД И УВЕДОМЛЕНИЯ, СЛОЙ ПОРТАЛА (решения владельца 02.12.2026) ═══════════════════════════
+   Правила — sections/advassist/ПРАВИЛА.md (Па-27 … Па-31), сервер — миграция 20261203000600_adv_assist_pay.sql.
+   Подключается после as_poruch.js. Оклад хранит и проверяет сервер; здесь только вид:
+   • «Финансы → Зарплаты» (месяц): строка помощника — только оклад в сумах (без процентов от дел и минимума исполнителя),
+     в итогах — по курсу настроек оплаты; управляющему адвокату — кнопка «Изменить оклад»;
+   • тексты уведомлений роли на языке читателя. */
+Object.assign(UI,{as5Only:"только оклад||仅底薪",as5Edit:"Изменить оклад||修改底薪",as5Win:"Оклад помощника — {n}||助理底薪——{n}",as5F:"Оклад в месяц, сум||月底薪，苏姆",
+  as5None:"оклад не задан||未设置底薪",as5Sum:"сум||苏姆",as5Rate:"по курсу {r}||按汇率 {r}"});
+window.UZ21=Object.assign(window.UZ21||{},{"только оклад":"faqat maosh","Изменить оклад":"Maoshni oʻzgartirish","Оклад помощника — {n}":"Yordamchi maoshi — {n}",
+  "Оклад в месяц, сум":"Oylik maosh, soʻm","оклад не задан":"maosh belgilanmagan","по курсу {r}":"{r} kursi boʻyicha"});
+if(typeof NTPL18!=="undefined")Object.assign(NTPL18,{
+  asAdded:"Вас добавили помощником в дело {no}: {title}||您已被添加为案件 {no} 的助理：{title}",
+  as37new:"Новая заявка от помощника {n} № {no} «{title}». Предложенный ведущий — {lead}. Назначьте ведущего и условия||助理 {n} 提交新委托 № {no}「{title}」。建议主办：{lead}。请指定主办律师及条件",
+  as37lead:"Помощник {n} зарегистрировал заявку № {no} «{title}» и предложил вас ведущим. Ведущего назначает управляющий адвокат||助理 {n} 已登记委托 № {no}「{title}」，并建议由您主办。主办律师由管理律师指定",
+  as38on:"Вы работаете у: {n}. Он может давать вам поручения и добавлять в свои дела||您现在协助：{n}。对方可向您下达指令并将您加入其案件",
+  as38boss:"К вам прикреплён помощник {n}. Вы можете давать ему поручения и добавлять в свои дела||助理 {n} 已分配给您。您可向其下达指令并将其加入您的案件",
+  as38off:"Вы больше не работаете у: {n}. Дела, куда вас уже добавили, и выданные поручения остаются||您不再协助：{n}。已加入的案件和已下达的指令保持不变",
+  as38bossOff:"Помощник {n} больше у вас не работает||助理 {n} 不再协助您",
+  as38out:"Вас убрали из дела {no}: {title}||您已被移出案件 {no}：{title}"});
+const As5={
+  data:null,loading:null,
+  sum(x){const n=Math.round(+x||0);return Math.abs(n).toLocaleString("ru-RU").replace(/ /g," ")+" "+T1(UI.as5Sum);},
+  can(){return As1.srv()&&As1.isMp()&&typeof can==="function"&&can("payroll");},
+  async load(){if(!As1.srv())return null;if(this.loading)return this.loading;
+    this.loading=(async()=>{try{const r=await SB19.T.rpc("assist_pay_list",{});this.data=Array.isArray(r)?r:[];}catch(e){this.data=this.data||[];console.warn("as5",e);}
+      this.loading=null;if(typeof Pay!=="undefined")Pay.cache={};if(Router.cur==="fin"||Router.cur==="pay"||Router.cur==="payroll")Router.render();return this.data;})();
+    return this.loading;},
+  ensure(){if(!this.data&&!this.loading)this.load();return this.data;},
+  salary(emp){const r=(this.data||[]).find(x=>x.emp===emp);return r?+r.salary||0:0;},
+  async edit(emp){if(!this.can())return;const v=await Dlg.ask({title:T1(UI.as5Win).replace("{n}",dispName(emp)),fields:[{k:"s",label:T1(UI.as5F),type:"number",value:this.salary(emp)}]});if(!v)return;
+    try{await SB19.T.rpc("assist_pay_set",{e:emp,salary:Math.round(+v.s||0)});toast(T1(UI.saved));this.data=null;await this.load();}catch(e){toast(String((e&&e.message)||e));}},
+  tds(tds,r){const s=(r.as5||{}).salary||0;const rate=+((r.as5||{}).usdRate||0);
+    tds[1]=`<td class="num" data-as5sal="${esc(r.emp)}">${s?this.sum(s):`<small style="color:var(--ink-3)">${T1(UI.as5None)}</small>`}</td>`;tds[2]=`<td class="num">—</td>`;
+    tds[3]=`<td style="font-size:12px"><small style="color:var(--ink-3)">${T1(UI.acc21As)} · ${T1(UI.as5Only)}</small>${this.can()?`<div><button type="button" class="btn sm" data-as5edit="${esc(r.emp)}">${T1(UI.as5Edit)}</button></div>`:""}</td>`;
+    tds[4]=`<td class="num"><b>${this.sum(s)}</b><small style="display:block;color:var(--ink-3)">${fmtUsd(r.accrued)}${rate?" · "+T1(UI.as5Rate).replace("{r}",fmtN(rate)):""}</small></td>`;
+    return tds;}
+};
+window.As5=As5;
+/* расчёт зарплат: помощник — только оклад (по курсу настроек оплаты) */
+if(typeof Pay!=="undefined"&&Pay.calcMonth){const _cm=Pay.calcMonth;Pay.calcMonth=function(M,opts){const doc=_cm.apply(this,arguments);const ppl=As1.people();if(!ppl.length)return doc;
+  const st=doc.settings||paySettings();const rate=+st.usdRate||1;const r2x=x=>Math.round(x*100)/100;
+  doc.rows=(doc.rows||[]).map(r=>{if(!ppl.includes(r.emp))return r;const n=this.newRow(r.emp);n.pos="advassist";n.as5={salary:As5.salary(r.emp),usdRate:rate};
+    n.fixed=r2x(n.as5.salary/rate);n.accrued=n.fixed;this.taxes(n,st);return n;});
+  const tot=k=>r2x(doc.rows.reduce((s,r)=>s+(r[k]||0),0));doc.totals=Object.assign({},doc.totals,{accrued:tot("accrued"),net:tot("net"),cost:tot("cost"),ndfl:tot("ndfl"),social:tot("social")});return doc;};}
+if(typeof Pages!=="undefined"&&Pages.payroll){const _pp=Pages.payroll;Pages.payroll=function(){let h=_pp.apply(this,arguments);if(this._pk!=="month"||!can("payroll"))return h;const ppl=As1.people();if(!ppl.length)return h;
+  As5.ensure();const d=Pay.current("month",this._pm);
+  ppl.forEach(emp=>{const r=(d.rows||[]).find(x=>x.emp===emp);if(!r||!r.as5)return;h=h.replace(new RegExp(`<tr data-slip="${emp.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}">[\\s\\S]*?</tr>`),m=>{const tds=m.match(/<td[\s\S]*?<\/td>/g);if(!tds||tds.length<8)return m;return `<tr data-slip="${emp}">`+As5.tds(tds,r).join("")+"</tr>";});});
+  return h;};}
+document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-as5edit]");if(!b)return;e.preventDefault();e.stopPropagation();As5.edit(b.dataset.as5edit);},true);
+
+/* ═══════════════════════════ версия 3.7 · «ПОМОЩНИК АДВОКАТА», ЭТАП 6 — ПОМОЩЬ, «ЧТО НОВОГО», УЗБЕКСКИЙ (решения владельца 02.12.2026) ═══════════════════════════
+   Правила — sections/advassist/ПРАВИЛА.md (Па-32 … Па-34). Тексты помощи и «Что нового» (запись v37as) лежат в help_guide21.js — из него же
+   собирается руководство ассистента (node backend/tools/build-assistant.mjs). Здесь:
+   • узбекский перевод текстов помощи, «Что нового» и уведомлений роли;
+   • строка роли в «Матрице прав». Подключается после as_pay.js. */
+window.UZ21=Object.assign(window.UZ21||{},{
+  "Помощник адвоката":"Advokat yordamchisi",
+  "«Помощник адвоката» работает у одного или нескольких адвокатов и юристов. У кого он работает, задаёт управляющий адвокат. Дело помощник сам не ведёт, деньги (стоимость, оплаты, доли) не видит.":"«Advokat yordamchisi» bir yoki bir nechta advokat va yuristda ishlaydi. Kimda ishlashini boshqaruvchi advokat belgilaydi. Yordamchi ishni oʻzi yuritmaydi, pulni (narx, toʻlovlar, ulushlar) koʻrmaydi.",
+  "Добавить помощника в дело: карточка дела → «Команда» → строка «Помощники» → «Изменить». Ведущий дела добавляет только своего помощника, управляющий адвокат — любого. Помощник видит только те дела, куда его добавили.":"Yordamchini ishga qoʻshish: ish kartochkasi → «Jamoa» → «Yordamchilar» qatori → «Oʻzgartirish». Ish yetakchisi faqat oʻz yordamchisini, boshqaruvchi advokat istalganini qoʻshadi. Yordamchi faqat oʻzi qoʻshilgan ishlarni koʻradi.",
+  "В своём деле помощник добавляет файлы, события и сроки, загружает важные документы и их новые версии — они остаются черновиком. Отметки «проверен» и «подписан» ставит адвокат. Удалять помощник ничего не может; каждое его действие записывается в историю дела.":"Oʻz ishida yordamchi fayllar, tadbirlar va muddatlarni qoʻshadi, muhim hujjatlar va ularning yangi versiyalarini yuklaydi — ular qoralama boʻlib qoladi. «Tekshirildi» va «imzolandi» belgilarini advokat qoʻyadi. Yordamchi hech narsani oʻchira olmaydi; uning har bir harakati ish tarixiga yoziladi.",
+  "Заявка от помощника: кнопка «+ Новая заявка» на его главной. Он указывает, кого предложить ведущим, — из тех, у кого работает. Ведущего и условия назначает управляющий адвокат обычным порядком.":"Yordamchidan ariza: uning bosh sahifasidagi «+ Yangi ariza» tugmasi. U oʻzi ishlaydiganlar orasidan kimni yetakchi etib taklif qilishni koʻrsatadi. Yetakchi va shartlarni boshqaruvchi advokat odatdagi tartibda tayinlaydi.",
+  "Поручение помощнику даёт тот, у кого он работает, или управляющий адвокат; сам помощник поручений не даёт. Работу проверяет тот, кто дал поручение: принимает с оценкой или возвращает. На доске поручений — строка «Загрузка помощников»: сколько поручений и дел у каждого.":"Yordamchiga topshiriqni u ishlaydigan rahbar yoki boshqaruvchi advokat beradi; yordamchining oʻzi topshiriq bermaydi. Ishni topshiriq bergan kishi tekshiradi: baho bilan qabul qiladi yoki qaytaradi. Topshiriqlar doskasida «Yordamchilar yuklamasi» qatori bor: har birida nechta topshiriq va ish borligi.",
+  "Если привязку к адвокату сняли, помощник остаётся в делах, куда уже добавлен, пока его не уберут из дела, и доводит выданные поручения до конца. Новые поручения прежний адвокат дать ему уже не может.":"Advokatga biriktiruv olib tashlansa, yordamchi oʻzi qoʻshilgan ishlarda undan chiqarilmaguncha qoladi va berilgan topshiriqlarni oxiriga yetkazadi. Avvalgi advokat unga yangi topshiriq bera olmaydi.",
+  "«Помощник адвоката» — роль учётки: «Создать учётку» или «Изменить доступ» → «Помощник адвоката», затем кнопка «Работает у» — выберите адвокатов и юристов. Перевести помощника к другому адвокату может только управляющий адвокат. Как с ним работать — в теме «Помощник адвоката».":"«Advokat yordamchisi» — hisob roli: «Hisob yaratish» yoki «Kirishni oʻzgartirish» → «Advokat yordamchisi», soʻng «Kimda ishlaydi» tugmasi — advokat va yuristlarni tanlang. Yordamchini boshqa advokatga faqat boshqaruvchi advokat oʻtkaza oladi. U bilan qanday ishlash — «Advokat yordamchisi» mavzusida.",
+  "Помощник адвоката в «Зарплатах» — только оклад в сумах: кнопка «Изменить оклад» в его строке. Процентов от дел и минимума исполнителя у него нет. Оклад задаёт только управляющий адвокат.":"Advokat yordamchisi «Maoshlar»da — faqat soʻmdagi maosh: uning qatoridagi «Maoshni oʻzgartirish» tugmasi. Unda ishlardan foiz va ijrochi minimumi yoʻq. Maoshni faqat boshqaruvchi advokat belgilaydi.",
+  "Версия 3.7: роль «Помощник адвоката»":"3.7-versiya: «Advokat yordamchisi» roli",
+  "Новая роль — «Помощник адвоката». Работает у одного или нескольких адвокатов и юристов (кнопка «Работает у» в учётке), видит только дела, куда его добавили, без денег. Добавляет файлы, события и черновики документов, регистрирует заявки с предложенным ведущим, выполняет поручения. В «Зарплатах» — только оклад. Подробности — «Помощь» → «Помощник адвоката».":"Yangi rol — «Advokat yordamchisi». Bir yoki bir nechta advokat va yuristda ishlaydi (hisobdagi «Kimda ishlaydi» tugmasi), faqat oʻzi qoʻshilgan ishlarni pulsiz koʻradi. Fayllar, tadbirlar va hujjat qoralamalarini qoʻshadi, taklif etilgan yetakchi bilan arizalarni roʻyxatga oladi, topshiriqlarni bajaradi. «Maoshlar»da — faqat maosh. Batafsil — «Yordam» → «Advokat yordamchisi».",
+  "Вас добавили помощником в дело {no}: {title}":"Siz {no} ishiga yordamchi etib qoʻshildingiz: {title}",
+  "Новая заявка от помощника {n} № {no} «{title}». Предложенный ведущий — {lead}. Назначьте ведущего и условия":"Yordamchi {n} dan yangi ariza № {no} «{title}». Taklif etilgan yetakchi — {lead}. Yetakchi va shartlarni tayinlang",
+  "Помощник {n} зарегистрировал заявку № {no} «{title}» и предложил вас ведущим. Ведущего назначает управляющий адвокат":"Yordamchi {n} № {no} «{title}» arizasini roʻyxatga oldi va sizni yetakchi etib taklif qildi. Yetakchini boshqaruvchi advokat tayinlaydi",
+  "Вы работаете у: {n}. Он может давать вам поручения и добавлять в свои дела":"Siz endi {n} da ishlaysiz. U sizga topshiriq berishi va oʻz ishlariga qoʻshishi mumkin",
+  "К вам прикреплён помощник {n}. Вы можете давать ему поручения и добавлять в свои дела":"Sizga yordamchi {n} biriktirildi. Unga topshiriq berishingiz va oʻz ishlaringizga qoʻshishingiz mumkin",
+  "Вы больше не работаете у: {n}. Дела, куда вас уже добавили, и выданные поручения остаются":"Siz endi {n} da ishlamaysiz. Siz qoʻshilgan ishlar va berilgan topshiriqlar qoladi",
+  "Помощник {n} больше у вас не работает":"Yordamchi {n} endi sizda ishlamaydi",
+  "Вас убрали из дела {no}: {title}":"Siz {no} ishidan chiqarildingiz: {title}"});
+/* «Матрица прав»: помощник — частичный доступ к главной, делам и календарю */
+if(typeof Cabinet!=="undefined"&&Cabinet.rights){const _r=Cabinet.rights.bind(Cabinet);Cabinet.rights=function(){const h=_r.apply(this,arguments);if(typeof MX21_COLS==="undefined")return h;const on=["home","oneoff","court","support","cal"];
+  const row=`<tr data-as6mx><td><b>${T1(UI.acc21As)}</b></td>${MX21_COLS.map(([k])=>on.includes(k)?`<td class="p">◐</td>`:`<td class="n">—</td>`).join("")}</tr>`;const i=h.lastIndexOf("</tbody>");return i>=0?h.slice(0,i)+row+h.slice(i):h;};}
 
 /* ═══════════════════════════ версия 3.6 · ИСПРАВЛЕНИЯ ПО СООБЩЕНИЯМ ОШ-0081…0095 (решения владельца 03.12.2026) ═══════════════════════════
    Общие правки (правки разделов — в самих разделах: суд sections/court/stage3.js и stage5b.js, поручения sections/poruch/late/board.js,
