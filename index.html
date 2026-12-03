@@ -10447,7 +10447,7 @@ const Mob20={
    появляется плашка «Доступна новая версия» с кнопкой «Обновить». Сам страницу не перезагружает (чтобы не потерять
    набранный текст). Вход при обновлении сохраняется. Номер сборки вписывает build.js. Не работает с файла (file://). */
 Object.assign(UI,{upd20:"Доступна новая версия портала||门户有新版本",updBtn20:"Обновить||刷新",updLater20:"Позже||稍后"});
-const ZC_BUILD="bc31a83e807a";
+const ZC_BUILD="342fed3d678b";
 const Upd20={
   id:ZC_BUILD,shown:false,last:0,
   async check(){
@@ -22331,14 +22331,15 @@ document.addEventListener("click",e=>{const a=e.target.closest("[data-pb61approv
 .pb61cards{margin-bottom:12px}.pb61 .pb61rows{display:grid;gap:4px;margin:6px 0}.pb61 .pb61rows>div{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.pb61 .pb61tot{border-top:1px solid var(--line);padding-top:6px;margin-top:4px;font-size:15px}
 .pb61 .pb61why{display:block}.pb61ok{color:var(--ok-d);font-weight:600;font-size:12px}.pb61 .btn{margin-top:8px}.pb61hr{margin-bottom:12px}.pb61hr .tt59c{border:0;padding:0}`;document.head.appendChild(st);})();
 
-/* ═══════════════════════════ раздел «WeChat» · версия 3.7 · вкладка «Ответы»: чтение и рекомендация ответа (слова владельца «Да, делай раздел» и «Да, делай» 03.12.2026) ═══════════════════════════
-   Правила — sections/wechat/ПРАВИЛА.md (Вч-П1 … Вч-П12) и backend/sections/wechat.md (Вч-1 … Вч-17).
+/* ═══════════════════════════ раздел «WeChat» · версия 3.8 · вкладка «Ответы»: чтение, рекомендация ответа и «Спросить ИИ» (слова владельца «Да, делай раздел» и «Да, делай» 03.12.2026) ═══════════════════════════
+   Правила — sections/wechat/ПРАВИЛА.md (Вч-П1 … Вч-П16) и backend/sections/wechat.md (Вч-1 … Вч-28).
    Раздел виден только управляющему адвокату. Данные и права — сервер: public.wx_view (список чатов, сообщения, сохранённая рекомендация),
-   public.wx_read («прочитано»), функция «wx-reply» (суть, варианты ответа, перевод своего текста).
-   Портал только показывает и копирует: в WeChat ничего не отправляется и не меняется. «Спросить ИИ», «Контроль», «Настройки» — следующие шаги. */
+   public.wx_read («прочитано»), функция «wx-reply» (суть, варианты ответа, перевод своего текста, ответ на вопрос по истории чата).
+   Портал только показывает и копирует: в WeChat ничего не отправляется и не меняется. «Контроль», «Настройки» — следующие шаги. */
 const Wx80={
   chats:[],cur:null,chat:null,rows:[],next:null,q:"",busy:false,err:"",loaded:false,timer:null,
   adv:null,advBusy:false,advErr:"",tone:"biz",txt:{},own:{},ownBusy:false,wish:"",copied:false,panel:false,tried:{},
+  tab:"reply",asks:[],askBusy:false,askErr:"",askQ:"",askPend:null,
   can(){return !!U()&&!isClient()&&hasF("managing");},
   srv(){return typeof SB19!=="undefined"&&SB19.on&&!!SB19.T;},
   on(){return typeof Router!=="undefined"&&Router.cur==="wechat";},
@@ -22351,9 +22352,10 @@ const Wx80={
     const c=this.cur&&this.chats.find(x=>x.id===this.cur);
     if(c&&this.chat&&this.on()&&(c.last_at!==this.chat.last_at||(c.unread>0&&!document.hidden&&document.hasFocus())))return this.open(this.cur,true);   /* в открытом чате новое сообщение */
     this.paint();},
-  async open(id,keep){if(!this.can()||!this.srv())return;this.cur=id;if(!keep){this.rows=[];this.next=null;this.chat=null;this.adv=null;this.advErr="";this.advBusy=false;this.ownBusy=false;this.tone="biz";this.wish="";this.panel=false;this.fresh();this.paint();}
+  async open(id,keep){if(!this.can()||!this.srv())return;this.cur=id;if(!keep){this.rows=[];this.next=null;this.chat=null;this.adv=null;this.advErr="";this.advBusy=false;this.ownBusy=false;this.tone="biz";this.wish="";this.panel=false;this.asks=[];this.askBusy=false;this.askErr="";this.askQ="";this.askPend=null;this.fresh();this.paint();}
     try{const r=await SB19.T.rpc("wx_view",{f:{chat:id}});if(this.cur!==id)return;const c=this.chats.find(x=>x.id===id);
       this.chat=Object.assign({},r.chat,{last_at:c?c.last_at:null});this.rows=r.rows||[];this.next=r.next||null;this.err="";
+      if(!this.askBusy)this.asks=r.asks||[];
       if(!this.advBusy){const was=this.adv&&this.adv.at;this.adv=r.advice||null;if((this.adv&&this.adv.at)!==was)this.fresh();}
       /* Вч-П4: «прочитано» — только когда УП действительно смотрит страницу */
       if(r.chat.unread>0&&!document.hidden&&document.hasFocus()){await SB19.T.rpc("wx_read",{chat:id});if(c){c.unread=0;c.at_new=false;}}}
@@ -22386,10 +22388,27 @@ const Wx80={
     try{await navigator.clipboard.writeText(t);}
     catch(e){const a=document.createElement("textarea");a.value=t;a.style.cssText="position:fixed;left:-9999px;top:0";document.body.appendChild(a);a.select();try{document.execCommand("copy");}catch(x){}a.remove();}
     this.copied=true;this.paint();},
-  key(){const n=this.now();return JSON.stringify([this.cur,this.adv&&this.adv.at,this.adv&&this.adv.current,this.tone,this.advBusy,this.ownBusy,this.advErr,n&&n.mode,n&&n.v.out,this.copied]);},
+  /* ── «Спросить ИИ» (Вч-П13 … Вч-П16): вопрос по истории открытого чата; отвечает сервер, ответ — справка для УП ── */
+  CHIPS:["Что мы обещали в этом чате?||我们在这个聊天中承诺过什么？","Какие вопросы остались без ответа?||哪些问题还没有回复？","О чём шла речь в последние дни?||最近几天谈了什么？"],
+  async quest(text){const q=String(text||"").trim();if(!q||!this.cur||this.askBusy||!this.can()||!this.srv())return;const id=this.cur;
+    this.askBusy=true;this.askErr="";this.askPend=q;this.askQ="";this.paint();
+    try{const r=await this.inv({chat:id,ask:q});if(this.cur!==id)return;if(r&&r.ask)this.asks=this.asks.concat([r.ask]);}
+    catch(e){if(this.cur===id){this.askErr=String((e&&e.message)||e);this.askQ=q;}}
+    finally{if(this.cur===id){this.askBusy=false;this.askPend=null;}}
+    this.paint();},
+  ai(){const qa=(q,a,w)=>`<div class="wx80q">${esc(q)}</div><div class="wx80an${w?" wait":""}"${w?' id="wx80aw"':""}>${esc(a)}</div>`;
+    const th=this.asks.map(x=>qa(x.q,x.a)).join("")+(this.askPend?qa(this.askPend,T1("Читаю историю чата…||正在阅读聊天记录…"),true):"");
+    return `<div class="wx80th" id="wx80th">${th||`<div class="wx80e">${T1("Спросите ИИ об этом чате. Он читает сохранённую историю и отвечает по-русски, со ссылкой на сообщения. Собеседнику ничего не уходит.||向 AI 询问此聊天。它阅读已保存的记录并用俄语回答，注明消息出处。不会向对方发送任何内容。")}</div>`}</div>
+      ${this.askErr?`<div class="wx80er">${esc(this.askErr)}</div>`:""}
+      <div class="wx80ck">${this.CHIPS.map((c,i)=>`<button type="button" data-wx80k="${i}"${this.askBusy?" disabled":""}>${T1(c)}</button>`).join("")}</div>
+      <div class="wx80ask"><input class="fi" id="wx80aq" maxlength="1000" value="${esc(this.askQ)}" placeholder="${T1("Вопрос по этому чату||关于此聊天的问题")}" aria-label="${T1("Вопрос по этому чату||关于此聊天的问题")}"><button type="button" class="btn pri" data-wx80a="aisend"${this.askBusy?" disabled":""}>${this.askBusy?T1("Думаю…||思考中…"):T1("Спросить||提问")}</button></div>
+      <div class="wx80hint">${T1("Ответ ИИ — справка для вас. Он видит только то, что сохранила программа: проверяйте важное по самой переписке.||AI 的回答仅供您参考。它只能看到程序保存的内容：重要事项请对照聊天记录核实。")}</div>`;},
+  key(){const n=this.now();return JSON.stringify([this.tab,this.asks.length,this.askBusy,this.askErr,this.askPend,this.cur,this.adv&&this.adv.at,this.adv&&this.adv.current,this.tone,this.advBusy,this.ownBusy,this.advErr,n&&n.mode,n&&n.v.out,this.copied]);},
   side(){if(!this.cur)return "";
     const back=`<button type="button" class="btn sm ghost wx80pb" data-wx80a="conv">← ${T1("Переписка||聊天记录")}</button>`;
-    const head=`<div class="wx80ah">${back}<b>${T1("Ответ||回复")}</b></div>`;const d=this.adv&&this.adv.data;
+    const head=`<div class="wx80ah">${back}<div class="wx80sg">${[["reply","Ответ||回复"],["ai","Спросить ИИ||询问 AI"]].map(([k,l])=>`<button type="button" data-wx80s="${k}" class="${k===this.tab?"on":""}">${T1(l)}</button>`).join("")}</div></div>`;
+    if(this.tab==="ai")return head+this.ai();
+    const d=this.adv&&this.adv.data;
     if(!d||!d.variants){
       if(this.advBusy)return head+`<div class="wx80e" id="wx80wait">${T1("Готовлю разбор и варианты ответа…||正在准备分析和回复方案…")}</div>`;
       return head+`<div class="wx80e">${this.advErr?`<div class="wx80er">${esc(this.advErr)}</div>`:T1("Разбор переписки и варианты ответа готовит ИИ. Портал ничего не отправляет.||AI 准备对话分析和回复方案。门户不发送任何内容。")}
@@ -22444,7 +22463,7 @@ const Wx80={
   paint(down){if(!this.on())return;const box=document.getElementById("wx80");if(!box){Router.render();return;}
     const l=document.getElementById("wx80list"),cv=document.getElementById("wx80conv"),ad=document.getElementById("wx80adv");box.classList.toggle("wx80open",!!this.cur);box.classList.toggle("wx80side",!!this.cur&&this.panel);
     if(ad){const k=this.key();if(ad._k!==k){const f=document.activeElement,fid=f&&ad.contains(f)?f.id:"",p0=fid?f.selectionStart:0,p1=fid?f.selectionEnd:0,top=ad.scrollTop;
-      ad.innerHTML=this.side();ad._k=k;ad.scrollTop=top;if(fid){const e=document.getElementById(fid);if(e){e.focus();try{e.setSelectionRange(p0,p1);}catch(x){}}}}}
+      ad.innerHTML=this.side();ad._k=k;ad.scrollTop=top;const th=document.getElementById("wx80th");if(th)th.scrollTop=th.scrollHeight;if(fid){const e=document.getElementById(fid);if(e){e.focus();try{e.setSelectionRange(p0,p1);}catch(x){}}}}}
     const lh=this.list();if(l&&l._h!==lh){l.innerHTML=lh;l._h=lh;}
     const ch=this.conv();if(cv&&cv._h!==ch){const ms=document.getElementById("wx80ms"),top=ms?ms.scrollHeight-ms.scrollTop:0;cv.innerHTML=ch;cv._h=ch;
       const n=document.getElementById("wx80ms");if(n){if(down){const d=n.querySelector(".wx80d");if(d)n.scrollTop=Math.max(0,d.offsetTop-n.offsetTop-12);else n.scrollTop=n.scrollHeight;}else if(ms)n.scrollTop=n.scrollHeight-top;}}
@@ -22453,8 +22472,11 @@ const Wx80={
     vp.querySelectorAll("[data-wx80c]").forEach(b=>b.onclick=()=>this.open(b.dataset.wx80c));
     vp.querySelectorAll("[data-wx80a]").forEach(b=>b.onclick=()=>{const a=b.dataset.wx80a;if(a==="more")this.more();else if(a==="back"){this.cur=null;this.chat=null;this.rows=[];this.adv=null;this.panel=false;this.paint();}
       else if(a==="ask")this.ask();else if(a==="redo"){const w=this.wish.trim();if(!w){toast(T1("Напишите, что изменить в ответе||请写明需要修改的内容"));return;}this.ask(w);}
-      else if(a==="retr")this.retr();else if(a==="copy")this.copy();else if(a==="side"){this.panel=true;this.paint();}else if(a==="conv"){this.panel=false;this.paint();}});
+      else if(a==="retr")this.retr();else if(a==="copy")this.copy();else if(a==="aisend")this.quest(this.askQ);else if(a==="side"){this.panel=true;this.paint();}else if(a==="conv"){this.panel=false;this.paint();}});
     vp.querySelectorAll("[data-wx80t]").forEach(b=>b.onclick=()=>{this.tone=b.dataset.wx80t;this.copied=false;this.paint();});
+    vp.querySelectorAll("[data-wx80s]").forEach(b=>b.onclick=()=>{this.tab=b.dataset.wx80s==="ai"?"ai":"reply";this.paint();});
+    vp.querySelectorAll("[data-wx80k]").forEach(b=>b.onclick=()=>this.quest(T1(this.CHIPS[+b.dataset.wx80k]||"")));
+    const aq=vp.querySelector("#wx80aq");if(aq){aq.oninput=()=>{this.askQ=aq.value;};aq.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();this.quest(this.askQ);}};}
     const ru=vp.querySelector("#wx80ru");if(ru)ru.oninput=()=>{this.txt[this.tone]=ru.value;this.copied=false;this.paint();};   /* перерисовка — только когда меняется состояние «перевод прежний» */
     const w=vp.querySelector("#wx80w");if(w){w.oninput=()=>{this.wish=w.value;};w.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();const t=this.wish.trim();if(t)this.ask(t);}};}
     if(!this._shown){this._shown=true;const n=document.getElementById("wx80ms");if(n)n.scrollTop=n.scrollHeight;}},
@@ -22501,6 +22523,10 @@ if(!Wx80.timer)Wx80.timer=setInterval(()=>Wx80.tick(),10000);
 .wx80 #wx80ru{width:100%;height:auto;min-height:110px;resize:vertical;line-height:1.45}.wx80ask{display:flex;gap:8px;margin-top:8px}.wx80 .wx80ask .fi{flex:1;min-width:0;width:auto;height:auto}
 .wx80bx{white-space:pre-wrap;word-break:break-word;background:var(--surface2,#F4F5F7);border-radius:10px;padding:10px 12px;line-height:1.5}.wx80bk2{font-size:12.5px;color:var(--ink-2)}
 .wx80dim .wx80bx{opacity:.45}.wx80nw{font-size:12.5px;background:#FDECEC;color:#8E2A2D;border-radius:10px;padding:8px 12px;display:flex;gap:8px;align-items:center;justify-content:space-between}
+.wx80sg{display:flex;gap:4px;background:var(--surface2,#F4F5F7);border-radius:10px;padding:3px}.wx80sg button{border:0;background:none;border-radius:8px;padding:5px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink-2)}.wx80sg button.on{background:var(--surface,#fff);color:var(--ink,#111);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.wx80th{flex:1;min-height:140px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}.wx80q{align-self:flex-end;max-width:88%;background:var(--brand,#1F3A68);color:#fff;border-radius:14px 4px 14px 14px;padding:8px 12px;white-space:pre-wrap;word-break:break-word}
+.wx80an{align-self:flex-start;max-width:96%;background:var(--surface2,#F4F5F7);border-radius:4px 14px 14px 14px;padding:9px 12px;white-space:pre-wrap;word-break:break-word;line-height:1.5}.wx80an.wait{color:var(--ink-3)}
+.wx80ck{display:flex;flex-wrap:wrap;gap:6px}.wx80ck button{border:1px solid var(--line,#DDE0E5);background:none;border-radius:999px;padding:4px 11px;font:inherit;font-size:12.5px;cursor:pointer;color:inherit;text-align:left}.wx80ck button:disabled{opacity:.5;cursor:default}
 .wx80er{color:#C0353A;font-size:13px}.wx80hint{font-size:12px;color:var(--ink-3)}
 @media(max-width:1360px){.wx80.wx80open{grid-template-columns:340px minmax(0,1fr)}.wx80.wx80open .wx80a{display:none}.wx80.wx80open.wx80side .wx80a{display:flex}.wx80.wx80open.wx80side .wx80c{display:none}.wx80 .wx80sb,.wx80 .wx80pb{display:inline-flex}}
 .wx80e{margin:auto;color:var(--ink-3);padding:30px;text-align:center}.wx80f{padding:9px 16px;border-top:1px solid var(--line,#E6E8EC);font-size:12px;color:var(--ink-3)}
@@ -22520,6 +22546,10 @@ if(typeof UZ21!=="undefined")Object.assign(UZ21,{"Сообщения из ваш
   "Что изменить? Например: добавь, что встреча в понедельник":"Nimani oʻzgartirish kerak? Masalan: uchrashuv dushanba kuni ekanini qoʻsh","Русский текст изменён — перевод ещё прежний.":"Ruscha matn oʻzgartirildi — tarjima hali avvalgisi.",
   "Вставьте текст в WeChat (Ctrl+V) и отправьте сами.":"Matnni WeChat’ga qoʻying (Ctrl+V) va oʻzingiz yuboring.",
   "Портал ничего не отправляет: вы копируете текст и отправляете его в WeChat сами. Проверьте ответ перед отправкой — ИИ видит не всю переписку.":"Portal hech narsa yubormaydi: matnni nusxalab, WeChat’da oʻzingiz yuborasiz. Yuborishdan oldin javobni tekshiring — SI yozishmalarning hammasini koʻrmaydi.",
+  "Спросить ИИ":"SIdan soʻrash","Спросить":"Soʻrash","Думаю…":"Oʻylayapman…","Читаю историю чата…":"Chat tarixini oʻqiyapman…","Вопрос по этому чату":"Shu chat boʻyicha savol",
+  "Что мы обещали в этом чате?":"Bu chatda nimani vaʼda qilganmiz?","Какие вопросы остались без ответа?":"Qaysi savollar javobsiz qoldi?","О чём шла речь в последние дни?":"Soʻnggi kunlarda nima haqida gap bordi?",
+  "Спросите ИИ об этом чате. Он читает сохранённую историю и отвечает по-русски, со ссылкой на сообщения. Собеседнику ничего не уходит.":"Bu chat haqida SIdan soʻrang. U saqlangan tarixni oʻqiydi va xabarlarga havola bilan rus tilida javob beradi. Suhbatdoshga hech narsa ketmaydi.",
+  "Ответ ИИ — справка для вас. Он видит только то, что сохранила программа: проверяйте важное по самой переписке.":"SI javobi — siz uchun maʼlumot. U faqat dastur saqlagan narsani koʻradi: muhimini yozishmaning oʻzidan tekshiring.",
   "Напишите, что изменить в ответе":"Javobda nimani oʻzgartirishni yozing","Рекомендации доступны при работе с сервером":"Tavsiyalar server bilan ishlaganda mavjud",
   "Раздел доступен только управляющему адвокату":"Boʻlim faqat boshqaruvchi advokatga ochiq","Раздел «WeChat» доступен при работе с сервером":"«WeChat» boʻlimi server bilan ishlaganda mavjud"});
 
