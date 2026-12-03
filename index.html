@@ -10447,7 +10447,7 @@ const Mob20={
    появляется плашка «Доступна новая версия» с кнопкой «Обновить». Сам страницу не перезагружает (чтобы не потерять
    набранный текст). Вход при обновлении сохраняется. Номер сборки вписывает build.js. Не работает с файла (file://). */
 Object.assign(UI,{upd20:"Доступна новая версия портала||门户有新版本",updBtn20:"Обновить||刷新",updLater20:"Позже||稍后"});
-const ZC_BUILD="46f1db314934";
+const ZC_BUILD="66186745a492";
 const Upd20={
   id:ZC_BUILD,shown:false,last:0,
   async check(){
@@ -25903,6 +25903,8 @@ Object.assign(As1,{
   canMatter(m){const u=U();if(!u||!m||m.status==="closed"||isClient()||this.on())return false;if(this.isMp())return true;
     return m.lead===u.emp&&["advocate","lawyer"].includes(Adv21.kind((S.accounts||{})[u.login]||u));},
   async setMatter(id){const m=matter(id);if(!m)return;if(!this.canMatter(m)){toast(T1(UI.as2NoRight));return;}
+    /* привязки читаются заново при каждом открытии окна: УП мог привязать помощника, пока страница ведущего открыта (слово владельца 03.12.2026) */
+    if(this.srv())await this.load();
     const mp=this.isMp(),me=U().emp,cur=this.of(m);let ppl=mp?this.people():this.assistantsOf(me).filter(e=>this.isEmp(e));cur.forEach(e=>{if(!ppl.includes(e))ppl.push(e);});
     if(!ppl.length){toast(T1(UI.as2NoPpl));return;}
     const v=await Dlg.ask({title:T1(UI.as2Title)+" · "+(m.no||""),text:T1(mp?UI.as2TextMp:UI.as2TextLead),fields:[{k:"as",label:T1(UI.as2Row),type:"multi",value:cur,options:ppl.map(e=>[e,dispName(e)])}]});if(!v)return;
