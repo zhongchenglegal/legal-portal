@@ -10447,7 +10447,7 @@ const Mob20={
    появляется плашка «Доступна новая версия» с кнопкой «Обновить». Сам страницу не перезагружает (чтобы не потерять
    набранный текст). Вход при обновлении сохраняется. Номер сборки вписывает build.js. Не работает с файла (file://). */
 Object.assign(UI,{upd20:"Доступна новая версия портала||门户有新版本",updBtn20:"Обновить||刷新",updLater20:"Позже||稍后"});
-const ZC_BUILD="8743b7bf7e69";
+const ZC_BUILD="059e91cff923";
 const Upd20={
   id:ZC_BUILD,shown:false,last:0,
   async check(){
@@ -22407,7 +22407,7 @@ const Wx80={
       <div class="${st?"wx80dim":""}"><div class="wx80hd">${T1("Уйдёт собеседнику||将发送给对方")} (${esc(this.langL(d.lang))})</div><div class="wx80bx" id="wx80out">${esc(n.v.out)}</div></div>
       <div class="${st?"wx80dim":""}"><div class="wx80hd">${T1("Проверка: обратный перевод||核对：回译")}</div><div class="wx80bx wx80bk2">${esc(n.v.back)}</div></div>
       <div><button type="button" class="btn pri" data-wx80a="copy"${st?" disabled":""}>${this.copied?T1("Скопировано||已复制"):T1("Копировать текст||复制文本")}</button></div>
-      <div class="wx80hint">${this.copied?T1("Вставьте текст в WeChat (Ctrl+V) и отправьте сами.||请在微信中粘贴（Ctrl+V）并自行发送。"):T1("Портал ничего не отправляет: вы копируете текст и отправляете его в WeChat сами. Проверьте ответ перед отправкой — ИИ видит только начало сообщений.||门户不发送任何内容：您复制文本后自行在微信中发送。发送前请核对——AI 只能看到消息开头。")}</div>`;},
+      <div class="wx80hint">${this.copied?T1("Вставьте текст в WeChat (Ctrl+V) и отправьте сами.||请在微信中粘贴（Ctrl+V）并自行发送。"):T1("Портал ничего не отправляет: вы копируете текст и отправляете его в WeChat сами. Проверьте ответ перед отправкой — ИИ видит не всю переписку.||门户不发送任何内容：您复制文本后自行在微信中发送。发送前请核对——AI 看不到全部聊天内容。")}</div>`;},
   async more(){if(!this.cur||!this.next||this.busy)return;this.busy=true;
     try{const r=await SB19.T.rpc("wx_view",{f:{chat:this.cur,before:this.next}});this.rows=(r.rows||[]).concat(this.rows);this.next=r.next||null;}
     catch(e){toast(String((e&&e.message)||e));}finally{this.busy=false;}this.paint();},
@@ -22433,7 +22433,7 @@ const Wx80={
     return `<div class="wx80ch"><button type="button" class="btn sm ghost wx80bk" data-wx80a="back">←</button><div><b>${esc(c.name)}</b><small>${esc(this.kindL(c))}</small></div><button type="button" class="btn sm wx80sb" data-wx80a="side">${T1("Ответ||回复")}</button></div>
       <div class="wx80ms" id="wx80ms">${this.next?`<div class="wx80mo"><button type="button" class="btn sm" data-wx80a="more">${T1("Показать более ранние||显示更早的消息")}</button></div>`:""}
         ${body||`<div class="wx80e">${T1("В этом чате сообщений нет||此聊天暂无消息")}</div>`}</div>
-      <div class="wx80f">${T1("Здесь — начало каждого нового входящего сообщения, как его показывает список чатов WeChat. Отправить ответ можно только в самом WeChat.||这里显示微信聊天列表中每条新消息的开头。只能在微信中发送回复。")}</div>`;},
+      <div class="wx80f">${T1("Полный текст и ваши ответы появляются, когда вы сами открываете чат в WeChat. До этого здесь — начало каждого входящего сообщения. Отправить ответ можно только в самом WeChat.||您在微信中打开聊天后，这里会显示完整内容和您的回复；在此之前只显示每条新消息的开头。只能在微信中发送回复。")}</div>`;},
   page(){if(!this.can())return `<div class="locked">${T1("Раздел доступен только управляющему адвокату||此栏目仅限管理律师")}</div>`;
     if(!this.srv())return `<div class="locked">${T1("Раздел «WeChat» доступен при работе с сервером||“微信”栏目仅在连接服务器时可用")}</div>`;
     if(!this.loaded)setTimeout(()=>this.load(false),0);
@@ -22510,7 +22510,7 @@ if(typeof UZ21!=="undefined")Object.assign(UZ21,{"Сообщения из ваш
   "Группа без уведомлений":"Bildirishnomasiz guruh","Личный чат без уведомлений":"Bildirishnomasiz shaxsiy chat","вас позвали":"sizni chaqirishdi","Новые сообщения":"Yangi xabarlar",
   "Выберите чат слева":"Chapdan chatni tanlang","Показать более ранние":"Oldingilarini koʻrsatish","В этом чате сообщений нет":"Bu chatda xabarlar yoʻq","Ничего не найдено":"Hech narsa topilmadi",
   "Сообщений пока нет. Они появятся, когда программа на вашем компьютере увидит новое сообщение в WeChat.":"Hozircha xabarlar yoʻq. Kompyuteringizdagi dastur WeChat’da yangi xabarni koʻrganda ular paydo boʻladi.",
-  "Здесь — начало каждого нового входящего сообщения, как его показывает список чатов WeChat. Отправить ответ можно только в самом WeChat.":"Bu yerda — har bir yangi kiruvchi xabarning boshi, WeChat chatlar roʻyxati koʻrsatganidek. Javobni faqat WeChat’ning oʻzida yuborish mumkin.",
+  "Полный текст и ваши ответы появляются, когда вы сами открываете чат в WeChat. До этого здесь — начало каждого входящего сообщения. Отправить ответ можно только в самом WeChat.":"Toʻliq matn va javoblaringiz chatni WeChat’da oʻzingiz ochganingizda paydo boʻladi. Ungacha bu yerda — har bir kiruvchi xabarning boshi. Javobni faqat WeChat’ning oʻzida yuborish mumkin.",
   "Ответ":"Javob","Переписка":"Yozishmalar","Деловой":"Rasmiy","Короткий":"Qisqa","Тёплый":"Iliq","Суть":"Mazmuni","На что обратить внимание":"Nimaga eʼtibor berish kerak","Ответ по-русски":"Javob rus tilida",
   "Уйдёт собеседнику":"Suhbatdoshga ketadi","Проверка: обратный перевод":"Tekshirish: teskari tarjima","Копировать текст":"Matnni nusxalash","Скопировано":"Nusxalandi","Переделать":"Qayta tuzish","Готовлю…":"Tayyorlayapman…",
   "Обновить перевод":"Tarjimani yangilash","Перевожу…":"Tarjima qilyapman…","Обновить":"Yangilash","Обновляю…":"Yangilayapman…","Повторить":"Takrorlash","Предложить ответ":"Javob taklif qilish",
@@ -22519,7 +22519,7 @@ if(typeof UZ21!=="undefined")Object.assign(UZ21,{"Сообщения из ваш
   "После этого разбора пришли новые сообщения.":"Bu tahlildan keyin yangi xabarlar keldi.","Похоже, ответ не требуется. Варианты ниже — на случай, если захотите ответить.":"Javob talab qilinmaydiganga oʻxshaydi. Quyidagi variantlar — javob bermoqchi boʻlsangiz.",
   "Что изменить? Например: добавь, что встреча в понедельник":"Nimani oʻzgartirish kerak? Masalan: uchrashuv dushanba kuni ekanini qoʻsh","Русский текст изменён — перевод ещё прежний.":"Ruscha matn oʻzgartirildi — tarjima hali avvalgisi.",
   "Вставьте текст в WeChat (Ctrl+V) и отправьте сами.":"Matnni WeChat’ga qoʻying (Ctrl+V) va oʻzingiz yuboring.",
-  "Портал ничего не отправляет: вы копируете текст и отправляете его в WeChat сами. Проверьте ответ перед отправкой — ИИ видит только начало сообщений.":"Portal hech narsa yubormaydi: matnni nusxalab, WeChat’da oʻzingiz yuborasiz. Yuborishdan oldin javobni tekshiring — SI faqat xabarlarning boshini koʻradi.",
+  "Портал ничего не отправляет: вы копируете текст и отправляете его в WeChat сами. Проверьте ответ перед отправкой — ИИ видит не всю переписку.":"Portal hech narsa yubormaydi: matnni nusxalab, WeChat’da oʻzingiz yuborasiz. Yuborishdan oldin javobni tekshiring — SI yozishmalarning hammasini koʻrmaydi.",
   "Напишите, что изменить в ответе":"Javobda nimani oʻzgartirishni yozing","Рекомендации доступны при работе с сервером":"Tavsiyalar server bilan ishlaganda mavjud",
   "Раздел доступен только управляющему адвокату":"Boʻlim faqat boshqaruvchi advokatga ochiq","Раздел «WeChat» доступен при работе с сервером":"«WeChat» boʻlimi server bilan ishlaganda mavjud"});
 
