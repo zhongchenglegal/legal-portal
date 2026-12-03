@@ -6780,7 +6780,7 @@ const chartMembers9=u=>mode==="now"?u.members.filter(m=>!m.vac&&!isDemoM(m)):u.m
 const unplacedNow9=key=>{if(mode!=="now"||(key!=="legal"&&key!=="llc")||typeof Staff21==="undefined")return [];
   return [...new Set(Staff21.added||[])].map(id=>ALL[id]).filter(m=>m&&!m.vac&&!m.members&&!isDemoM(m)&&!UNITS.some(u=>u.members.includes(m))&&(key==="llc"?m.ent==="ooo":m.ent!=="ooo")&&!(typeof Fo60!=="undefined"&&Fo60.isFoAcc(accByEmp(m.id))));};/* учредитель без управления — только в Совете, не среди сотрудников (УЧ-4) */
 const roleNow9=m=>{if(mode!=="now")return m.role;const a=typeof accByEmp==="function"?accByEmp(m.id):null;if(!a)return m.role;
-  return typeof Adv21!=="undefined"&&Adv21.kind(a)==="founder"?"Учредитель||创始人":typeof Adv21!=="undefined"&&Adv21.kind(a)==="mp"?"Управляющий адвокат||管理律师":typeof Adv21!=="undefined"&&Adv21.kind(a)==="lawyer"?"Юрист||法务":typeof Adv21!=="undefined"&&Adv21.kind(a)==="translator"?"Переводчик||翻译":typeof Adv21!=="undefined"&&Adv21.kind(a)==="cnlawyer"?"Китайский юрист||中国律师":"Адвокат||律师";};   /* 07.11.2026: переводчик (версия 3.3); 08.11.2026: учредитель */
+  return typeof Adv21!=="undefined"&&Adv21.kind(a)==="founder"?"Учредитель||创始人":typeof Adv21!=="undefined"&&Adv21.kind(a)==="mp"?"Управляющий адвокат||管理律师":typeof Adv21!=="undefined"&&Adv21.kind(a)==="lawyer"?"Юрист||法务":typeof Adv21!=="undefined"&&Adv21.kind(a)==="translator"?"Переводчик||翻译":typeof Adv21!=="undefined"&&Adv21.kind(a)==="cnlawyer"?"Китайский юрист||中国律师":typeof Adv21!=="undefined"&&Adv21.kind(a)==="office"?"Офис-менеджер||办公室经理":"Адвокат||律师";};   /* 07.11.2026: переводчик (версия 3.3); 08.11.2026: учредитель */
 const isAs9=m=>m.type==="jur"&&/помощник|assistant|助理/i.test(T1(m.name)+" "+T1(m.role));
 const plRu=(n,f)=>{const a=Math.abs(n)%100,b=a%10;return f[a>10&&a<20?2:b===1?0:b>1&&b<5?1:2];};
 const cntLbl=(n,kind)=>lang==="zh"?(kind==="pos"?`${n} 个岗位`:`${n} 人`):lang==="uz"?`${n} ${kind==="pos"?"lavozim":"kishi"}`:`${n} ${kind==="pos"?plRu(n,["позиция","позиции","позиций"]):"чел."}`;
@@ -10447,7 +10447,7 @@ const Mob20={
    появляется плашка «Доступна новая версия» с кнопкой «Обновить». Сам страницу не перезагружает (чтобы не потерять
    набранный текст). Вход при обновлении сохраняется. Номер сборки вписывает build.js. Не работает с файла (file://). */
 Object.assign(UI,{upd20:"Доступна новая версия портала||门户有新版本",updBtn20:"Обновить||刷新",updLater20:"Позже||稍后"});
-const ZC_BUILD="66186745a492";
+const ZC_BUILD="3d749cb3f2cd";
 const Upd20={
   id:ZC_BUILD,shown:false,last:0,
   async check(){
@@ -10948,7 +10948,7 @@ const _navAdv21=navFor;navFor=function(){const g=_navAdv21();if(!Adv21.on())retu
   return [[UI.gWork,["home","oneoff","court","support","creq","archive"].map(pick)],[UI.nAdmin,["corr","fin","req","price"].map(pick)]];};
 const ADV21_DENY=["cal","chart","team","matters","clients","manage","goals","hr","kpstats","overdues","complaints","myincome","ugoals","exams","tpl","intern","pay"];
 if(typeof Route17!=="undefined"){const _nkAdv21=Route17.navKeys.bind(Route17);Route17.navKeys=function(){const s=_nkAdv21();if(!Adv21.on())return s;ADV21_DENY.forEach(k=>s.delete(k));s.add("client");s.add("tasks");return s;};}
-const _goAdv21=Router.go.bind(Router);Router.go=function(r,arg){if(Adv21.on()){if(r==="pay")r="fin";if(ADV21_DENY.includes(r)&&!(typeof Tr57!=="undefined"&&Tr57.on()&&(r==="cal"||r==="matters"))&&!(typeof Cn1!=="undefined"&&Cn1.on()&&r==="cal")){r="home";arg=null;}if(r==="client"&&arg&&!S.clients[arg]){r="home";arg=null;}}return _goAdv21(r,arg);};
+const _goAdv21=Router.go.bind(Router);Router.go=function(r,arg){if(Adv21.on()){if(r==="pay")r="fin";if(ADV21_DENY.includes(r)&&!(typeof Tr57!=="undefined"&&Tr57.on()&&(r==="cal"||r==="matters"))&&!(typeof Cn1!=="undefined"&&Cn1.on()&&r==="cal")&&!(typeof Om1!=="undefined"&&Om1.on()&&r==="cal")){r="home";arg=null;}if(r==="client"&&arg&&!S.clients[arg]){r="home";arg=null;}}return _goAdv21(r,arg);};
 /* ── права действий ── */
 const _canAdv21=can;can=function(action,emp){if(Adv21.on()){if(action==="corrEdit")return true;
     if(["team","hr","finance","payroll","payments","paySettings","reqManage","cabinet","complaintsAll","deleteTask"].includes(action))return false;}
@@ -12077,6 +12077,10 @@ const HELP21={
     "Заявка от помощника: кнопка «+ Новая заявка» на его главной. Он указывает, кого предложить ведущим, — из тех, у кого работает. Ведущего и условия назначает управляющий адвокат обычным порядком.||助理登记委托：其首页的“+ 新委托”按钮。助理须从协助对象中选择建议的主办律师。主办律师及条件由管理律师按常规流程指定。",
     "Поручение помощнику даёт тот, у кого он работает, или управляющий адвокат; сам помощник поручений не даёт. Работу проверяет тот, кто дал поручение: принимает с оценкой или возвращает. На доске поручений — строка «Загрузка помощников»: сколько поручений и дел у каждого.||向助理下达指令的是其协助对象或管理律师；助理本人不下达指令。工作由下达指令者审核：评分通过或退回。指令看板上有“助理工作量”一行：每位助理的指令数和案件数。",
     "Если привязку к адвокату сняли, помощник остаётся в делах, куда уже добавлен, пока его не уберут из дела, и доводит выданные поручения до конца. Новые поручения прежний адвокат дать ему уже не может.||解除与律师的协助关系后，助理仍留在已加入的案件中，直到被移出，并完成已下达的指令。原律师不能再向其下达新指令。"]},
+   {id:"office",t:"Офис-менеджер||办公室经理",b:[
+    "«Офис-менеджер» видит только свои поручения, заметки, чаты и календарь. Дел, клиентов, документов и денег он не видит; в дело его добавить нельзя.||“办公室经理”仅可查看自己的指令、备忘、聊天和日历。看不到案件、客户、文件和金额；不能将其加入案件。",
+    "Поручение офис-менеджеру может дать любой сотрудник: «Поручения» → «+ Поручение» → выберите его исполнителем. Сам он поручений не даёт. Работу проверяет тот, кто дал поручение.||任何员工都可向办公室经理下达指令：“指令”→“+ 指令”→选择其为执行人。他本人不能下达指令。工作由下达人审核。",
+    "Написать офис-менеджеру можно в «Чатах». Заметку ему ставят через «Кому» в окне заметки; если заметка привязана к делу, текст он увидит, а ссылку на дело — нет.||可在“聊天”中联系办公室经理。通过备忘窗口的“给谁”可向其指派备忘；若备忘关联了案件，他能看到文字，但看不到案件链接。"]},
    {id:"msg",t:"Сообщения и уведомления||消息与通知",b:[
     "Сообщения коллегам приходят сразу, без обновления страницы, и считаются только в «Сообщениях».||同事消息即时送达，无需刷新页面，仅计入“消息”。",
     "В «События» попадают события по делам и задачам, сообщения и файлы клиента, комментарии к задачам.||“事件”中显示案件与任务事件、客户消息与文件、任务评论。",
@@ -12112,6 +12116,7 @@ const HELP21={
     "«Управление» → «Доступы и журнал» → вкладка «Доступы» → «+ Создать аккаунт»: логин, ФИО, должность, подразделение и роль доступа: «Управляющий адвокат», «Адвокат» или «Юрист». Пароль — без символов l, I, O, 0, 1.||“管理”→“权限与日志”→“账号权限”标签→“+ 创建账号”：登录名、姓名、职位、部门及权限角色：“管理合伙人”或“律师”。密码中不要使用l、I、O、0、1。",
     "«Юрист» — всё как у адвоката, но без судебных дел: раздела «Судебные дела» у него нет, в судебное дело его не поставить. Юрист работает в ООО: в дела адвокатской фирмы его не добавить. Ставка — как у адвоката. Если его дело перевели в суд, в деле видна пометка «Дело переведено в суд» с номером судебного дела.||“法务”——与律师相同，但不处理诉讼案件：没有“诉讼案件”栏目，不能被加入诉讼案件。法务属于有限公司：不能被加入律师事务所的案件。费率与律师相同。如其案件已移交法院，案件中会显示“案件已移交法院”及诉讼案件编号。",
     "«Помощник адвоката» — роль учётки: «Создать учётку» или «Изменить доступ» → «Помощник адвоката», затем кнопка «Работает у» — выберите адвокатов и юристов. Перевести помощника к другому адвокату может только управляющий адвокат. Как с ним работать — в теме «Помощник адвоката».||“律师助理”——账号角色：“创建账号”或“修改权限”→“律师助理”，然后点击“协助对象”按钮——选择律师和法务。只有管理律师可以将助理调至其他律师。使用方法见“律师助理”主题。",
+    "«Офис-менеджер» — роль учётки: «Создать учётку» или «Изменить доступ» → «Офис-менеджер». Работает в ООО. Ему доступны только поручения, заметки, чаты и свой календарь. Как с ним работать — в теме «Офис-менеджер».||“办公室经理”——账号角色：“创建账号”或“修改权限”→“办公室经理”。隶属有限公司。仅可使用指令、备忘、聊天和个人日历。使用方法见“办公室经理”主题。",
     "«Изменить доступ» меняет роль. Матрица прав показывает, какие разделы видит каждая роль.||“修改权限”可更改角色。权限矩阵显示各角色可见的栏目。",
     "Адвокат видит только свои дела (где он участник), их клиентов, корреспонденцию и свои финансы.||律师只能看到自己参与的案件、其客户、函件及本人财务。"]},
    {id:"cal",t:"Календарь||日历",b:[
@@ -12131,6 +12136,7 @@ const HELP21={
    {id:"fin",t:"Финансы и зарплата||财务与工资",b:[
     "Параметры оплаты (проценты, минимумы, налоги, курс) задаёт управляющий адвокат в «Финансах». Адвокат видит свои ставки в «Мой доход» и «Обзоре».||付款参数（比例、保底、税费、汇率）由管理合伙人在“财务”中设定。律师可在“我的收入”和“概览”中查看本人费率。",
     "Помощник адвоката в «Зарплатах» — только оклад в сумах: кнопка «Изменить оклад» в его строке. Процентов от дел и минимума исполнителя у него нет. Оклад задаёт только управляющий адвокат.||律师助理在“工资”中仅有底薪（苏姆）：其所在行的“修改底薪”按钮。没有案件提成和执行人保底。底薪仅由管理律师设定。",
+    "Офис-менеджер в «Зарплатах» — только оклад в сумах: кнопка «Изменить оклад» в его строке. Процентов от дел, минимума исполнителя и премий у него нет. Оклад задаёт только управляющий адвокат; сам офис-менеджер свой оклад в портале не видит.||办公室经理在“工资”中仅有底薪（苏姆）：其所在行的“修改底薪”按钮。没有案件提成、执行人保底和奖金。底薪仅由管理律师设定；办公室经理本人在系统中看不到自己的底薪。",
     "Расчёт зарплаты утверждается после проверки; система пересчитывает его по данным сервера и не даёт утвердить, если числа не совпадают.||工资核算须核对后批准；系统会按服务器数据重新计算，数据不一致时无法批准。"]},
    {id:"trlog",t:"Переводчик: история и нарушения||翻译：记录与违规",b:[
     "«Помощь» → «Переводы»: что требует внимания (с текстом и причиной), последний перевод каждого сотрудника и число переводов за 30 дней. Тексты обычных переводов не хранятся.||“帮助”→“翻译记录”：需关注的记录（含原文与原因）、每位员工最近一次翻译及30天翻译次数。普通翻译内容不保存。",
@@ -12138,9 +12144,33 @@ const HELP21={
    {id:"assist",t:"ИИ-ассистент: журнал и ключ||AI助手：记录与密钥",b:[
     "Вкладка «Вопросы» в «Помощи» — все вопросы сотрудников и ответы: видно, что непонятно в системе.||“帮助”中的“提问记录”显示员工所有提问与回答，可了解系统中不清楚的地方。",
     "Ассистент работает через функцию Supabase «assistant» и ключ Anthropic в секретах Supabase (ANTHROPIC_API_KEY). Лимит расходов задаётся в консоли Anthropic. Ключ никому не пересылайте.||AI助手通过Supabase函数“assistant”运行，Anthropic密钥保存在Supabase机密（ANTHROPIC_API_KEY）中。费用上限在Anthropic控制台设置。请勿将密钥发给任何人。"]}
+  ],
+  office:[
+   {id:"omstart",t:"Вход и ваши разделы||登录与您的栏目",b:[
+    "Вход — на странице «Вход в систему» по логину и паролю, которые выдал управляющий адвокат. Свой пароль меняется кнопкой «Пароль» рядом с «Выйти».||在“登录系统”页面使用管理律师发放的账号和密码登录。可通过“退出”旁的“密码”按钮修改本人密码。",
+    "Ваши разделы: «Поручения», «Заметки», «Чаты», «Календарь» и «Помощь». После входа открываются «Поручения». Дел, клиентов и финансов в вашем портале нет.||您的栏目：“指令”“备忘”“聊天”“日历”和“帮助”。登录后打开“指令”。您的系统中没有案件、客户和财务。",
+    "Если в портале что-то не работает — кнопка ⚠ «Сообщить об ошибке» на странице «Помощь»: опишите, что случилось, и приложите снимок экрана.||如系统出现问题——“帮助”页面的⚠“报告错误”按钮：描述情况并附上截图。"]},
+   {id:"omtasks",t:"Поручения||指令",b:[
+    "Поручение вам может дать управляющий адвокат и любой сотрудник. Сами вы поручений не даёте.||管理律师和任何员工都可向您下达指令。您本人不能下达指令。",
+    "«Поручения» — доска из пяти колонок: «Новое» → «Принято» → «В работе» → «На проверке» → «Сделано». Карточку можно перетащить мышью или нажать кнопку на ней; на телефоне колонки — вкладками.||“指令”为五列看板：“新指令”→“已接受”→“进行中”→“待审核”→“已完成”。卡片可用鼠标拖动或点击卡片上的按钮；手机上各列以标签显示。",
+    "Новое поручение нужно «Принять» в день выдачи, иначе появится отметка «Не принято вовремя». Затем «Начать работу» и «Сдать отчёт» — текст отчёта обязателен, файл, фото или голосовое по желанию.||新指令须在下达当天“接受”，否则会出现“未按时接受”标记。然后“开始工作”和“提交报告”——报告文字必填，文件、照片或语音可选。",
+    "Работу проверяет тот, кто дал поручение: принимает с оценкой от 1 до 5 звёзд или возвращает с причиной. Возвращённое поручение снова стоит в «Новом» с красной отметкой — его нужно принять заново.||工作由下达人审核：以1至5星评分接受，或注明原因退回。被退回的指令重新出现在“新指令”中并带红色标记——需重新接受。",
+    "Нажатие на карточку открывает поручение: описание, вложения, отчёты, оценка, комментарии. Число на кнопке «Поручения» вверху — новые поручения вам. Напоминания приходят сами: за день до срока, в день срока и при просрочке.||点击卡片打开指令：说明、附件、报告、评分、评论。顶部“指令”按钮上的数字为给您的新指令。提醒自动发送：到期前一天、到期当天及逾期时。"]},
+   {id:"omnotes",t:"Заметки и «План на день»||备忘与“今日计划”",b:[
+    "«Заметки» в меню, значок календаря в шапке или клавиша N открывают «План на день»: ваши события, поручения и заметки на выбранный день.||菜单中的“备忘”、顶部的日历图标或 N 键可打开“今日计划”：所选日期的事件、指令和备忘。",
+    "Новая заметка: напишите текст и нажмите Enter. Начните со времени — «15:00 позвонить в банк» — время подставится само. Скрепка прикрепляет файл, микрофон записывает голосовое. Квадратик — «сделано».||新备忘：输入文字后按 Enter。以时间开头——“15:00 给银行打电话”——时间会自动填入。回形针可附加文件，麦克风可录制语音。方框表示“已完成”。",
+    "Нажмите на заметку — откроется окно: день, время, «Напомнить», «Кому» (поставить заметку коллеге), файлы и комментарии. Заметку видите только вы и тот, кому вы её поставили.||点击备忘打开窗口：日期、时间、“提醒”、“给谁”（指派给同事）、文件和评论。备忘仅您本人及被指派的同事可见。"]},
+   {id:"omchat",t:"Чаты и уведомления||聊天与通知",b:[
+    "«Чаты» — переписка с коллегами: личные и общие чаты, файлы, голосовые сообщения и звонки. Кнопка «Сообщения» вверху показывает число непрочитанных.||“聊天”——与同事沟通：私聊和群聊、文件、语音消息和通话。顶部“消息”按钮显示未读数量。",
+    "Колокольчик вверху — уведомления: новое поручение, возврат отчёта, напоминания о сроках и заметках.||顶部的铃铛为通知：新指令、报告退回、期限和备忘提醒。",
+    "Уведомления можно получать в Telegram: кнопка «Уведомления» рядом с «Выйти» → «Подключить Telegram».||可接收Telegram通知：点击“退出”旁的“通知”→“绑定 Telegram”。"]},
+   {id:"omcal",t:"Календарь||日历",b:[
+    "В «Календаре» — ваши события. «+ Событие»: встреча, внутреннее или срок. Событие создаётся только для себя и к делу не привязывается.||“日历”中显示您的事件。“+ 事件”：会议、内部事务或期限。事件仅为本人创建，不关联案件。",
+    "Своё событие можно изменить и удалить: откройте его и нажмите «Удалить событие».||本人事件可修改和删除：打开事件后点击“删除事件”。"]}
   ]
  },
  news:[
+{id:"v37om",om:1,d:"2026-12-03",t:"Версия 3.7: роль «Офис-менеджер»||3.7版：“办公室经理”角色",b:["Новая роль — «Офис-менеджер». Ему доступны только поручения, заметки, чаты и свой календарь; дел, клиентов и денег он не видит. Поручение ему может дать любой сотрудник, сам он поручений не даёт. В «Зарплатах» — только оклад. Подробности — в «Помощи».||新角色——“办公室经理”。仅可使用指令、备忘、聊天和个人日历；看不到案件、客户和金额。任何员工都可向其下达指令，他本人不能下达指令。“工资”中仅有底薪。详情见“帮助”。"]},
 {id:"v37as",d:"2026-12-03",t:"Версия 3.7: роль «Помощник адвоката»||3.7版：“律师助理”角色",b:["Новая роль — «Помощник адвоката». Работает у одного или нескольких адвокатов и юристов (кнопка «Работает у» в учётке), видит только дела, куда его добавили, без денег. Добавляет файлы, события и черновики документов, регистрирует заявки с предложенным ведущим, выполняет поручения. В «Зарплатах» — только оклад. Подробности — «Помощь» → «Помощник адвоката».||新角色——“律师助理”。协助一名或多名律师、法务（账号中的“协助对象”按钮），只能看到被加入的案件，不显示金额。可添加文件、事件和文件草稿，登记委托并建议主办律师，执行指令。“工资”中仅有底薪。详见“帮助”→“律师助理”。"]},
 {id:"v36po",d:"2026-12-01",t:"Версия 3.6: поручения — доска||3.6版：指令看板",b:["«Поручения» теперь — доска из пяти колонок: «Новое», «Принято», «В работе», «На проверке», «Сделано». Карточку можно перетащить или нажать кнопку на ней; пустые колонки сворачиваются; доску можно двигать, удерживая мышь.||“指令”现为五列看板：“新指令”“已接受”“进行中”“待审核”“已完成”。卡片可拖动或点击按钮；空列自动收窄；按住鼠标可左右拖动看板。","Новое поручение: название, описание, важность, «принять до», файл, фото или голосовое. В поручении — комментарии; непрочитанные выделены цветом.||新指令：名称、说明、重要程度、“接受期限”、文件、照片或语音。指令内可评论；未读评论以颜色标出。","Отчёт без текста не отправить. Принимая отчёт, руководитель ставит оценку от 1 до 5; возврат — в «Новое» с причиной и красной отметкой.||报告必须有文字。上级通过报告时须给出1–5星评分；退回的指令带原因和红色标记回到“新指令”。","Напоминания приходят сами: «примите сегодня», за день до срока, в день срока, при просрочке — каждое рабочее утро; руководителю — «не принято вовремя».||系统自动提醒：“请今日接受”、到期前一天、到期当天，逾期后每个工作日早晨；上级会收到“未按时接受”。","На телефоне колонки — вкладками, шаги — крупными кнопками.||手机上各列以标签页显示，操作为大按钮。","Повторяющиеся поручения: в окне нового поручения выберите дни недели (например, понедельник и суббота) и срок выполнения — портал сам будет выдавать поручение в эти дни с 08:00, принять его нужно в день выдачи. Кнопка «Повторы» на доске показывает все повторы: изменить, пауза, возобновление, удаление; выданные поручения при удалении остаются. На телефоне кнопка «Поручения» стоит в шапке.||重复指令：新建指令时选择星期（例如周一和周六）和完成期限，系统将在这些日期 08:00 起自动下达，须在下达当天接受。看板上的“重复指令”按钮显示全部规则：修改、暂停、恢复、删除；删除后已下达的指令保留。手机上“指令”按钮位于顶部栏。"]},
 {id:"v32osh",d:"2026-11-05",t:"Версия 3.2: исправления по вашим сообщениям, новый вид блоков и «Рост фирмы»||3.2版：根据您的反馈修复、新版区块样式与“事务所增长”",b:["«История» дела открывается без ожидания: сервер больше не ищет дело по тексту записи; журнал по делу загружается при открытии вкладки, при обрыве связи — понятное сообщение и «Обновить».||案件“历史”即时打开：服务器不再按记录文本查找案件；日志在打开标签页时加载，断网时给出明确提示和“刷新”。","Скриншот оплаты открывается у управляющего партнёра и участников дела (раньше — «Нет доступа»); файлы показываются во встроенном окне с кнопками «Скачать» и «Открыть в новой вкладке»; при обрыве загрузки — «Повторить загрузку».||付款截图现在管理合伙人和案件参与人都能打开（之前显示“无权访问”）；文件在内置窗口中显示，带“下载”和“在新标签页打开”；上传中断时可“重新上传”。","Задачи ИИ об оплате закрываются сами, когда дело оплачено; метки «Сделано» больше нет; «Просроченных задач» у сотрудника считает только его задачи.||案件付款后，AI 的收款任务自动关闭；取消了“已完成”标签；员工的“逾期任务”只统计本人任务。","Календарь: событие можно удалить (кнопка «Удалить», с записью в «Истории» дела); в списке «Ответственный» всегда есть вы сами.||日历：可以删除事件（“删除”按钮，记入案件“历史”）；“负责人”列表中始终包含您本人。","Уведомление о сообщении приходит всегда, кроме случая, когда у вас открыт именно этот чат; в «Проверке уведомлений» — пошаговая инструкция для Windows и телефона.||消息通知总会送达，除非您正打开着该聊天；“通知检查”中提供 Windows 与手机的分步说明。","Новый вид блоков на всех страницах: сапфировая шапка со значком, мягкая тень по краям. Суммы в полях вводятся с разрядами (6 000 000). Логотип в боковой панели ведёт на главную.||所有页面区块采用新样式：带图标的蓝宝石色标题栏与柔和阴影。金额输入自动分组（6 000 000）。侧栏徽标返回首页。","Главная, «Рост фирмы»: открыто и закрыто всего, сравнение по месяцам со средним, текущий месяц с отметкой «где надо быть сегодня» и своя цель вместо среднего.||首页“事务所增长”：开立与结案总数、按月与平均值比较、本月进度及“今日应达”标记，可设自定目标代替平均值。"]},
@@ -27170,6 +27200,207 @@ window.UZ21=Object.assign(window.UZ21||{},{
 /* «Матрица прав»: помощник — частичный доступ к главной, делам и календарю */
 if(typeof Cabinet!=="undefined"&&Cabinet.rights){const _r=Cabinet.rights.bind(Cabinet);Cabinet.rights=function(){const h=_r.apply(this,arguments);if(typeof MX21_COLS==="undefined")return h;const on=["home","oneoff","court","support","cal"];
   const row=`<tr data-as6mx><td><b>${T1(UI.acc21As)}</b></td>${MX21_COLS.map(([k])=>on.includes(k)?`<td class="p">◐</td>`:`<td class="n">—</td>`).join("")}</tr>`;const i=h.lastIndexOf("</tbody>");return i>=0?h.slice(0,i)+row+h.slice(i):h;};}
+
+/* ═══════════════════════════ версия 3.7 · РОЛЬ «ОФИС-МЕНЕДЖЕР», ЭТАП 2 — СЛОЙ ПОРТАЛА (решения владельца 02–03.12.2026) ═══════════════════════════
+   Правила — sections/office/ПРАВИЛА.md (Ом-10 … Ом-16), сервер — миграция 20261203000200_office_role.sql. Файл подключается последним (build.js, tail).
+   Все проверки — на сервере; здесь только вид:
+   • роль учётки: data.access = "office"; подпись, «Создать учётку», «Изменить доступ», строка в «Матрице прав»;
+   • меню офис-менеджера: Поручения, Заметки, Чаты, Календарь, Помощь; главной страницы нет — вход сразу на «Поручения»;
+   • «Заметки» открывают панель «План на день» (в ней заметки и свои события);
+   • в шапке нет «Требует внимания»; кнопки «Новое поручение» у него нет; дать поручение ему может любой сотрудник;
+   • офис-менеджера нет в списках «ведущий», «исполнитель», «проверяющий», «команда» формы дела. */
+Object.assign(UI,{acc21Om:"Офис-менеджер||办公室经理",om1Notes:"Заметки||备忘",om1Chats:"Чаты||聊天",
+  om1NoRight:"Офис-менеджер работает только с поручениями и заметками||办公室经理仅处理指令和备忘",
+  om1RoleHint:"Офис-менеджер — видит только свои поручения, заметки, чаты и календарь; дел, клиентов и денег не видит; сам поручений не даёт||办公室经理——仅可查看自己的指令、备忘、聊天和日历；不可查看案件、客户和金额；不能下达指令",
+  om1Mx:"только поручения, заметки, чаты и свой календарь||仅指令、备忘、聊天和个人日历"});
+window.UZ21=Object.assign(window.UZ21||{},{"Офис-менеджер":"Ofis-menejer","Заметки":"Eslatmalar","Чаты":"Chatlar",
+  "Офис-менеджер работает только с поручениями и заметками":"Ofis-menejer faqat topshiriqlar va eslatmalar bilan ishlaydi",
+  "Офис-менеджер — видит только свои поручения, заметки, чаты и календарь; дел, клиентов и денег не видит; сам поручений не даёт":"Ofis-menejer — faqat oʻz topshiriqlari, eslatmalari, chatlari va taqvimini koʻradi; ishlar, mijozlar va pulni koʻrmaydi; oʻzi topshiriq bermaydi",
+  "только поручения, заметки, чаты и свой календарь":"faqat topshiriqlar, eslatmalar, chatlar va oʻz taqvimi"});
+const Om1={
+  isAcc(a){a=a||{};if((a.funcs||[]).some(f=>f==="founder"||f==="managing"))return false;return a.access==="office";},
+  on(){const u=typeof U==="function"?U():null;return !!u&&!(typeof isClient==="function"&&isClient())&&this.isAcc((S.accounts||{})[u.login]||u);},
+  isEmp(e){const a=typeof accByEmp==="function"?accByEmp(e):null;return !!a&&this.isAcc(a);},
+  people(){return Object.values(S.accounts||{}).filter(a=>a&&a.active!==false&&a.emp&&this.isAcc(a)).map(a=>a.emp);},
+  START:"tasks"
+};
+/* роль учётки; лицензии нет */
+{const _k=Adv21.kind;Adv21.kind=function(a){return Om1.isAcc(a)?"office":_k.apply(this,arguments);};
+ const _l=Adv21.label;Adv21.label=function(k){return k==="office"?T1(UI.acc21Om):_l.apply(this,arguments);};
+ const _o=Adv21.on;Adv21.on=function(){return Om1.on()||_o.apply(this,arguments);};
+ const _lic=licensedOf;licensedOf=function(e){if(e&&Om1.isEmp(e))return false;return _lic.apply(this,arguments);};}
+/* режим сервера: дела и клиентов не пишет (сервер тоже откажет) */
+if(typeof SB19!=="undefined"){
+  const _ds=SB19.docSet.bind(SB19);SB19.docSet=async function(name,id,obj){if(this.access==="office"&&["matters","clients","payments","corr","tasks"].includes(name))throw new Error(T1(UI.om1NoRight));return _ds(name,id,obj);};
+}
+/* форма дела: офис-менеджера нет среди ведущих, исполнителей, проверяющих и команды */
+{const _mf=Matter.fields;Matter.fields=function(m){const f=_mf.apply(this,arguments);const om=new Set(Om1.people());if(!om.size)return f;
+  (f||[]).forEach(x=>{if(!x||!Array.isArray(x.options)||!["lead","reviewer","team","executors","translator","cnLawyer"].includes(x.k))return;
+    x.options=x.options.filter(o=>!(Array.isArray(o)&&om.has(o[0])));});return f;};}
+/* учётки: роль в «Создать учётку» и «Изменить доступ» */
+if(typeof Acc20!=="undefined"){
+  const withOpt=fn=>async function(){const _ask=Dlg.ask;
+    Dlg.ask=async function(o){try{((o&&o.fields)||[]).forEach(f=>{if(f&&f.k==="access"&&Array.isArray(f.options)&&!f.options.some(x=>x[0]==="office")){
+        const i=f.options.findIndex(x=>x[0]==="mp");f.options.splice(i<0?f.options.length:i,0,["office",T1(UI.acc21Om)]);f.hint=(f.hint?f.hint+". ":"")+T1(UI.om1RoleHint);}});}catch(e){}
+      return _ask.apply(this,arguments);};
+    try{return await fn.apply(this,arguments);}finally{Dlg.ask=_ask;}};
+  Acc20.newStaff=withOpt(Acc20.newStaff);Acc20.setAccess=withOpt(Acc20.setAccess);
+}
+/* права на экранах: ничего не меняет, кроме своего */
+{const _can=can;can=function(k){if(Om1.on())return false;return _can.apply(this,arguments);};}
+/* поручения: сам не даёт; ему может дать любой сотрудник */
+if(typeof Org21!=="undefined"){const _cg=Org21.canGive;Org21.canGive=function(to){if(Om1.on())return false;
+    if(to&&Om1.isEmp(to)){const me=U();return !!me&&!!me.emp&&to!==me.emp&&!isClient();}
+    return _cg.apply(this,arguments);};
+  if(typeof Org21.subs==="function"){const _sb=Org21.subs;Org21.subs=function(){if(Om1.on())return [];const r=_sb.apply(this,arguments);const me=U();
+      if(!Array.isArray(r)||!me||!me.emp||isClient())return r;Om1.people().forEach(e=>{if(e!==me.emp&&!r.includes(e))r.push(e);});return r;};}}
+/* календарь оставлен: только свои события */
+if(typeof Cal21Role!=="undefined"){const _o=Cal21Role.open;Cal21Role.open=function(){return Om1.on()||_o.apply(this,arguments);};}
+/* меню и переходы */
+const OM1_ALLOW=new Set(["tasks","chats","cal","help","notif"]);
+{const _nav=navFor;navFor=function(){const g=_nav.apply(this,arguments);if(!Om1.on())return g;
+  let help=null;g.forEach(x=>(x[1]||[]).forEach(it=>{if(it&&it[0]==="help")help=it;}));
+  const items=[["tasks",UI.po21,"tasks"],["omnotes",UI.om1Notes,"tpl"],["chats",UI.om1Chats,"corr"],["cal",UI.nCal,"cal"]];if(help)items.push(help);return [[UI.gWork,items]];};
+ if(typeof Route17!=="undefined"){const _nk=Route17.navKeys.bind(Route17);Route17.navKeys=function(){const s=_nk();if(!Om1.on())return s;
+   [...s].forEach(k=>{if(!OM1_ALLOW.has(k))s.delete(k);});OM1_ALLOW.forEach(k=>s.add(k));return s;};}
+ const _go=Router.go.bind(Router);Router.go=function(r,arg){if(Om1.on()){
+     if(r==="omnotes"){if(typeof Plan36!=="undefined"&&Plan36.toggle)Plan36.toggle(true);return;}
+     if(!OM1_ALLOW.has(r)){r=Om1.START;arg=null;}if(r==="tasks")arg=null;}
+   return _go(r,arg);};
+ const _rr=Router.render.bind(Router);Router.render=function(){try{const on=Om1.on();document.body.classList.toggle("om1",on);
+     if(on&&!OM1_ALLOW.has(Router.cur)){Router.cur=Om1.START;Router.arg=null;}}catch(e){}return _rr.apply(this,arguments);};
+ const st=document.createElement("style");st.textContent=`body.om1 #at36Btn,body.om1 #at36Pop{display:none!important}`;document.head.appendChild(st);}
+/* «Матрица прав» */
+{const _r=Cabinet.rights.bind(Cabinet);Cabinet.rights=function(){const h=_r.apply(this,arguments);if(typeof MX21_COLS==="undefined")return h;
+  const row=`<tr data-om1mx title="${esc(T1(UI.om1Mx))}"><td><b>${T1(UI.acc21Om)}</b></td>${MX21_COLS.map(([k])=>k==="cal"?`<td class="p">◐</td>`:`<td class="n">—</td>`).join("")}</tr>`;
+  const i=h.lastIndexOf("</tbody>");return i>=0?h.slice(0,i)+row+h.slice(i):h;};}
+
+/* ═══════════════════════════ версия 3.7 · РОЛЬ «ОФИС-МЕНЕДЖЕР», ЭТАП 3 — КАЛЕНДАРЬ И ЗАМЕТКИ, СЛОЙ ПОРТАЛА (решения владельца 02–03.12.2026) ═══════════════════════════
+   Правила — sections/office/ПРАВИЛА.md (Ом-17 … Ом-20), сервер — миграция 20261203000200_office_role.sql (правило om_events). Подключается после om_role.js.
+   Все проверки — на сервере; здесь только вид:
+   • календарь: офис-менеджер добавляет, меняет и удаляет только свои события; в окне события нет поля «Дело»,
+     в поле «Кто» — только он сам; виды события — встреча, внутреннее, срок;
+   • заметки: поля «Дело» в окне заметки нет; ссылка на дело в чужой заметке, поставленной ему, не показывается. */
+Object.assign(UI,{om3Del:"Удалить событие||删除事件",om3DelQ:"Удалить событие «{t}»?||删除事件“{t}”？"});
+window.UZ21=Object.assign(window.UZ21||{},{"Удалить событие":"Tadbirni oʻchirish","Удалить событие «{t}»?":"«{t}» tadbiri oʻchirilsinmi?"});
+/* события: право «менять события» — только на свои (сервер пускает только свои без дела) */
+{const _can=can;can=function(k){if(k==="eventsEdit"&&Om1.on())return true;return _can.apply(this,arguments);};}
+if(typeof Ev!=="undefined"){
+  const _f=Ev.fields;Ev.fields=function(e){const f=_f.apply(this,arguments);if(!Om1.on())return f;const me=U();
+    return (f||[]).filter(x=>x&&x.k!=="matterId").map(x=>{
+      if(x.k==="emp")return Object.assign({},x,{value:me.emp,options:[[me.emp,dispName(me.emp)]]});
+      if(x.k==="type"&&Array.isArray(x.options)){const o=x.options.filter(p=>["meeting","internal","deadline"].includes(p[0]));
+        return Object.assign({},x,{options:o,value:o.some(p=>p[0]===x.value)?x.value:"internal"});}
+      return x;});};
+  const _c=Ev.create;Ev.create=async function(pre){if(!Om1.on())return _c.apply(this,arguments);
+    const p=Object.assign({},pre||{});delete p.matterId;delete p.clientId;p.emp=U().emp;return _c.call(this,p);};
+  /* своё событие: окно правки с кнопкой «Удалить»; чужих у него нет */
+  const _o=Ev.open;Ev.open=async function(id){if(!Om1.on())return _o.apply(this,arguments);
+    const e=S.events[id];if(!e||e.emp!==U().emp||e.matterId)return;
+    const v=await Dlg.ask({title:e.title,fields:this.fields(e).concat([{k:"om3del",label:T1(UI.om3Del),type:"select",value:"0",options:[["0","—"],["1",T1(UI.om3Del)]]}]),okText:UI.save,cancelText:UI.cancel});
+    if(!v)return;
+    if(v.om3del==="1"){if(!(await Dlg.confirm(T1(UI.om3DelQ).replace("{t}",e.title||""))))return;
+      try{if(typeof SB19!=="undefined"&&SB19.T&&S.db)await SB19.T.rpc("event_del",{eid:e.id});delete S.events[e.id];if(!(typeof SB19!=="undefined"&&SB19.T&&S.db)&&typeof LS!=="undefined"&&LS.save)LS.save();}
+      catch(x){toast(String(x&&x.message||x));return;}
+      Router.render();return;}
+    delete v.om3del;delete v.matterId;v.emp=U().emp;Object.assign(e,v);await saveDoc("events",e);Router.render();};
+}
+/* заметки: поля «Дело» и ссылок на дела у офис-менеджера нет */
+{const st=document.createElement("style");st.textContent=`body.om1 label:has(#nt30m),body.om1 .nt30 a[data-matter],body.om1 #pl36 a[data-matter],body.om1 [data-nb64] a[data-matter]{display:none!important}`;document.head.appendChild(st);}
+
+/* ═══════════════════════════ версия 3.7 · РОЛЬ «ОФИС-МЕНЕДЖЕР», ЭТАП 4 — ОКЛАД, СЛОЙ ПОРТАЛА (решение владельца 03.12.2026) ═══════════════════════════
+   Правила — sections/office/ПРАВИЛА.md (Ом-21 … Ом-24), сервер — миграция 20261203000700_office_pay.sql. Подключается после om_work.js.
+   Оклад хранит и проверяет сервер; здесь только вид:
+   • «Финансы → Зарплаты» (месяц): строка офис-менеджера — только оклад в сумах (без процентов от дел и минимума исполнителя),
+     в итогах — по курсу настроек оплаты; управляющему адвокату — кнопка «Изменить оклад»;
+   • сам офис-менеджер оклад и «Зарплаты» не видит. */
+Object.assign(UI,{om4Only:"только оклад||仅底薪",om4Edit:"Изменить оклад||修改底薪",om4Win:"Оклад офис-менеджера — {n}||办公室经理底薪——{n}",om4F:"Оклад в месяц, сум||月底薪，苏姆",
+  om4None:"оклад не задан||未设置底薪",om4Sum:"сум||苏姆",om4Rate:"по курсу {r}||按汇率 {r}"});
+window.UZ21=Object.assign(window.UZ21||{},{"только оклад":"faqat maosh","Изменить оклад":"Maoshni oʻzgartirish","Оклад офис-менеджера — {n}":"Ofis-menejer maoshi — {n}",
+  "Оклад в месяц, сум":"Oylik maosh, soʻm","оклад не задан":"maosh belgilanmagan","по курсу {r}":"{r} kursi boʻyicha"});
+const Om4={
+  data:null,loading:null,
+  srv(){return typeof SB19!=="undefined"&&!!SB19.T&&!!S.db;},
+  mp(){return typeof hasF==="function"&&hasF("managing")&&!(typeof Fo60!=="undefined"&&Fo60.on&&Fo60.on());},
+  sum(x){const n=Math.round(+x||0);return Math.abs(n).toLocaleString("ru-RU").replace(/ /g," ")+" "+T1(UI.om4Sum);},
+  can(){return this.srv()&&this.mp()&&typeof can==="function"&&can("payroll");},
+  async load(){if(!this.srv()||Om1.on())return null;if(this.loading)return this.loading;
+    this.loading=(async()=>{try{const r=await SB19.T.rpc("office_pay_list",{});this.data=Array.isArray(r)?r:[];}catch(e){this.data=this.data||[];console.warn("om4",e);}
+      this.loading=null;if(typeof Pay!=="undefined")Pay.cache={};if(Router.cur==="fin"||Router.cur==="pay"||Router.cur==="payroll")Router.render();return this.data;})();
+    return this.loading;},
+  ensure(){if(!this.data&&!this.loading)this.load();return this.data;},
+  salary(emp){const r=(this.data||[]).find(x=>x.emp===emp);return r?+r.salary||0:0;},
+  async edit(emp){if(!this.can())return;const v=await Dlg.ask({title:T1(UI.om4Win).replace("{n}",dispName(emp)),fields:[{k:"s",label:T1(UI.om4F),type:"number",value:this.salary(emp)}]});if(!v)return;
+    try{await SB19.T.rpc("office_pay_set",{e:emp,salary:Math.round(+v.s||0)});toast(T1(UI.saved));this.data=null;await this.load();}catch(e){toast(String((e&&e.message)||e));}},
+  tds(tds,r){const s=(r.om4||{}).salary||0;const rate=+((r.om4||{}).usdRate||0);
+    tds[1]=`<td class="num" data-om4sal="${esc(r.emp)}">${s?this.sum(s):`<small style="color:var(--ink-3)">${T1(UI.om4None)}</small>`}</td>`;tds[2]=`<td class="num">—</td>`;
+    tds[3]=`<td style="font-size:12px"><small style="color:var(--ink-3)">${T1(UI.acc21Om)} · ${T1(UI.om4Only)}</small>${this.can()?`<div><button type="button" class="btn sm" data-om4edit="${esc(r.emp)}">${T1(UI.om4Edit)}</button></div>`:""}</td>`;
+    tds[4]=`<td class="num"><b>${this.sum(s)}</b><small style="display:block;color:var(--ink-3)">${fmtUsd(r.accrued)}${rate?" · "+T1(UI.om4Rate).replace("{r}",fmtN(rate)):""}</small></td>`;
+    return tds;}
+};
+window.Om4=Om4;
+/* расчёт зарплат: офис-менеджер — только оклад (по курсу настроек оплаты) */
+if(typeof Pay!=="undefined"&&Pay.calcMonth){const _cm=Pay.calcMonth;Pay.calcMonth=function(M,opts){const doc=_cm.apply(this,arguments);const ppl=Om1.people();if(!ppl.length)return doc;
+  const st=doc.settings||paySettings();const rate=+st.usdRate||1;const r2x=x=>Math.round(x*100)/100;
+  doc.rows=(doc.rows||[]).map(r=>{if(!ppl.includes(r.emp))return r;const n=this.newRow(r.emp);n.pos="office";n.entity="llc";n.om4={salary:Om4.salary(r.emp),usdRate:rate};
+    n.fixed=r2x(n.om4.salary/rate);n.accrued=n.fixed;this.taxes(n,st);return n;});
+  const tot=k=>r2x(doc.rows.reduce((s,r)=>s+(r[k]||0),0));doc.totals=Object.assign({},doc.totals,{accrued:tot("accrued"),net:tot("net"),cost:tot("cost"),ndfl:tot("ndfl"),social:tot("social")});return doc;};}
+if(typeof Pages!=="undefined"&&Pages.payroll){const _pp=Pages.payroll;Pages.payroll=function(){let h=_pp.apply(this,arguments);if(this._pk!=="month"||!can("payroll"))return h;const ppl=Om1.people();if(!ppl.length)return h;
+  Om4.ensure();const d=Pay.current("month",this._pm);
+  ppl.forEach(emp=>{const r=(d.rows||[]).find(x=>x.emp===emp);if(!r||!r.om4)return;h=h.replace(new RegExp(`<tr data-slip="${emp.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")}">[\\s\\S]*?</tr>`),m=>{const tds=m.match(/<td[\s\S]*?<\/td>/g);if(!tds||tds.length<8)return m;return `<tr data-slip="${emp}">`+Om4.tds(tds,r).join("")+"</tr>";});});
+  return h;};}
+if(typeof SB19!=="undefined"&&SB19.reset){const _rs=SB19.reset.bind(SB19);SB19.reset=function(){const r=_rs.apply(this,arguments);Om4.data=null;return r;};}
+document.addEventListener("click",e=>{const b=e.target&&e.target.closest&&e.target.closest("[data-om4edit]");if(!b)return;e.preventDefault();e.stopPropagation();Om4.edit(b.dataset.om4edit);},true);
+
+/* ═══════════════════════════ версия 3.7 · РОЛЬ «ОФИС-МЕНЕДЖЕР», ЭТАП 5 — ПОМОЩЬ И «ЧТО НОВОГО» (решение владельца 03.12.2026) ═══════════════════════════
+   Правила — sections/office/ПРАВИЛА.md (Ом-25 … Ом-28). Тексты (русский и китайский) лежат в help_guide21.js: список roles.office — руководство
+   самого офис-менеджера, тема «Офис-менеджер» — для остальных, запись «Что нового» v37om. Из того же файла собирается руководство ассистента
+   (node backend/tools/build-assistant.mjs). Здесь только вид:
+   • офис-менеджер в «Помощи» видит своё руководство (а не руководство адвоката про дела и финансы);
+   • вкладки «Ассистент» у него нет — на сервере ассистент ему закрыт (Ом-3);
+   • в «Что нового» — только записи с отметкой om;
+   • узбекский перевод текстов. Подключается после om_pay.js. */
+{const R=HELP21.roles,ru=s=>String(s).split("||")[0],U5=window.UZ21=window.UZ21||{};
+ const sec=(s,t,b)=>{if(!s)return;U5[ru(s.t)]=t;b.forEach((x,i)=>{if(s.b[i])U5[ru(s.b[i])]=x;});};
+ const one=(list,re,uz)=>{const x=(list||[]).find(v=>re.test(v));if(x)U5[ru(x)]=uz;};
+ const of=id=>(R.office||[]).find(s=>s.id===id);
+ sec(of("omstart"),"Kirish va sizning boʻlimlaringiz",[
+  "Kirish — «Tizimga kirish» sahifasida boshqaruvchi advokat bergan login va parol bilan. Oʻz parolingiz «Chiqish» yonidagi «Parol» tugmasi orqali oʻzgartiriladi.",
+  "Sizning boʻlimlaringiz: «Topshiriqlar», «Eslatmalar», «Chatlar», «Taqvim» va «Yordam». Kirgandan soʻng «Topshiriqlar» ochiladi. Portalingizda ishlar, mijozlar va moliya yoʻq.",
+  "Portalda biror narsa ishlamasa — «Yordam» sahifasidagi ⚠ «Xato haqida xabar berish» tugmasi: nima boʻlganini yozing va ekran rasmini ilova qiling."]);
+ sec(of("omtasks"),"Topshiriqlar",[
+  "Sizga topshiriqni boshqaruvchi advokat va istalgan xodim berishi mumkin. Oʻzingiz topshiriq bermaysiz.",
+  "«Topshiriqlar» — besh ustunli doska: «Yangi» → «Qabul qilindi» → «Ishda» → «Tekshiruvda» → «Bajarildi». Kartochkani sichqoncha bilan surish yoki undagi tugmani bosish mumkin; telefonda ustunlar yorliqlar koʻrinishida.",
+  "Yangi topshiriqni berilgan kuni «Qabul qilish» kerak, aks holda «Oʻz vaqtida qabul qilinmadi» belgisi paydo boʻladi. Keyin «Ishni boshlash» va «Hisobot topshirish» — hisobot matni majburiy, fayl, rasm yoki ovozli xabar ixtiyoriy.",
+  "Ishni topshiriq bergan kishi tekshiradi: 1 dan 5 gacha yulduz bilan baholab qabul qiladi yoki sababini koʻrsatib qaytaradi. Qaytarilgan topshiriq yana «Yangi» ustunida qizil belgi bilan turadi — uni qaytadan qabul qilish kerak.",
+  "Kartochkani bossangiz topshiriq ochiladi: tavsif, ilovalar, hisobotlar, baho, izohlar. Yuqoridagi «Topshiriqlar» tugmasidagi son — sizga berilgan yangi topshiriqlar. Eslatmalar oʻzi keladi: muddatdan bir kun oldin, muddat kuni va muddat oʻtganda."]);
+ sec(of("omnotes"),"Eslatmalar va «Kun rejasi»",[
+  "Menyudagi «Eslatmalar», yuqoridagi taqvim belgisi yoki N tugmasi «Kun rejasi»ni ochadi: tanlangan kundagi tadbirlaringiz, topshiriqlaringiz va eslatmalaringiz.",
+  "Yangi eslatma: matnni yozing va Enter bosing. Vaqtdan boshlang — «15:00 bankka qoʻngʻiroq qilish» — vaqt oʻzi qoʻyiladi. Qisqich fayl biriktiradi, mikrofon ovozli xabar yozadi. Katakcha — «bajarildi».",
+  "Eslatmani bosing — oyna ochiladi: kun, vaqt, «Eslatish», «Kimga» (eslatmani hamkasbga qoʻyish), fayllar va izohlar. Eslatmani faqat siz va uni kimga qoʻygan boʻlsangiz, oʻsha koʻradi."]);
+ sec(of("omchat"),"Chatlar va bildirishnomalar",[
+  "«Chatlar» — hamkasblar bilan yozishma: shaxsiy va umumiy chatlar, fayllar, ovozli xabarlar va qoʻngʻiroqlar. Yuqoridagi «Xabarlar» tugmasi oʻqilmaganlar sonini koʻrsatadi.",
+  "Yuqoridagi qoʻngʻiroqcha — bildirishnomalar: yangi topshiriq, hisobotning qaytarilishi, muddatlar va eslatmalar haqida eslatishlar.",
+  "Bildirishnomalarni Telegramda olish mumkin: «Chiqish» yonidagi «Bildirishnomalar» tugmasi → «Telegramni ulash»."]);
+ sec(of("omcal"),"Taqvim",[
+  "«Taqvim»da — sizning tadbirlaringiz. «+ Tadbir»: uchrashuv, ichki ish yoki muddat. Tadbir faqat oʻzingiz uchun yaratiladi va ishga bogʻlanmaydi.",
+  "Oʻz tadbiringizni oʻzgartirish va oʻchirish mumkin: uni oching va «Tadbirni oʻchirish» tugmasini bosing."]);
+ sec((R.advocate||[]).find(s=>s.id==="office"),"Ofis-menejer",[
+  "«Ofis-menejer» faqat oʻz topshiriqlari, eslatmalari, chatlari va taqvimini koʻradi. Ishlar, mijozlar, hujjatlar va pulni koʻrmaydi; uni ishga qoʻshib boʻlmaydi.",
+  "Ofis-menejerga topshiriqni istalgan xodim berishi mumkin: «Topshiriqlar» → «+ Topshiriq» → uni ijrochi etib tanlang. Oʻzi topshiriq bermaydi. Ishni topshiriq bergan kishi tekshiradi.",
+  "Ofis-menejerga «Chatlar»da yozish mumkin. Unga eslatma eslatma oynasidagi «Kimga» orqali qoʻyiladi; eslatma ishga bogʻlangan boʻlsa, matnni koʻradi, ishga havolani esa koʻrmaydi."]);
+ one(((R.mp||[]).find(s=>s.id==="acc")||{}).b,/^«Офис-менеджер» — роль учётки/,"«Ofis-menejer» — hisob roli: «Hisob yaratish» yoki «Kirishni oʻzgartirish» → «Ofis-menejer». MChJda ishlaydi. Unga faqat topshiriqlar, eslatmalar, chatlar va oʻz taqvimi ochiq. U bilan qanday ishlash — «Ofis-menejer» mavzusida.");
+ one(((R.mp||[]).find(s=>s.id==="fin")||{}).b,/^Офис-менеджер в «Зарплатах»/,"Ofis-menejer «Maoshlar»da — faqat soʻmdagi maosh: uning qatoridagi «Maoshni oʻzgartirish» tugmasi. Unda ishlardan foiz, ijrochi minimumi va mukofotlar yoʻq. Maoshni faqat boshqaruvchi advokat belgilaydi; ofis-menejerning oʻzi portalda maoshini koʻrmaydi.");
+ const nw=(HELP21.news||[]).find(n=>n.id==="v37om");
+ sec(nw,"3.7-versiya: «Ofis-menejer» roli",["Yangi rol — «Ofis-menejer». Unga faqat topshiriqlar, eslatmalar, chatlar va oʻz taqvimi ochiq; ishlar, mijozlar va pulni koʻrmaydi. Unga topshiriqni istalgan xodim berishi mumkin, oʻzi topshiriq bermaydi. «Maoshlar»da — faqat maosh. Batafsil — «Yordam»da."]);}
+/* «Помощь» офис-менеджера: своё руководство, без вкладки «Ассистент», в «Что нового» — только своё */
+if(typeof Help21!=="undefined"){
+  const _g=Help21.guide.bind(Help21);Help21.guide=function(){if(!Om1.on()||!HELP21.roles.office)return _g();
+    return `<div class="card hlp21g" data-om5guide><div class="bigsearch"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="hlp21q" placeholder="${esc(T1(UI.hlp21Search))}" value="${esc(this._q||"")}"></div>
+      ${HELP21.roles.office.map(s=>this.sec(s)).join("")}<div class="empty2" id="hlp21none" hidden>${T1(UI.noData)}</div></div>`;};
+  const _t=Help21.tabs.bind(Help21);Help21.tabs=function(){const t=_t();return Om1.on()?t.filter(x=>x[0]!=="assist"):t;};
+  const _n=Help21.news.bind(Help21);Help21.news=function(){if(!Om1.on())return _n();const all=HELP21.news;HELP21.news=all.filter(n=>n.om);try{return _n();}finally{HELP21.news=all;}};
+}
 
 /* ═══════════════════════════ версия 3.6 · ИСПРАВЛЕНИЯ ПО СООБЩЕНИЯМ ОШ-0081…0095 (решения владельца 03.12.2026) ═══════════════════════════
    Общие правки (правки разделов — в самих разделах: суд sections/court/stage3.js и stage5b.js, поручения sections/poruch/late/board.js,
