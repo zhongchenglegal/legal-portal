@@ -10447,7 +10447,7 @@ const Mob20={
    появляется плашка «Доступна новая версия» с кнопкой «Обновить». Сам страницу не перезагружает (чтобы не потерять
    набранный текст). Вход при обновлении сохраняется. Номер сборки вписывает build.js. Не работает с файла (file://). */
 Object.assign(UI,{upd20:"Доступна новая версия портала||门户有新版本",updBtn20:"Обновить||刷新",updLater20:"Позже||稍后"});
-const ZC_BUILD="059e91cff923";
+const ZC_BUILD="17a31312d934";
 const Upd20={
   id:ZC_BUILD,shown:false,last:0,
   async check(){
@@ -10530,7 +10530,7 @@ const _side21=renderSide;renderSide=function(){const r=_side21.apply(this,argume
 const SET21_ICO={gear:"M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z",
   bell:"M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9M13.7 21a2 2 0 0 1-3.4 0",key:"M15.5 7.5a3.5 3.5 0 1 1-4.9 4.9L4 19v2h2l.5-.5V19h2v-2h2l1.6-1.6a3.5 3.5 0 0 1 3.4-7.9z",
   out:"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"};
-const APP_VERSION21="3.7";   // версия системы для пользователей — показывается в нижнем левом углу
+const APP_VERSION21="3.8";   // версия системы для пользователей — показывается в нижнем левом углу
 const Set21={
   svg(d){return `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${d}"/></svg>`;},
   ensure(){
@@ -27670,6 +27670,114 @@ if(typeof HELP21!=="undefined"&&Array.isArray(HELP21.news)&&!HELP21.news.some(x=
   "Поручение можно выдать сразу нескольким сотрудникам — ряд «Ещё исполнители». Каждому создаётся своё поручение.||指令可以同时下达给多名员工——“更多执行人”一行。每人各生成一条指令。",
   "Переписка дела: своё сообщение можно удалить в течение 10 минут после отправки; на месте остаётся «Сообщение удалено».||案件往来：发送后10分钟内可删除自己的消息；原位置显示“消息已删除”。",
   "Кнопка «+ Новый повтор» в окне повторяющихся поручений — обычного размера.||重复指令窗口中的“+ 新建重复”按钮恢复正常大小。"]});
+
+/* ═══════════════════════════ версия 3.8 · СПИСКИ ДЕЛ: СВОЙ ПОРЯДОК И ОТМЕТКА «НОВОЕ» (решения владельца 03.12.2026) ═══════════════════════════
+   Разделы: «Разовые услуги», «Судебные дела», «Юридическое сопровождение» — все виды списка (карточки, по сотрудникам, по статусам, списком).
+   Правила раздела — sections/order/ПРАВИЛА.md (Сп-1 …). Сервер — миграция 20261203001200_matter_news: matter_marks, matter_seen_set, matter_order_set.
+   • Свой порядок: карточку можно перетащить выше или ниже среди соседних (в другой столбец она этим не переносится); на карточке кнопки
+     ⤒ ▲ ▼. Порядок личный, хранится на сервере, сортировка «мой порядок». Дела, которых в порядке ещё нет, стоят сверху.
+   • Новое: если в деле что-то сделал другой человек после того, как я открывал дело, — карточка с красной полосой и точкой и перечнем
+     (сообщение, поступление, документ, задача, событие, этап). Открыл дело — отметка снята. Что считать новым, решает сервер.
+   Портал только показывает: сам ничего не считает. Без сервера (демо) порядок хранится в браузере, отметок нового нет. */
+Object.assign(UI,{o62Mine:"мой порядок||我的排序",o62Only:"Только с новым||仅看有新动态",o62Reset:"Сбросить порядок||重置排序",o62ResetQ:"Вернуть порядок по сроку? Ваша расстановка дел будет стёрта.||恢复按期限排序？您的案件排序将被清除。",
+  o62Saved:"Порядок сохранён — он только ваш||排序已保存——仅您可见",o62Top:"В самый верх||置顶",o62Up:"Выше||上移",o62Down:"Ниже||下移",o62Has:"с новым||有新动态",o62Dot:"В деле есть новое||案件有新动态",
+  o62msg:"сообщение||消息",o62pay:"поступление||收款",o62doc:"документ||文件",o62task:"задача||任务",o62event:"событие||日程",o62stage:"этап изменён||阶段已变更",o62None:"Дел с новым нет||没有新动态的案件"});
+window.UZ21=Object.assign(window.UZ21||{},{"мой порядок":"mening tartibim","Только с новым":"Faqat yangilari","Сбросить порядок":"Tartibni tiklash",
+  "Вернуть порядок по сроку? Ваша расстановка дел будет стёрта.":"Muddat boʻyicha tartib qaytarilsinmi? Siz qoʻygan tartib oʻchiriladi.","Порядок сохранён — он только ваш":"Tartib saqlandi — u faqat sizniki",
+  "В самый верх":"Eng yuqoriga","Выше":"Yuqoriga","Ниже":"Pastga","с новым":"yangilik bor","В деле есть новое":"Ishda yangilik bor","сообщение":"xabar","поступление":"tushum","документ":"hujjat",
+  "задача":"vazifa","событие":"tadbir","этап изменён":"bosqich oʻzgardi","Дел с новым нет":"Yangilik bor ishlar yoʻq"});
+SORT17.push(["mine62",UI.o62Mine]);
+const Ord62={news:{},order:[],at:0,busy:null,only:false,_def:false,SEL:".kc11[data-matter],.cd25[data-matter],.tr25[data-matter]",ICON:{msg:"💬",pay:"💰",doc:"📄",task:"✅",event:"📅",stage:"↗"},
+  secs:["oneoff","court","support"],
+  sec(){return this.secs.includes(Router.cur)?Router.cur:null;},
+  staff(){return !!U()&&!(typeof isClient==="function"&&isClient());},
+  srv(){return typeof SRV21==="function"&&SRV21()&&this.staff();},
+  key(){return "zc_ord62_"+((U()||{}).login||"");},
+  mine(){const s=this.sec();return !!s&&Flt11.st(s).sort==="mine62";},
+  setMine(){const s=this.sec();if(s)Flt11.st(s).sort="mine62";},
+  /* сервер: что нового и мой порядок (не чаще раза в 45 секунд; force — сразу) */
+  async load(force){if(!this.staff())return;
+    if(!this.srv()){try{this.order=JSON.parse(localStorage.getItem(this.key())||"[]");}catch(e){this.order=[];}this.news={};this.at=Date.now();this.defSort();return;}
+    if(!force&&Date.now()-this.at<45000)return;if(this.busy)return this.busy;
+    this.busy=(async()=>{try{const d=await SB19.T.rpc("matter_marks",{});this.news=(d&&d.news)||{};this.order=(d&&Array.isArray(d.order))?d.order:[];this.at=Date.now();}
+      catch(e){this.at=Date.now();console.warn("o62:",e&&e.message);}finally{this.busy=null;}
+      if(this.defSort()){Router.render();return;}this.paint();})();
+    return this.busy;},
+  /* у кого есть свой порядок, тому он и показывается по умолчанию (один раз за вход) */
+  defSort(){if(this._def)return false;this._def=true;if(!this.order.length)return false;let ch=false;this.secs.forEach(s=>{const f=Flt11.st(s);if(f.sort!=="mine62"){f.sort="mine62";ch=true;}});return ch&&!!this.sec();},
+  async save(){this.order=this.order.filter(id=>S.matters[id]).slice(0,3000);
+    try{if(this.srv())await SB19.T.rpc("matter_order_set",{ids:this.order});else localStorage.setItem(this.key(),JSON.stringify(this.order));toast(T1(UI.o62Saved));}
+    catch(e){toast(String((e&&e.message)||e));}},
+  /* новая последовательность соседних карточек → в общий личный порядок (блоком, на место первой из них) */
+  merge(seq){const old=this.order,set=new Set(seq);let at=-1;for(let i=0,n=0;i<old.length;i++){if(set.has(old[i])){at=n;break;}n++;}
+    const g=old.filter(id=>!set.has(id));if(at<0)g.push(...seq);else g.splice(at,0,...seq);this.order=g;},
+  sibs(el){return [...el.parentNode.children].filter(x=>x.matches&&x.matches(this.SEL));},
+  /* перестановка: el поставить на место idx среди соседей */
+  async move(el,idx){const all=this.sibs(el),rest=all.filter(x=>x!==el);idx=Math.max(0,Math.min(idx,rest.length));rest.splice(idx,0,el);
+    if(rest.every((x,i)=>x===all[i]))return;this.merge(rest.map(x=>x.dataset.matter));
+    if(!this.mine()){this.setMine();await this.save();Router.render();return;}
+    const slots=all.map(x=>{const ph=document.createComment("o62");x.replaceWith(ph);return ph;});slots.forEach((ph,i)=>ph.replaceWith(rest[i]));await this.save();},
+  chips(n){return Object.keys(this.ICON).filter(k=>n[k]).map(k=>`<span class="nw62">${this.ICON[k]} ${T1(UI["o62"+k])}${n[k]>1?" · "+n[k]:""}</span>`).join("");},
+  /* оформить список после отрисовки: порядок, отметки, кнопки */
+  paint(){const vp=document.getElementById("viewPage");if(!vp||!this.sec()||!this.staff())return;const els=[...vp.querySelectorAll(this.SEL)];
+    if(this.mine()&&this.order.length){const rank=new Map(this.order.map((id,i)=>[id,i]));const seen=new Set();
+      els.forEach(el=>{const p=el.parentNode;if(seen.has(p))return;seen.add(p);const all=this.sibs(el);if(all.length<2)return;
+        const srt=all.map((x,i)=>[x,rank.has(x.dataset.matter)?rank.get(x.dataset.matter):-1,i]).sort((a,b)=>a[1]-b[1]||a[2]-b[2]).map(x=>x[0]);
+        if(srt.every((x,i)=>x===all[i]))return;const slots=all.map(x=>{const ph=document.createComment("o62");x.replaceWith(ph);return ph;});slots.forEach((ph,i)=>ph.replaceWith(srt[i]));});}
+    els.forEach(el=>{const id=el.dataset.matter,n=this.news[id],row=el.classList.contains("tr25");el.classList.add("o62");el.setAttribute("draggable","true");
+      el.querySelectorAll(".dot62,.new62,.mv62").forEach(x=>x.remove());el.classList.toggle("n62",!!n);el.classList.toggle("hide62",this.only&&!n);
+      if(n){el.insertAdjacentHTML("beforeend",`<i class="dot62" title="${T1(UI.o62Dot)}"></i>`+(row?"":`<div class="new62">${this.chips(n)}</div>`));if(row)el.title=Object.keys(this.ICON).filter(k=>n[k]).map(k=>T1(UI["o62"+k])).join(", ");}
+      if(!row)el.insertAdjacentHTML("beforeend",`<div class="mv62"><button type="button" data-mv62="top" title="${T1(UI.o62Top)}" aria-label="${T1(UI.o62Top)}">⤒</button><button type="button" data-mv62="up" title="${T1(UI.o62Up)}" aria-label="${T1(UI.o62Up)}">▲</button><button type="button" data-mv62="down" title="${T1(UI.o62Down)}" aria-label="${T1(UI.o62Down)}">▼</button></div>`);});
+    /* счётчик у столбца сотрудника */
+    vp.querySelectorAll(".pk11 .pc").forEach(pc=>{const h=pc.querySelector(".ph2");if(!h)return;h.querySelectorAll(".hn62").forEach(x=>x.remove());const k=pc.querySelectorAll(".n62").length;
+      if(k)h.insertAdjacentHTML("beforeend",`<span class="hn62">${k} ${T1(UI.o62Has)}</span>`);});
+    /* кнопки у сортировки */
+    const sel=vp.querySelector('select[data-f11="sort"]');vp.querySelectorAll(".tb62").forEach(x=>x.remove());
+    if(sel){const total=new Set(els.filter(el=>this.news[el.dataset.matter]).map(el=>el.dataset.matter)).size;
+      sel.insertAdjacentHTML("beforebegin",`<button type="button" class="fb25 tb62 only62${this.only?" on":""}" data-o62only="1"><i class="dot62s"></i>${T1(UI.o62Only)}${total?` · ${total}`:""}</button>`);
+      if(this.order.length)sel.insertAdjacentHTML("afterend",`<button type="button" class="fb25 tb62" data-o62reset="1">${T1(UI.o62Reset)}</button>`);}
+    vp.querySelectorAll(".none62").forEach(x=>x.remove());
+    if(this.only&&els.length&&!els.some(el=>this.news[el.dataset.matter])&&sel){const host=els[0].closest(".pk11,.kb11,.tb25,.gr25");if(host)host.insertAdjacentHTML("beforebegin",`<div class="empty2 none62">${T1(UI.o62None)}</div>`);}
+    this.bind(vp);},
+  bind(vp){if(vp._o62)return;vp._o62=true;let drag=null;const card=e=>e.target&&e.target.closest?e.target.closest(this.SEL):null;const clr=()=>vp.querySelectorAll(".ot62,.ob62").forEach(x=>x.classList.remove("ot62","ob62"));
+    vp.addEventListener("click",e=>{if(!this.sec())return;const t=e.target.closest?e.target:null;if(!t)return;
+      const mv=t.closest("[data-mv62]");if(mv){e.stopPropagation();e.preventDefault();const el=mv.closest(this.SEL),all=this.sibs(el),i=all.indexOf(el);this.move(el,mv.dataset.mv62==="top"?0:mv.dataset.mv62==="up"?i-1:i+1);return;}
+      if(t.closest("[data-o62only]")){this.only=!this.only;this.paint();return;}
+      if(t.closest("[data-o62reset]")){Dlg.confirm(T1(UI.o62Reset),T1(UI.o62ResetQ),true).then(async ok=>{if(!ok)return;this.order=[];this.secs.forEach(s=>{const f=Flt11.st(s);if(f.sort==="mine62")f.sort="deadline";});await this.save();Router.render();});}},true);
+    vp.addEventListener("dragstart",e=>{const c=card(e);if(!c||!this.sec())return;drag=c;c.classList.add("drag62");try{e.dataTransfer.effectAllowed="move";e.dataTransfer.setData("text/plain",c.dataset.matter);}catch(x){}});
+    vp.addEventListener("dragend",()=>{if(drag)drag.classList.remove("drag62");drag=null;clr();});
+    vp.addEventListener("dragover",e=>{const c=card(e);if(!drag||!c||c===drag||c.parentNode!==drag.parentNode)return;e.preventDefault();clr();const r=c.getBoundingClientRect();c.classList.add(e.clientY<r.top+r.height/2?"ot62":"ob62");});
+    vp.addEventListener("drop",e=>{const c=card(e);if(!drag||!c||c===drag||c.parentNode!==drag.parentNode)return;e.preventDefault();const r=c.getBoundingClientRect(),after=e.clientY>=r.top+r.height/2,el=drag;clr();
+      const rest=this.sibs(el).filter(x=>x!==el);this.move(el,rest.indexOf(c)+(after?1:0));});},
+  /* открыл дело — отметка снята */
+  seen(id){if(!id||!this.staff())return;if(this._seen===id&&!this.news[id])return;this._seen=id;const had=!!this.news[id];delete this.news[id];
+    if(this.srv())SB19.T.rpc("matter_seen_set",{mid:id}).catch(e=>console.warn("o62 seen:",e&&e.message));return had;}};
+{const _rr62=Router.render.bind(Router);Router.render=function(){const r=_rr62.apply(this,arguments);
+  try{if(Ord62.staff()){if(this.cur==="matter"&&this.arg)Ord62.seen(this.arg);else Ord62._seen=null;if(Ord62.sec()){Ord62.paint();Ord62.load();}}}catch(e){console.warn("o62:",e&&e.message);}
+  return r;};}
+/* после входа под другой учёткой — всё заново */
+if(typeof SB19!=="undefined"){const _st62=SB19.start.bind(SB19);SB19.start=async function(){Ord62.news={};Ord62.order=[];Ord62.at=0;Ord62._def=false;Ord62.only=false;return _st62.apply(this,arguments);};}
+(function(){const st=document.createElement("style");st.textContent=`
+.o62{position:relative}.o62[draggable=true]{cursor:grab}.drag62{opacity:.35}.hide62{display:none!important}
+.n62{box-shadow:inset 3px 0 0 var(--red,#d6352b)!important;border-color:color-mix(in srgb,var(--red,#d6352b) 45%,transparent)!important}
+.ot62{box-shadow:0 -3px 0 var(--pri,#2f55a4)!important}.ob62{box-shadow:0 3px 0 var(--pri,#2f55a4)!important}
+.dot62{position:absolute;top:8px;right:8px;width:10px;height:10px;border-radius:50%;background:var(--red,#d6352b);box-shadow:0 0 0 3px color-mix(in srgb,var(--red,#d6352b) 18%,transparent);pointer-events:none}
+.tr25 .dot62{top:50%;right:auto;left:4px;margin-top:-5px;width:8px;height:8px}
+.new62{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px;padding-top:7px;border-top:1px dashed color-mix(in srgb,var(--red,#d6352b) 40%,transparent)}
+.nw62{display:inline-flex;align-items:center;gap:4px;background:var(--red,#d6352b);color:#fff;border-radius:6px;padding:2px 7px;font-size:11.5px;font-weight:600;line-height:1.35}
+.mv62{position:absolute;right:26px;top:-11px;display:none;gap:3px;z-index:2}.o62:hover>.mv62,.o62:focus-within>.mv62{display:flex}
+.mv62 button{width:24px;height:24px;border:1px solid var(--line);background:var(--surface,#fff);border-radius:6px;cursor:pointer;font-size:12px;color:var(--pri,#2f55a4);padding:0;line-height:1}.mv62 button:hover{background:var(--pri-soft,#e4ecfb)}
+.hn62{background:var(--red,#d6352b);color:#fff;border-radius:9px;font-size:11px;font-weight:700;padding:1px 7px;white-space:nowrap;margin-left:6px}
+.tb62{cursor:pointer;white-space:nowrap}.only62{display:inline-flex;align-items:center;gap:7px}.only62.on{border-color:var(--red,#d6352b)!important;color:var(--red,#d6352b)!important;background:color-mix(in srgb,var(--red,#d6352b) 9%,transparent)!important}
+.dot62s{width:9px;height:9px;border-radius:50%;background:var(--red,#d6352b);display:inline-block;flex:none}
+@media(hover:none),(max-width:760px){.mv62{display:flex;position:static;justify-content:flex-end;margin-top:6px}.mv62 button{width:34px;height:30px;font-size:14px}}`;document.head.appendChild(st);})();
+
+/* ── «Что нового» ── */
+if(typeof HELP21!=="undefined"&&Array.isArray(HELP21.news)&&!HELP21.news.some(x=>x.id==="v38ord"))HELP21.news.unshift({id:"v38ord",d:"2026-12-03",t:"Версия 3.8: свой порядок дел и красная отметка нового||3.8版：自定义案件排序与新动态红色标记",b:[
+  "В «Разовых услугах», «Судебных делах» и «Сопровождении» карточку дела можно перетащить выше или ниже. Или нажать на карточке ⤒ ▲ ▼.||在“单次服务”“诉讼案件”和“顾问服务”中，可以把案件卡片拖到上方或下方，或点击卡片上的 ⤒ ▲ ▼。",
+  "Порядок у каждого свой: другие сотрудники его не видят. Он сохраняется и на компьютере, и на телефоне. Сортировка — «мой порядок»; вернуть как было — «Сбросить порядок».||排序仅属于您本人，其他员工看不到；电脑和手机上都会保存。排序方式为“我的排序”；恢复原样请点“重置排序”。",
+  "Если в деле что-то сделал другой человек — написал, внёс поступление, приложил документ, поставил задачу или событие, сменил этап, — карточка отмечена красным, и на ней написано, что нового.||如果其他人在案件中有操作——发消息、登记收款、上传文件、创建任务或日程、变更阶段——卡片会标红并写明新动态。",
+  "Открыли дело — отметка снята. Кнопка «Только с новым» оставляет на экране одни такие дела.||打开案件后标记即消失。“仅看有新动态”按钮只显示这些案件。"]});
 
 
 /* ═══════════════════════════ v6/v17: ОФОРМЛЕНИЕ (две темы) ═══════════════════════════
