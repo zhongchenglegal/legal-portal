@@ -10447,7 +10447,7 @@ const Mob20={
    появляется плашка «Доступна новая версия» с кнопкой «Обновить». Сам страницу не перезагружает (чтобы не потерять
    набранный текст). Вход при обновлении сохраняется. Номер сборки вписывает build.js. Не работает с файла (file://). */
 Object.assign(UI,{upd20:"Доступна новая версия портала||门户有新版本",updBtn20:"Обновить||刷新",updLater20:"Позже||稍后"});
-const ZC_BUILD="17a31312d934";
+const ZC_BUILD="bc31a83e807a";
 const Upd20={
   id:ZC_BUILD,shown:false,last:0,
   async check(){
@@ -27755,6 +27755,13 @@ const Ord62={news:{},order:[],at:0,busy:null,only:false,_def:false,SEL:".kc11[da
 {const _rr62=Router.render.bind(Router);Router.render=function(){const r=_rr62.apply(this,arguments);
   try{if(Ord62.staff()){if(this.cur==="matter"&&this.arg)Ord62.seen(this.arg);else Ord62._seen=null;if(Ord62.sec()){Ord62.paint();Ord62.load();}}}catch(e){console.warn("o62:",e&&e.message);}
   return r;};}
+/* отметки появляются сами (слово владельца 03.12.2026): пока открыт список дел и вкладка на экране — сервер спрашивается каждые 20 секунд,
+   и сразу — когда сотрудник вернулся на вкладку. Порядок при этом не трогается, если карточку сейчас тащат. */
+Ord62.EVERY=20000;
+Ord62.tick=function(){try{if(!this.sec()||!this.srv()||document.hidden||document.querySelector(".drag62"))return;if(Date.now()-this.at<this.EVERY-1000)return;this.load(true);}catch(e){}};
+setInterval(()=>Ord62.tick(),Ord62.EVERY);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)try{if(Ord62.sec()&&Ord62.srv()&&Date.now()-Ord62.at>3000)Ord62.load(true);}catch(e){}});
+window.addEventListener("focus",()=>{try{if(Ord62.sec()&&Ord62.srv()&&Date.now()-Ord62.at>3000)Ord62.load(true);}catch(e){}});
 /* после входа под другой учёткой — всё заново */
 if(typeof SB19!=="undefined"){const _st62=SB19.start.bind(SB19);SB19.start=async function(){Ord62.news={};Ord62.order=[];Ord62.at=0;Ord62._def=false;Ord62.only=false;return _st62.apply(this,arguments);};}
 (function(){const st=document.createElement("style");st.textContent=`
