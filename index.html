@@ -10447,7 +10447,7 @@ const Mob20={
    появляется плашка «Доступна новая версия» с кнопкой «Обновить». Сам страницу не перезагружает (чтобы не потерять
    набранный текст). Вход при обновлении сохраняется. Номер сборки вписывает build.js. Не работает с файла (file://). */
 Object.assign(UI,{upd20:"Доступна новая версия портала||门户有新版本",updBtn20:"Обновить||刷新",updLater20:"Позже||稍后"});
-const ZC_BUILD="3a5803174c14";
+const ZC_BUILD="5ed337b15ce8";
 const Upd20={
   id:ZC_BUILD,shown:false,last:0,
   async check(){
@@ -22331,16 +22331,17 @@ document.addEventListener("click",e=>{const a=e.target.closest("[data-pb61approv
 .pb61cards{margin-bottom:12px}.pb61 .pb61rows{display:grid;gap:4px;margin:6px 0}.pb61 .pb61rows>div{display:flex;justify-content:space-between;gap:10px;align-items:baseline}.pb61 .pb61tot{border-top:1px solid var(--line);padding-top:6px;margin-top:4px;font-size:15px}
 .pb61 .pb61why{display:block}.pb61ok{color:var(--ok-d);font-weight:600;font-size:12px}.pb61 .btn{margin-top:8px}.pb61hr{margin-bottom:12px}.pb61hr .tt59c{border:0;padding:0}`;document.head.appendChild(st);})();
 
-/* ═══════════════════════════ раздел «WeChat» · версия 3.8 · вкладки «Ответы» (чтение, рекомендация ответа, «Спросить ИИ») и «Настройки» (слова владельца «Да, делай раздел» и «Да, делай» 03–04.12.2026) ═══════════════════════════
-   Правила — sections/wechat/ПРАВИЛА.md (Вч-П1 … Вч-П21) и backend/sections/wechat.md (Вч-1 … Вч-34).
+/* ═══════════════════════════ раздел «WeChat» · версия 3.8 · вкладки «Ответы» (чтение, рекомендация ответа, «Спросить ИИ»), «Контроль» (время ответа сотрудников) и «Настройки» (слова владельца «Да, делай раздел» и «Да, делай» 03–04.12.2026) ═══════════════════════════
+   Правила — sections/wechat/ПРАВИЛА.md (Вч-П1 … Вч-П26) и backend/sections/wechat.md (Вч-1 … Вч-44).
    Раздел виден только управляющему адвокату. Данные и права — сервер: public.wx_view (список чатов, сообщения, сохранённая рекомендация),
    public.wx_read («прочитано»), функция «wx-reply» (суть, варианты ответа, перевод своего текста, ответ на вопрос по истории чата).
-   Настройки хранит и проверяет сервер: public.wx_set_view, public.wx_set. Портал только показывает и копирует: в WeChat ничего не отправляется и не меняется. «Контроль» — следующий шаг. */
+   Настройки хранит и проверяет сервер: public.wx_set_view, public.wx_set. Портал только показывает и копирует: в WeChat ничего не отправляется и не меняется. Статистику «Контроля» считает сервер: public.wx_ctl_view. */
 const Wx80={
   chats:[],cur:null,chat:null,rows:[],next:null,q:"",busy:false,err:"",loaded:false,timer:null,
   adv:null,advBusy:false,advErr:"",tone:"biz",txt:{},own:{},ownBusy:false,wish:"",copied:false,panel:false,tried:{},
   tab:"reply",asks:[],askBusy:false,askErr:"",askQ:"",askPend:null,
   view:"chats",set:null,setBusy:false,setErr:"",
+  ctl:null,ctlPer:"week",ctlErr:"",ctlAt:0,allSt:false,
   can(){return !!U()&&!isClient()&&hasF("managing");},
   srv(){return typeof SB19!=="undefined"&&SB19.on&&!!SB19.T;},
   on(){return typeof Router!=="undefined"&&Router.cur==="wechat";},
@@ -22350,6 +22351,7 @@ const Wx80={
   async load(silent){if(!this.can()||!this.srv())return;
     try{const r=await SB19.T.rpc("wx_view",{f:{}});this.chats=(r&&r.chats)||[];this.err="";}catch(e){if(!silent)this.err=String((e&&e.message)||e);}
     this.loaded=true;
+    if(!this.ctlAt)this.loadCtl();   /* число «без ответа» на вкладке «Контроль» */
     const c=this.cur&&this.chats.find(x=>x.id===this.cur);
     if(c&&this.chat&&this.on()&&(c.last_at!==this.chat.last_at||(c.unread>0&&!document.hidden&&document.hasFocus())))return this.open(this.cur,true);   /* в открытом чате новое сообщение */
     this.paint();},
@@ -22437,6 +22439,7 @@ const Wx80={
     this.paint();},
   async change(p){if(this.setBusy||!this.can()||!this.srv())return;this.setBusy=true;
     try{this.set=await SB19.T.rpc("wx_set",{p});this.setErr="";
+      if(p.sender||p.chat){this.ctl=null;this.ctlAt=0;}
       if(p.chat){if(p.off&&this.cur===p.chat){this.cur=null;this.chat=null;this.rows=[];this.adv=null;this.panel=false;}this.setBusy=false;return this.load(true);}}
     catch(e){toast(String((e&&e.message)||e));}
     finally{this.setBusy=false;}
@@ -22453,7 +22456,53 @@ const Wx80={
         <div class="card wx80sc"><div class="wx80hd">${T1("Уведомления||通知")}</div>
           ${row(T1("Уведомлять о новых сообщениях||新消息通知"),T1("Сразу, когда вам написали или позвали через @.||有人给您发消息或@您时立即通知。"),this.sw(st.notify!==false,'data-wx80sw="notify"',T1("Уведомлять о новых сообщениях||新消息通知")))}
           ${row(T1("Полный текст в уведомлении||通知中显示全文"),T1("Выключено: в уведомлении только «кто написал», текст — в портале.||关闭后：通知中只显示“谁发来的”，内容在门户中查看。"),this.sw(st.notify_text!==false,'data-wx80sw="notify_text"',T1("Полный текст в уведомлении||通知中显示全文")))}</div>
+        ${this.staffHtml(d)}
         <div class="wx80hint">${T1("Настройки доходят до программы на вашем компьютере в течение минуты.||设置会在一分钟内同步到您电脑上的程序。")}</div></div>`;},
+  /* ── «Контроль сотрудников» в настройках (Вч-П26): нормы и кто в группах — сотрудник; хранит и проверяет сервер ── */
+  staffHtml(d){const c=d.ctl;if(!c)return "";const all=d.senders||[],sh=this.allSt?all:all.filter((x,i)=>x.emp||i<12);
+    const emps=(typeof staffIds==="function"?staffIds():[]).map(e=>[e,dispName(e)]).sort((a,b)=>String(a[1]).localeCompare(String(b[1])));
+    const days=c.work_days==="123456"?T1("Пн–Сб||周一至周六"):c.work_days==="12345"?T1("Пн–Пт||周一至周五"):String(c.work_days);
+    const row=(b,sm,v)=>`<div class="wx80rw"><div class="wx80rm"><b>${b}</b><small>${sm}</small></div><b class="wx80vl">${v}</b></div>`;
+    return `<div class="card wx80sc" id="wx80stf"><div class="wx80hd">${T1("Контроль сотрудников||员工监督")}</div>
+      ${row(T1("Норма ответа клиенту||回复客户的时限"),T1("В рабочие часы; дольше — «без ответа»||工作时间内；超时即为“未回复”"),this.fm(c.norm))}
+      ${row(T1("Сообщить мне, если ответа нет||无人回复时通知我"),T1("Одно уведомление на вопрос клиента||每个客户问题通知一次"),this.fm(c.alert))}
+      ${row(T1("Рабочие часы||工作时间"),T1("Время ответа считается только в эти часы||回复时间只按此时段计算"),esc(days)+", "+c.work_from+":00–"+c.work_to+":00")}
+      <div class="wx80hd" style="margin-top:14px">${T1("Кто в группах — сотрудники||群里哪些人是员工")}</div>
+      ${sh.map(x=>{const i=all.indexOf(x);return `<div class="wx80rw"><div class="wx80rm"><b>${esc(x.sender)}</b><small>${T1("сообщений||消息")}: ${x.count||0} · ${T1("групп||群")}: ${x.groups||0}</small></div>
+        <select class="fi wx80se" data-wx80st="${i}" aria-label="${T1("Сотрудник портала||门户员工")}: ${esc(x.sender)}"><option value="">${T1("Клиент||客户")}</option>${emps.map(([e,n])=>`<option value="${esc(e)}"${x.emp===e?" selected":""}>${esc(n)}</option>`).join("")}${x.emp&&!emps.some(([e])=>e===x.emp)?`<option value="${esc(x.emp)}" selected>${esc(x.emp)}</option>`:""}</select></div>`;}).join("")
+        ||`<div class="wx80hint">${T1("Имён пока нет. Они появятся, когда программа увидит сообщения в группах.||暂无名单。程序在群里发现消息后会显示在这里。")}</div>`}
+      ${all.length>sh.length?`<div style="margin-top:8px"><button type="button" class="btn sm" data-wx80a="allst">${T1("Показать всех||显示全部")} (${all.length})</button></div>`:""}
+      <div class="wx80hint" style="margin-top:10px">${T1("Выберите сотрудника портала рядом с его именем в WeChat. Все остальные в группах считаются клиентами. Под контролем — группы, где писал хотя бы один сотрудник.||请在微信名称旁选择对应的门户员工。群里其他人均视为客户。受监督的是至少有一名员工发言的群。")}</div></div>`;},
+  /* ── вкладка «Контроль» (Вч-П22 … Вч-П25): считает сервер (wx_ctl_view), портал показывает ── */
+  fm(m){m=Math.max(0,Math.round(+m||0));const h=Math.floor(m/60),r=m%60;return h?h+" "+T1("ч||小时")+(r?" "+r+" "+T1("мин||分钟"):""):r+" "+T1("мин||分钟");},
+  async loadCtl(){if(!this.can()||!this.srv())return;this.ctlAt=Date.now();
+    try{this.ctl=await SB19.T.rpc("wx_ctl_view",{f:{per:this.ctlPer}});this.ctlErr="";}catch(e){this.ctlErr=String((e&&e.message)||e);}
+    const b=document.getElementById("wx80cb"),n=this.ctl&&this.ctl.kpi?+this.ctl.kpi.open||0:0;if(b){b.textContent=n;b.hidden=!n;}
+    if(this.view==="ctl")this.paint();},
+  dl(s){const a=String(s||"").split("-");return a.length===3?a[2]+"."+a[1]:"";},
+  ctlHtml(){const d=this.ctl;if(!d)return `<div class="card wx80e">${this.ctlErr?esc(this.ctlErr):T1("Загрузка…||加载中…")}</div>`;
+    if(!d.staff)return `<div class="card wx80e" id="wx80c0">${T1("Чтобы считать, как сотрудники отвечают клиентам, отметьте в «Настройках», кто в группах WeChat — сотрудники.||要统计员工回复客户的情况，请先在“设置”中标明微信群里哪些人是员工。")}
+      <div style="margin-top:12px"><button type="button" class="btn pri" data-wx80go="set">${T1("Открыть настройки||打开设置")}</button></div></div>`;
+    const k=d.kpi||{},no="—",kp=(t,v,s,c)=>`<div class="card wx80k${c?" "+c:""}"><small>${t}</small><b>${v}</b><span>${s}</span></div>`;
+    const att=(d.att||[]).map(a=>`<div class="wx80at2"><span class="wx80tg">${T1("Без ответа||未回复")} ${esc(this.fm(a.mins))}</span><div><b>${esc(a.name)}</b>${a.emp?" · "+esc(dispName(a.emp)):""} <small>· ${esc(this.when(a.at))}</small>
+      <q>${a.sender?esc(a.sender)+": ":""}${esc(a.body)}</q></div></div>`).join("");
+    const cell=(l,v,c)=>`<span data-l="${l}"${c?` class="${c}"`:""}>${v}</span>`;
+    const adv=(d.adv||[]).map(a=>`<div class="wx80tr"><b>${esc(dispName(a.emp))}</b>${cell(T1("Групп||群数"),a.groups)}${cell(T1("Сообщений||消息数"),a.msgs)}${cell(T1("Время ответа||回复时间"),a.avg==null?no:esc(this.fm(a.avg)),a.avg>d.norm?"bad":"")}
+      ${cell(T1("В норму||按时"),a.in_norm==null?no:a.in_norm+" %")}${cell(T1("Без ответа||未回复"),a.open,a.open?"bad":"")}</div>`).join("");
+    const bars=d.bars||[],mx=Math.max(d.norm,...bars.map(b=>+b.avg||0))*1.2,wd=["Вс||周日","Пн||周一","Вт||周二","Ср||周三","Чт||周四","Пт||周五","Сб||周六"];
+    const lab=b=>d.per==="month"?this.dl(b.from)+"–"+this.dl(b.to):T1(wd[new Date(b.from+"T12:00:00").getDay()])+" "+this.dl(b.from);
+    return `<div class="wx80chd"><b>${T1("Как сотрудники отвечают клиентам в группах||员工在群里回复客户的情况")}</b><div class="wx80op">${[["week","Неделя||一周"],["month","Месяц||一个月"]].map(([p,l])=>`<button type="button" data-wx80per="${p}" class="${d.per===p?"on":""}">${T1(l)}</button>`).join("")}</div></div>
+      <div class="wx80kp">${kp(T1("Среднее время ответа||平均回复时间"),k.avg==null?no:esc(this.fm(k.avg)),T1("в рабочие часы||工作时间内"))}
+        ${kp(T1("Ответы в норму||按时回复"),k.in_norm==null?no:k.in_norm+" %",T1("норма||时限")+" "+esc(this.fm(d.norm)))}
+        ${kp(T1("Сейчас без ответа||目前未回复"),k.open||0,T1("дольше нормы||超过时限"),k.open?"bad":"")}</div>
+      <div class="card wx80sc"><div class="wx80hd">${T1("Требует внимания||需要关注")}</div>${att||`<div class="wx80hint">${T1("Вопросов без ответа дольше нормы нет.||没有超时未回复的问题。")}</div>`}</div>
+      <div class="card wx80sc"><div class="wx80hd">${T1("По сотрудникам||按员工")}</div>
+        <div class="wx80tr wx80th2"><b>${T1("Сотрудник||员工")}</b><span>${T1("Групп||群数")}</span><span>${T1("Сообщений||消息数")}</span><span>${T1("Время ответа||回复时间")}</span><span>${T1("В норму||按时")}</span><span>${T1("Без ответа||未回复")}</span></div>${adv}
+        ${d.me&&d.me.answers?`<div class="wx80hint" style="margin-top:10px">${T1("Ваши ответы в группах||您在群里的回复")}: ${d.me.answers}, ${T1("в среднем||平均")} ${esc(this.fm(d.me.avg))}</div>`:""}</div>
+      <div class="card wx80sc"><div class="wx80hd">${T1("Среднее время ответа, минут||平均回复时间（分钟）")}</div>
+        <div class="wx80br"><div class="wx80nm" style="bottom:${(d.norm/mx*100).toFixed(1)}%"><span>${T1("норма||时限")} ${esc(this.fm(d.norm))}</span></div>
+          ${bars.map(b=>`<div class="wx80bc${b.avg>d.norm?" over":""}"><div class="wx80bv">${b.avg==null?"":b.avg}</div><div class="wx80bb" style="height:${b.avg==null?0:Math.max(2,b.avg/mx*100).toFixed(1)}%"></div><div class="wx80bl">${esc(lab(b))}</div></div>`).join("")}</div></div>
+      <div class="wx80hint">${T1("Считается по сообщениям, которые программа увидела в списке чатов WeChat. Вопрос — сообщение клиента после ответа сотрудника; ответ — первое после него сообщение сотрудника. Время идёт только в рабочие часы.||根据程序在微信聊天列表中看到的消息统计。问题——员工回复之后客户发来的消息；回复——其后员工的第一条消息。只计算工作时间。")}</div>`;},
   /* ── список чатов: «Меня позвали», «Личные», «Группы» ── */
   item(c){const txt=(c.last_sender?c.last_sender+": ":"")+(c.last_text||"");
     return `<button type="button" class="wx80i${c.id===this.cur?" on":""}" data-wx80c="${esc(c.id)}"><span class="wx80av${c.kind==="group"?" g":""}">${esc(String(c.name||"?").trim().slice(0,1).toUpperCase())}</span>
@@ -22480,15 +22529,17 @@ const Wx80={
   page(){if(!this.can())return `<div class="locked">${T1("Раздел доступен только управляющему адвокату||此栏目仅限管理律师")}</div>`;
     if(!this.srv())return `<div class="locked">${T1("Раздел «WeChat» доступен при работе с сервером||“微信”栏目仅在连接服务器时可用")}</div>`;
     if(!this.loaded)setTimeout(()=>this.load(false),0);
+    const opn=this.ctl&&this.ctl.kpi?+this.ctl.kpi.open||0:0;
     const top=`<div class="ph"><h2>${T1(UI.nWx80)}</h2><span class="sub">${T1("Сообщения из вашего WeChat с переводом на русский. Портал ничего не отправляет.||来自您微信的消息及俄语翻译。门户不发送任何内容。")}</span></div>
-      <div class="wx80sg wx80vt">${[["chats","Ответы||回复"],["set","Настройки||设置"]].map(([k,l])=>`<button type="button" data-wx80v="${k}" class="${k===this.view?"on":""}">${T1(l)}</button>`).join("")}</div>`;
+      <div class="wx80sg wx80vt">${[["chats","Ответы||回复"],["ctl","Контроль||监督"],["set","Настройки||设置"]].map(([k,l])=>`<button type="button" data-wx80v="${k}" class="${k===this.view?"on":""}">${T1(l)}${k==="ctl"?`<em id="wx80cb"${opn?"":" hidden"}>${opn}</em>`:""}</button>`).join("")}</div>`;
+    if(this.view==="ctl"){if(!this.ctl&&!this.ctlErr)setTimeout(()=>this.loadCtl(),0);const h=this.ctlHtml();setTimeout(()=>{const e=document.getElementById("wx80ctl");if(e)e._h=h;},0);return top+`<div class="wx80ct" id="wx80ctl">${h}</div>`;}
     if(this.view==="set"){if(!this.set&&!this.setErr)setTimeout(()=>this.loadSet(),0);const h=this.setHtml();setTimeout(()=>{const e=document.getElementById("wx80set");if(e)e._h=h;},0);return top+`<div class="wx80st" id="wx80set">${h}</div>`;}
     return top+`
       <div class="wx80${this.cur?" wx80open":""}${this.cur&&this.panel?" wx80side":""}" id="wx80"><div class="card wx80l"><input class="fi" id="wx80q" value="${esc(this.q)}" placeholder="${T1("Поиск по чатам||搜索聊天")}">
         <div id="wx80list">${this.list()}</div></div><div class="card wx80c" id="wx80conv">${this.conv()}</div><div class="card wx80a" id="wx80adv">${this.side()}</div></div>${this.err&&!this.cur?`<div class="fhint" style="color:var(--red)">${esc(this.err)}</div>`:""}`;},
   /* перерисовка без сброса поиска и прокрутки; down — прокрутить переписку к новым */
   paint(down){if(!this.on())return;
-    if(this.view==="set"){const e=document.getElementById("wx80set");if(!e){Router.render();return;}const h=this.setHtml();if(e._h!==h){e.innerHTML=h;e._h=h;this.bind(e);}return;}
+    if(this.view!=="chats"){const st=this.view==="set",e=document.getElementById(st?"wx80set":"wx80ctl");if(!e){Router.render();return;}const h=st?this.setHtml():this.ctlHtml();if(e._h!==h){e.innerHTML=h;e._h=h;this.bind(e);}return;}
     const box=document.getElementById("wx80");if(!box){Router.render();return;}
     const l=document.getElementById("wx80list"),cv=document.getElementById("wx80conv"),ad=document.getElementById("wx80adv");box.classList.toggle("wx80open",!!this.cur);box.classList.toggle("wx80side",!!this.cur&&this.panel);
     if(ad){const k=this.key();if(ad._k!==k){const f=document.activeElement,fid=f&&ad.contains(f)?f.id:"",p0=fid?f.selectionStart:0,p1=fid?f.selectionEnd:0,top=ad.scrollTop;
@@ -22501,9 +22552,12 @@ const Wx80={
     vp.querySelectorAll("[data-wx80c]").forEach(b=>b.onclick=()=>this.open(b.dataset.wx80c));
     vp.querySelectorAll("[data-wx80a]").forEach(b=>b.onclick=()=>{const a=b.dataset.wx80a;if(a==="more")this.more();else if(a==="back"){this.cur=null;this.chat=null;this.rows=[];this.adv=null;this.panel=false;this.paint();}
       else if(a==="ask")this.ask();else if(a==="redo"){const w=this.wish.trim();if(!w){toast(T1("Напишите, что изменить в ответе||请写明需要修改的内容"));return;}this.ask(w);}
-      else if(a==="retr")this.retr();else if(a==="copy")this.copy();else if(a==="aisend")this.quest(this.askQ);else if(a==="side"){this.panel=true;this.paint();}else if(a==="conv"){this.panel=false;this.paint();}});
+      else if(a==="retr")this.retr();else if(a==="copy")this.copy();else if(a==="aisend")this.quest(this.askQ);else if(a==="allst"){this.allSt=true;this.paint();}else if(a==="side"){this.panel=true;this.paint();}else if(a==="conv"){this.panel=false;this.paint();}});
     vp.querySelectorAll("[data-wx80t]").forEach(b=>b.onclick=()=>{this.tone=b.dataset.wx80t;this.copied=false;this.paint();});
-    vp.querySelectorAll("[data-wx80v]").forEach(b=>b.onclick=()=>{const v=b.dataset.wx80v==="set"?"set":"chats";if(v===this.view)return;this.view=v;this._shown=false;if(v==="set")this.loadSet();Router.render();});
+    vp.querySelectorAll("[data-wx80v]").forEach(b=>b.onclick=()=>{const v=["set","ctl"].includes(b.dataset.wx80v)?b.dataset.wx80v:"chats";if(v===this.view)return;this.view=v;this._shown=false;if(v==="set")this.loadSet();if(v==="ctl")this.loadCtl();Router.render();});
+    vp.querySelectorAll("[data-wx80go]").forEach(b=>b.onclick=()=>{this.view="set";this.loadSet();Router.render();});
+    vp.querySelectorAll("[data-wx80per]").forEach(b=>b.onclick=()=>{const p=b.dataset.wx80per==="month"?"month":"week";if(p===this.ctlPer)return;this.ctlPer=p;this.loadCtl();});
+    vp.querySelectorAll("[data-wx80st]").forEach(b=>b.onchange=()=>{const x=this.set&&this.set.senders&&this.set.senders[+b.dataset.wx80st];if(x)this.change({sender:x.sender,emp:b.value||null});});
     vp.querySelectorAll("[data-wx80off]").forEach(b=>b.onclick=()=>this.change({chat:b.dataset.wx80off,off:b.getAttribute("aria-checked")==="true"}));
     vp.querySelectorAll("[data-wx80sw]").forEach(b=>b.onclick=()=>this.change({[b.dataset.wx80sw]:b.getAttribute("aria-checked")!=="true"}));
     vp.querySelectorAll("[data-wx80idle]").forEach(b=>b.onclick=()=>this.change({idle_min:+b.dataset.wx80idle}));
@@ -22514,7 +22568,7 @@ const Wx80={
     const w=vp.querySelector("#wx80w");if(w){w.oninput=()=>{this.wish=w.value;};w.onkeydown=e=>{if(e.key==="Enter"){e.preventDefault();const t=this.wish.trim();if(t)this.ask(t);}};}
     if(!this._shown){this._shown=true;const n=document.getElementById("wx80ms");if(n)n.scrollTop=n.scrollHeight;}},
   /* Вч-П5: пока раздел открыт — список обновляется сам; в остальное время портал сервер не опрашивает */
-  tick(){if(this.on()&&this.can()&&this.srv()&&!document.hidden)this.load(true);}
+  tick(){if(this.on()&&this.can()&&this.srv()&&!document.hidden){this.load(true);if(this.view==="ctl"&&Date.now()-this.ctlAt>60000)this.loadCtl();}}
 };
 Object.assign(UI,{nWx80:"WeChat||微信"});
 if(typeof ICON!=="undefined"&&!ICON.wechat)ICON.wechat="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.6-.8L3 21l1.9-5.1A8.4 8.4 0 1 1 21 11.5z";
@@ -22564,6 +22618,18 @@ if(!Wx80.timer)Wx80.timer=setInterval(()=>Wx80.tick(),10000);
 .wx80rw{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1px solid var(--line,#E6E8EC)}.wx80hd+.wx80rw{border-top:0}.wx80rm{flex:1;min-width:0}.wx80rm b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis}.wx80rm small{display:block;color:var(--ink-3);font-size:12.5px;margin-top:2px}
 .wx80sw{flex:none;width:42px;height:24px;border-radius:999px;border:0;background:#C9CED6;position:relative;cursor:pointer;padding:0;transition:background .15s}.wx80sw:after{content:"";position:absolute;left:3px;top:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:transform .15s;box-shadow:0 1px 2px rgba(0,0,0,.2)}.wx80sw.on{background:#1A7F19}.wx80sw.on:after{transform:translateX(18px)}
 .wx80op{flex:none;display:flex;gap:4px}.wx80op button{border:1px solid var(--line,#DDE0E5);background:none;border-radius:8px;padding:5px 9px;font:inherit;font-size:12.5px;cursor:pointer;color:inherit;white-space:nowrap}.wx80op button.on{background:var(--brand,#1F3A68);border-color:var(--brand,#1F3A68);color:#fff}
+.wx80vt em{font-style:normal;font-size:11px;font-weight:600;min-width:18px;height:18px;padding:0 5px;margin-left:6px;border-radius:9px;background:#E5484D;color:#fff;display:inline-flex;align-items:center;justify-content:center;vertical-align:1px}.wx80vt em[hidden]{display:none}
+.wx80ct{display:grid;gap:14px}.wx80ct .card{margin:0}.wx80chd{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap}.wx80chd b{font-size:15px}
+.wx80kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.wx80k{padding:14px 16px;display:flex;flex-direction:column;gap:4px}.wx80k small{font-size:12px;color:var(--ink-3)}.wx80k b{font-size:24px;font-weight:600;line-height:1.2}.wx80k span{font-size:12px;color:var(--ink-3)}.wx80k.bad b{color:#C0353A}
+.wx80at2{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-top:1px solid var(--line,#E6E8EC)}.wx80hd+.wx80at2{border-top:0}.wx80at2 small{color:var(--ink-3)}.wx80at2 q{display:block;margin-top:4px;color:var(--ink-2);quotes:none;word-break:break-word}
+.wx80tg{flex:none;font-size:12px;font-weight:600;background:#FDECEC;color:#8E2A2D;border-radius:999px;padding:3px 10px;white-space:nowrap}
+.wx80tr{display:grid;grid-template-columns:minmax(0,2fr) repeat(5,minmax(0,1fr));gap:10px;align-items:center;padding:9px 0;border-top:1px solid var(--line,#E6E8EC)}.wx80tr b{font-weight:600;overflow:hidden;text-overflow:ellipsis}.wx80tr .bad{color:#C0353A;font-weight:600}
+.wx80th2{border-top:0;padding-top:0;font-size:11.5px;color:var(--ink-3)}.wx80th2 b{font-weight:400}
+.wx80br{position:relative;display:flex;gap:10px;align-items:flex-end;height:190px;padding-bottom:24px;margin-top:22px}.wx80bc{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;position:relative}
+.wx80bb{width:min(46px,70%);background:var(--brand,#1F3A68);border-radius:6px 6px 0 0}.wx80bc.over .wx80bb{background:#E5484D}.wx80bv{font-size:12px;font-weight:600;margin-bottom:3px}.wx80bl{position:absolute;bottom:-22px;font-size:11.5px;color:var(--ink-3);white-space:nowrap}
+.wx80nm{position:absolute;left:0;right:0;margin-bottom:24px;border-top:1px dashed #E5484D;pointer-events:none}.wx80nm span{position:absolute;right:0;top:-17px;font-size:11px;color:#C0353A}
+.wx80vl{flex:none;white-space:nowrap}.wx80st .wx80se{flex:none;width:190px;max-width:48%;height:auto;min-height:0}
+@media(max-width:700px){.wx80kp{grid-template-columns:1fr}.wx80th2{display:none}.wx80tr{grid-template-columns:1fr 1fr;gap:4px 12px}.wx80tr b{grid-column:1/-1}.wx80tr span:before{content:attr(data-l) ": ";color:var(--ink-3);font-weight:400}.wx80bl{font-size:10px}}
 @media(max-width:1100px){.wx80st{grid-template-columns:1fr}}@media(max-width:520px){.wx80rw{flex-wrap:wrap}.wx80op{width:100%}}
 .wx80er{color:#C0353A;font-size:13px}.wx80hint{font-size:12px;color:var(--ink-3)}
 @media(max-width:1360px){.wx80.wx80open{grid-template-columns:340px minmax(0,1fr)}.wx80.wx80open .wx80a{display:none}.wx80.wx80open.wx80side .wx80a{display:flex}.wx80.wx80open.wx80side .wx80c{display:none}.wx80 .wx80sb,.wx80 .wx80pb{display:inline-flex}}
@@ -22584,6 +22650,16 @@ if(typeof UZ21!=="undefined")Object.assign(UZ21,{"Сообщения из ваш
   "Что изменить? Например: добавь, что встреча в понедельник":"Nimani oʻzgartirish kerak? Masalan: uchrashuv dushanba kuni ekanini qoʻsh","Русский текст изменён — перевод ещё прежний.":"Ruscha matn oʻzgartirildi — tarjima hali avvalgisi.",
   "Вставьте текст в WeChat (Ctrl+V) и отправьте сами.":"Matnni WeChat’ga qoʻying (Ctrl+V) va oʻzingiz yuboring.",
   "Портал ничего не отправляет: вы копируете текст и отправляете его в WeChat сами. Проверьте ответ перед отправкой — ИИ видит не всю переписку.":"Portal hech narsa yubormaydi: matnni nusxalab, WeChat’da oʻzingiz yuborasiz. Yuborishdan oldin javobni tekshiring — SI yozishmalarning hammasini koʻrmaydi.",
+  "Контроль":"Nazorat","Неделя":"Hafta","Месяц":"Oy","ч":"soat","Без ответа":"Javobsiz","Групп":"Guruhlar","групп":"guruhlar","Сообщений":"Xabarlar","Время ответа":"Javob vaqti","В норму":"Meʼyorda","Сотрудник":"Xodim","Клиент":"Mijoz","норма":"meʼyor","в среднем":"oʻrtacha",
+  "Как сотрудники отвечают клиентам в группах":"Xodimlar guruhlarda mijozlarga qanday javob beradi","Среднее время ответа":"Oʻrtacha javob vaqti","в рабочие часы":"ish vaqtida","Ответы в норму":"Meʼyordagi javoblar","Сейчас без ответа":"Hozir javobsiz","дольше нормы":"meʼyordan uzoq",
+  "Требует внимания":"Eʼtibor talab qiladi","Вопросов без ответа дольше нормы нет.":"Meʼyordan uzoq javobsiz savollar yoʻq.","По сотрудникам":"Xodimlar boʻyicha","Ваши ответы в группах":"Guruhlardagi javoblaringiz","Среднее время ответа, минут":"Oʻrtacha javob vaqti, daqiqa",
+  "Считается по сообщениям, которые программа увидела в списке чатов WeChat. Вопрос — сообщение клиента после ответа сотрудника; ответ — первое после него сообщение сотрудника. Время идёт только в рабочие часы.":"Dastur WeChat chatlar roʻyxatida koʻrgan xabarlar boʻyicha hisoblanadi. Savol — xodim javobidan keyingi mijoz xabari; javob — undan keyingi birinchi xodim xabari. Vaqt faqat ish soatlarida hisoblanadi.",
+  "Чтобы считать, как сотрудники отвечают клиентам, отметьте в «Настройках», кто в группах WeChat — сотрудники.":"Xodimlar mijozlarga qanday javob berishini hisoblash uchun «Sozlamalar»da WeChat guruhlarida kim xodim ekanini belgilang.","Открыть настройки":"Sozlamalarni ochish",
+  "Контроль сотрудников":"Xodimlar nazorati","Норма ответа клиенту":"Mijozga javob meʼyori","В рабочие часы; дольше — «без ответа»":"Ish vaqtida; uzoqroq — «javobsiz»","Сообщить мне, если ответа нет":"Javob boʻlmasa, menga xabar berish","Одно уведомление на вопрос клиента":"Har bir mijoz savoliga bitta bildirishnoma",
+  "Рабочие часы":"Ish soatlari","Время ответа считается только в эти часы":"Javob vaqti faqat shu soatlarda hisoblanadi","Пн–Сб":"Du–Sha","Пн–Пт":"Du–Ju","Кто в группах — сотрудники":"Guruhlarda kim xodim","Сотрудник портала":"Portal xodimi","Показать всех":"Hammasini koʻrsatish",
+  "Имён пока нет. Они появятся, когда программа увидит сообщения в группах.":"Hozircha ismlar yoʻq. Dastur guruhlarda xabarlarni koʻrganda ular paydo boʻladi.",
+  "Выберите сотрудника портала рядом с его именем в WeChat. Все остальные в группах считаются клиентами. Под контролем — группы, где писал хотя бы один сотрудник.":"WeChat’dagi ismi yonida portal xodimini tanlang. Guruhlardagi qolganlar mijoz hisoblanadi. Nazorat ostida — kamida bitta xodim yozgan guruhlar.",
+  "Вс":"Yak","Пн":"Du","Вт":"Se","Ср":"Chor","Чт":"Pay","Пт":"Ju","Сб":"Sha",
   "Ответы":"Javoblar","Настройки":"Sozlamalar","сообщений":"xabarlar","мин":"daq","Читать чат":"Chatni oʻqish","Какие чаты читать и сохранять":"Qaysi chatlarni oʻqish va saqlash","Когда программа дочитывает сама":"Dastur qachon oʻzi oʻqiydi","Уведомления":"Bildirishnomalar",
   "Читать чаты, когда меня нет":"Men yoʻqligimda chatlarni oʻqish","Начинать после простоя":"Qancha kutgandan keyin boshlash","Уведомлять о новых сообщениях":"Yangi xabarlar haqida xabar berish","Полный текст в уведомлении":"Bildirishnomada toʻliq matn",
   "Программа сама открывает чаты с новыми сообщениями и возвращает им отметку «непрочитан».":"Dastur yangi xabarli chatlarni oʻzi ochadi va ularga «oʻqilmagan» belgisini qaytaradi.",
