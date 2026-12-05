@@ -10447,7 +10447,7 @@ const Mob20={
    появляется плашка «Доступна новая версия» с кнопкой «Обновить». Сам страницу не перезагружает (чтобы не потерять
    набранный текст). Вход при обновлении сохраняется. Номер сборки вписывает build.js. Не работает с файла (file://). */
 Object.assign(UI,{upd20:"Доступна новая версия портала||门户有新版本",updBtn20:"Обновить||刷新",updLater20:"Позже||稍后"});
-const ZC_BUILD="5ed337b15ce8";
+const ZC_BUILD="734ae20c78da";
 const Upd20={
   id:ZC_BUILD,shown:false,last:0,
   async check(){
@@ -22332,7 +22332,7 @@ document.addEventListener("click",e=>{const a=e.target.closest("[data-pb61approv
 .pb61 .pb61why{display:block}.pb61ok{color:var(--ok-d);font-weight:600;font-size:12px}.pb61 .btn{margin-top:8px}.pb61hr{margin-bottom:12px}.pb61hr .tt59c{border:0;padding:0}`;document.head.appendChild(st);})();
 
 /* ═══════════════════════════ раздел «WeChat» · версия 3.8 · вкладки «Ответы» (чтение, рекомендация ответа, «Спросить ИИ»), «Контроль» (время ответа сотрудников) и «Настройки» (слова владельца «Да, делай раздел» и «Да, делай» 03–04.12.2026) ═══════════════════════════
-   Правила — sections/wechat/ПРАВИЛА.md (Вч-П1 … Вч-П26) и backend/sections/wechat.md (Вч-1 … Вч-44).
+   Правила — sections/wechat/ПРАВИЛА.md (Вч-П1 … Вч-П27) и backend/sections/wechat.md (Вч-1 … Вч-47).
    Раздел виден только управляющему адвокату. Данные и права — сервер: public.wx_view (список чатов, сообщения, сохранённая рекомендация),
    public.wx_read («прочитано»), функция «wx-reply» (суть, варианты ответа, перевод своего текста, ответ на вопрос по истории чата).
    Настройки хранит и проверяет сервер: public.wx_set_view, public.wx_set. Портал только показывает и копирует: в WeChat ничего не отправляется и не меняется. Статистику «Контроля» считает сервер: public.wx_ctl_view. */
@@ -22342,6 +22342,7 @@ const Wx80={
   tab:"reply",asks:[],askBusy:false,askErr:"",askQ:"",askPend:null,
   view:"chats",set:null,setBusy:false,setErr:"",
   ctl:null,ctlPer:"week",ctlErr:"",ctlAt:0,allSt:false,
+  avs:{},avBusy:false,phs:{},phBusy:false,phOpen:null,
   can(){return !!U()&&!isClient()&&hasF("managing");},
   srv(){return typeof SB19!=="undefined"&&SB19.on&&!!SB19.T;},
   on(){return typeof Router!=="undefined"&&Router.cur==="wechat";},
@@ -22350,14 +22351,14 @@ const Wx80={
   kindL(c){return T1(c.kind==="group"?(c.muted?"Группа без уведомлений||已免打扰的群":"Группа||群聊"):(c.muted?"Личный чат без уведомлений||已免打扰的私聊":"Личный чат||私聊"));},
   async load(silent){if(!this.can()||!this.srv())return;
     try{const r=await SB19.T.rpc("wx_view",{f:{}});this.chats=(r&&r.chats)||[];this.err="";}catch(e){if(!silent)this.err=String((e&&e.message)||e);}
-    this.loaded=true;
+    this.loaded=true;this.loadAv(this.chats);
     if(!this.ctlAt)this.loadCtl();   /* число «без ответа» на вкладке «Контроль» */
     const c=this.cur&&this.chats.find(x=>x.id===this.cur);
     if(c&&this.chat&&this.on()&&(c.last_at!==this.chat.last_at||(c.unread>0&&!document.hidden&&document.hasFocus())))return this.open(this.cur,true);   /* в открытом чате новое сообщение */
     this.paint();},
   async open(id,keep){if(!this.can()||!this.srv())return;this.cur=id;if(!keep){this.rows=[];this.next=null;this.chat=null;this.adv=null;this.advErr="";this.advBusy=false;this.ownBusy=false;this.tone="biz";this.wish="";this.panel=false;this.asks=[];this.askBusy=false;this.askErr="";this.askQ="";this.askPend=null;this.fresh();this.paint();}
     try{const r=await SB19.T.rpc("wx_view",{f:{chat:id}});if(this.cur!==id)return;const c=this.chats.find(x=>x.id===id);
-      this.chat=Object.assign({},r.chat,{last_at:c?c.last_at:null});this.rows=r.rows||[];this.next=r.next||null;this.err="";
+      this.chat=Object.assign({},r.chat,{last_at:c?c.last_at:null});this.rows=r.rows||[];this.next=r.next||null;this.err="";this.loadPh();
       if(!this.askBusy)this.asks=r.asks||[];
       if(!this.advBusy){const was=this.adv&&this.adv.at;this.adv=r.advice||null;if((this.adv&&this.adv.at)!==was)this.fresh();}
       /* Вч-П4: «прочитано» — только когда УП действительно смотрит страницу */
@@ -22431,12 +22432,20 @@ const Wx80={
       <div><button type="button" class="btn pri" data-wx80a="copy"${st?" disabled":""}>${this.copied?T1("Скопировано||已复制"):T1("Копировать текст||复制文本")}</button></div>
       <div class="wx80hint">${this.copied?T1("Вставьте текст в WeChat (Ctrl+V) и отправьте сами.||请在微信中粘贴（Ctrl+V）并自行发送。"):T1("Портал ничего не отправляет: вы копируете текст и отправляете его в WeChat сами. Проверьте ответ перед отправкой — ИИ видит не всю переписку.||门户不发送任何内容：您复制文本后自行在微信中发送。发送前请核对——AI 看不到全部聊天内容。")}</div>`;},
   async more(){if(!this.cur||!this.next||this.busy)return;this.busy=true;
-    try{const r=await SB19.T.rpc("wx_view",{f:{chat:this.cur,before:this.next}});this.rows=(r.rows||[]).concat(this.rows);this.next=r.next||null;}
+    try{const r=await SB19.T.rpc("wx_view",{f:{chat:this.cur,before:this.next}});this.rows=(r.rows||[]).concat(this.rows);this.next=r.next||null;this.loadPh();}
     catch(e){toast(String((e&&e.message)||e));}finally{this.busy=false;}this.paint();},
   /* ── вкладка «Настройки» (Вч-П17 … Вч-П21): значения хранит сервер, портал показывает выключатели и передаёт нажатие ── */
   async loadSet(){if(!this.can()||!this.srv())return;
     try{this.set=await SB19.T.rpc("wx_set_view",{});this.setErr="";}catch(e){this.setErr=String((e&&e.message)||e);}
+    this.loadAv(this.set&&this.set.chats);this.paint();},
+  /* ── аватары чатов (Вч-П27): список отдаёт отметку картинки, сами картинки портал берёт у сервера отдельно и только новые; держит в памяти ── */
+  async loadAv(list){if(this.avBusy||!this.can()||!this.srv())return;const ids=(list||[]).filter(c=>c.av&&(!this.avs[c.id]||this.avs[c.id].ver!==c.av)).map(c=>c.id).slice(0,100);if(!ids.length)return;
+    this.avBusy=true;try{const r=await SB19.T.rpc("wx_avatars_get",{ids});ids.forEach(id=>{const a=r&&r[id];this.avs[id]=a&&/^[A-Za-z0-9+/]+=*$/.test(a.img||"")?{ver:a.ver,img:a.img}:{ver:(list.find(c=>c.id===id)||{}).av,img:""};});}
+    catch(e){ids.forEach(id=>{this.avs[id]={ver:(list.find(c=>c.id===id)||{}).av,img:""};});}
+    finally{this.avBusy=false;}
     this.paint();},
+  av(c){const a=this.avs[c.id],g=c.kind==="group"?" g":"";
+    return a&&a.img?`<span class="wx80av im${g}"><img src="data:image/jpeg;base64,${a.img}" alt=""></span>`:`<span class="wx80av${g}">${esc(String(c.name||"?").trim().slice(0,1).toUpperCase())}</span>`;},
   async change(p){if(this.setBusy||!this.can()||!this.srv())return;this.setBusy=true;
     try{this.set=await SB19.T.rpc("wx_set",{p});this.setErr="";
       if(p.sender||p.chat){this.ctl=null;this.ctlAt=0;}
@@ -22447,7 +22456,7 @@ const Wx80={
   sw(on,attr,label){return `<button type="button" class="wx80sw${on?" on":""}" role="switch" aria-checked="${on?"true":"false"}" aria-label="${esc(label)}" ${attr}></button>`;},
   setHtml(){const d=this.set;if(!d)return `<div class="card wx80e">${this.setErr?esc(this.setErr):T1("Загрузка…||加载中…")}</div>`;
     const st=d.settings||{},row=(b,sm,ctl)=>`<div class="wx80rw"><div class="wx80rm"><b>${b}</b><small>${sm}</small></div>${ctl}</div>`;
-    const chats=(d.chats||[]).map(c=>`<div class="wx80rw"><span class="wx80av${c.kind==="group"?" g":""}">${esc(String(c.name||"?").trim().slice(0,1).toUpperCase())}</span><div class="wx80rm"><b>${esc(c.name)}</b><small>${esc(this.kindL(c))} · ${T1("сообщений||消息")}: ${c.count||0}</small></div>${this.sw(!c.off,`data-wx80off="${esc(c.id)}"`,T1("Читать чат||读取聊天")+" "+String(c.name||""))}</div>`).join("");
+    const chats=(d.chats||[]).map(c=>`<div class="wx80rw">${this.av(c)}<div class="wx80rm"><b>${esc(c.name)}</b><small>${esc(this.kindL(c))} · ${T1("сообщений||消息")}: ${c.count||0}</small></div>${this.sw(!c.off,`data-wx80off="${esc(c.id)}"`,T1("Читать чат||读取聊天")+" "+String(c.name||""))}</div>`).join("");
     return `<div class="card wx80sc"><div class="wx80hd">${T1("Какие чаты читать и сохранять||读取并保存哪些聊天")}</div>${chats||`<div class="wx80hint">${T1("Чатов пока нет. Они появятся, когда программа увидит сообщения в WeChat.||暂无聊天。程序在微信中发现消息后会显示在这里。")}</div>`}
         <div class="wx80hint" style="margin-top:10px">${T1("Выключенный чат программа не открывает, не переводит и не сохраняет; из «Ответов» он убирается. Сохранённое раньше остаётся. Из групп без уведомлений и так сохраняются только моменты, где вас позвали.||已关闭的聊天，程序不会打开、翻译或保存，并从“回复”中移除。之前保存的内容仍然保留。免打扰的群本来只保存有人@您的片段。")}</div></div>
       <div class="wx80sr"><div class="card wx80sc"><div class="wx80hd">${T1("Когда программа дочитывает сама||程序何时自行阅读")}</div>
@@ -22505,7 +22514,7 @@ const Wx80={
       <div class="wx80hint">${T1("Считается по сообщениям, которые программа увидела в списке чатов WeChat. Вопрос — сообщение клиента после ответа сотрудника; ответ — первое после него сообщение сотрудника. Время идёт только в рабочие часы.||根据程序在微信聊天列表中看到的消息统计。问题——员工回复之后客户发来的消息；回复——其后员工的第一条消息。只计算工作时间。")}</div>`;},
   /* ── список чатов: «Меня позвали», «Личные», «Группы» ── */
   item(c){const txt=(c.last_sender?c.last_sender+": ":"")+(c.last_text||"");
-    return `<button type="button" class="wx80i${c.id===this.cur?" on":""}" data-wx80c="${esc(c.id)}"><span class="wx80av${c.kind==="group"?" g":""}">${esc(String(c.name||"?").trim().slice(0,1).toUpperCase())}</span>
+    return `<button type="button" class="wx80i${c.id===this.cur?" on":""}" data-wx80c="${esc(c.id)}">${this.av(c)}
       <span class="wx80m"><span class="wx80n"><b>${esc(c.name)}</b><time>${esc(this.when(c.last_at))}</time></span>
       <span class="wx80p"><span>${c.at_new?`<i class="wx80at">@</i>`:""}${esc(txt)}</span>${c.unread>0?`<em>${c.unread>99?"99+":c.unread}</em>`:""}</span></span></button>`;},
   list(){const q=this.q.trim().toLowerCase();const all=q?this.chats.filter(c=>(String(c.name)+" "+String(c.last_sender||"")+" "+String(c.last_text||"")).toLowerCase().includes(q)):this.chats;
@@ -22516,16 +22525,39 @@ const Wx80={
     const at=all.filter(c=>c.at_new),rest=all.filter(c=>!c.at_new);
     return grp(T1("Меня позвали (@)||有人@我"),at)+grp(T1("Личные||私聊"),rest.filter(c=>c.kind!=="group"))+grp(T1("Группы||群聊"),rest.filter(c=>c.kind==="group"));},
   /* ── переписка: русский перевод и оригинал ── */
-  msg(m){const ru=m.ru&&m.ru!==m.body?m.ru:"";
+  /* Вч-П28: размер файла словами */
+  fsz(n){n=+n||0;return n>=1048576?(n/1048576).toFixed(1).replace(".",",")+" "+T1("МБ||MB"):Math.max(1,Math.round(n/1024))+" "+T1("КБ||KB");},
+  /* Вч-П28…30: файл из чата — имя, размер и «Скачать»; сам файл выдаёт сервер по временной ссылке */
+  fileHtml(f){const b=this.fileBusy===f.id;
+    return `<button type="button" class="wx80fl" data-wx80f="${esc(f.id)}"${b?" disabled":""} title="${T1("Скачать файл||下载文件")}"><span class="wx80fi">${esc((String(f.name).split(".").pop()||"").slice(0,4).toUpperCase())}</span><span class="wx80fn"><b>${esc(f.name)}</b><small>${esc(this.fsz(f.size))} · ${b?T1("готовлю…||准备中…"):T1("Скачать||下载")}</small></span></button>`;},
+  async file(id){if(!id||this.fileBusy||!this.can()||!this.srv())return;this.fileBusy=id;this.paint();
+    try{const r=await this.inv({file:id});if(!r||!r.url)throw new Error(T1("Не удалось получить файл||无法获取文件"));
+      const a=document.createElement("a");a.href=r.url;a.rel="noopener";a.download=r.name||"";document.body.appendChild(a);a.click();a.remove();}
+    catch(e){toast(String((e&&e.message)||T1("Не удалось получить файл||无法获取文件")));}
+    this.fileBusy=null;this.paint();},
+  /* Вч-П31, Вч-П32: фото — переписка отдаёт только отметку; картинки портал запрашивает отдельно, только новые, по 50 */
+  async loadPh(){if(this.phBusy||!this.can()||!this.srv())return;const ids=(this.rows||[]).filter(m=>m.photo&&m.photo.ver&&(!this.phs[m.id]||this.phs[m.id].ver!==m.photo.ver)).map(m=>m.id).slice(-50);if(!ids.length)return;
+    this.phBusy=true;const ver=id=>((this.rows.find(m=>m.id===id)||{}).photo||{}).ver;
+    try{const r=await SB19.T.rpc("wx_photos_get",{ids});ids.forEach(id=>{const p=r&&r[id];this.phs[id]=p&&/^[A-Za-z0-9+/]+=*$/.test(p.img||"")?{ver:p.ver,img:p.img}:{ver:ver(id),img:""};});}
+    catch(e){ids.forEach(id=>{this.phs[id]={ver:ver(id),img:""};});}
+    finally{this.phBusy=false;}
+    this.paint();},
+  phHtml(m){const p=this.phs[m.id],w=Math.min(+m.photo.w||240,320),h=m.photo.w&&m.photo.h?Math.round(w*m.photo.h/m.photo.w):180;
+    if(p&&p.img)return `<button type="button" class="wx80ph" data-wx80p="${esc(m.id)}" title="${T1("Открыть фото||查看照片")}"><img src="data:image/jpeg;base64,${p.img}" alt="${T1("Фото||照片")}" width="${w}" height="${h}"></button>`;
+    return `<div class="wx80ph none" style="width:${w}px;height:${h}px">${p?T1("Фото не загрузилось||照片未加载"):T1("Фото…||照片…")}</div>`;},
+  phBox(){const p=this.phOpen&&this.phs[this.phOpen];if(!p||!p.img)return "";
+    return `<div class="wx80lb" data-wx80lb="1" role="dialog" aria-label="${T1("Фото||照片")}"><img src="data:image/jpeg;base64,${p.img}" alt=""><small>${T1("Фото с экрана WeChat — как оно видно в переписке. Оригинал — в самом WeChat.||微信屏幕上的照片，与聊天中显示的一致。原图请在微信中查看。")}</small></div>`;},
+  msg(m){const ru=m.ru&&m.ru!==m.body?m.ru:"",f=m.file&&m.file.id?m.file:null;
+    if(m.photo&&m.photo.ver&&!f)return `<div class="wx80b${m.dir==="out"?" out":""}${m.mention?" at":""}">${m.sender?`<div class="wx80s">${esc(m.sender)}</div>`:""}${this.phHtml(m)}<time>${esc(this.when(m.at))}</time></div>`;
     return `<div class="wx80b${m.dir==="out"?" out":""}${m.mention?" at":""}">${m.sender?`<div class="wx80s">${esc(m.sender)}${m.mention?` · <span>${T1("вас позвали||@了您")}</span>`:""}</div>`:""}
-      <div class="wx80t">${esc(ru||m.body)}</div>${ru?`<div class="wx80o">${esc(m.body)}</div>`:""}<time>${esc(this.when(m.at))}</time></div>`;},
+      ${f?this.fileHtml(f):`<div class="wx80t">${esc(ru||m.body)}</div>${ru?`<div class="wx80o">${esc(m.body)}</div>`:""}`}<time>${esc(this.when(m.at))}</time></div>`;},
   conv(){if(!this.cur)return `<div class="wx80e">${T1("Выберите чат слева||请在左侧选择聊天")}</div>`;
     const c=this.chat;if(!c)return `<div class="wx80e">${this.err?esc(this.err):T1("Загрузка…||加载中…")}</div>`;
     let cut=false;const body=this.rows.map((m,i)=>{let d="";if(m.fresh&&!cut&&i>0){cut=true;d=`<div class="wx80d"><span>${T1("Новые сообщения||新消息")}</span></div>`;}else if(m.fresh)cut=true;return d+this.msg(m);}).join("");
     return `<div class="wx80ch"><button type="button" class="btn sm ghost wx80bk" data-wx80a="back">←</button><div><b>${esc(c.name)}</b><small>${esc(this.kindL(c))}</small></div><button type="button" class="btn sm wx80sb" data-wx80a="side">${T1("Ответ||回复")}</button></div>
       <div class="wx80ms" id="wx80ms">${this.next?`<div class="wx80mo"><button type="button" class="btn sm" data-wx80a="more">${T1("Показать более ранние||显示更早的消息")}</button></div>`:""}
         ${body||`<div class="wx80e">${T1("В этом чате сообщений нет||此聊天暂无消息")}</div>`}</div>
-      <div class="wx80f">${T1("Полный текст и ваши ответы появляются, когда вы сами открываете чат в WeChat. До этого здесь — начало каждого входящего сообщения. Отправить ответ можно только в самом WeChat.||您在微信中打开聊天后，这里会显示完整内容和您的回复；在此之前只显示每条新消息的开头。只能在微信中发送回复。")}</div>`;},
+      <div class="wx80f">${T1("Полный текст и ваши ответы появляются, когда вы сами открываете чат в WeChat. До этого здесь — начало каждого входящего сообщения. Отправить ответ можно только в самом WeChat.||您在微信中打开聊天后，这里会显示完整内容和您的回复；在此之前只显示每条新消息的开头。只能在微信中发送回复。")}</div>${this.phBox()}`;},
   page(){if(!this.can())return `<div class="locked">${T1("Раздел доступен только управляющему адвокату||此栏目仅限管理律师")}</div>`;
     if(!this.srv())return `<div class="locked">${T1("Раздел «WeChat» доступен при работе с сервером||“微信”栏目仅在连接服务器时可用")}</div>`;
     if(!this.loaded)setTimeout(()=>this.load(false),0);
@@ -22553,6 +22585,9 @@ const Wx80={
     vp.querySelectorAll("[data-wx80a]").forEach(b=>b.onclick=()=>{const a=b.dataset.wx80a;if(a==="more")this.more();else if(a==="back"){this.cur=null;this.chat=null;this.rows=[];this.adv=null;this.panel=false;this.paint();}
       else if(a==="ask")this.ask();else if(a==="redo"){const w=this.wish.trim();if(!w){toast(T1("Напишите, что изменить в ответе||请写明需要修改的内容"));return;}this.ask(w);}
       else if(a==="retr")this.retr();else if(a==="copy")this.copy();else if(a==="aisend")this.quest(this.askQ);else if(a==="allst"){this.allSt=true;this.paint();}else if(a==="side"){this.panel=true;this.paint();}else if(a==="conv"){this.panel=false;this.paint();}});
+    vp.querySelectorAll("[data-wx80f]").forEach(b=>b.onclick=()=>this.file(b.dataset.wx80f));
+    vp.querySelectorAll("[data-wx80p]").forEach(b=>b.onclick=()=>{this.phOpen=b.dataset.wx80p;this.paint();});
+    vp.querySelectorAll("[data-wx80lb]").forEach(b=>b.onclick=()=>{this.phOpen=null;this.paint();});
     vp.querySelectorAll("[data-wx80t]").forEach(b=>b.onclick=()=>{this.tone=b.dataset.wx80t;this.copied=false;this.paint();});
     vp.querySelectorAll("[data-wx80v]").forEach(b=>b.onclick=()=>{const v=["set","ctl"].includes(b.dataset.wx80v)?b.dataset.wx80v:"chats";if(v===this.view)return;this.view=v;this._shown=false;if(v==="set")this.loadSet();if(v==="ctl")this.loadCtl();Router.render();});
     vp.querySelectorAll("[data-wx80go]").forEach(b=>b.onclick=()=>{this.view="set";this.loadSet();Router.render();});
@@ -22586,7 +22621,7 @@ if(!Wx80.timer)Wx80.timer=setInterval(()=>Wx80.tick(),10000);
 .wx80h{display:flex;justify-content:space-between;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--ink-3);padding:10px 8px 4px}
 .wx80i{display:flex;gap:10px;width:100%;text-align:left;border:0;background:none;padding:8px;border-radius:10px;cursor:pointer;color:inherit;font:inherit}
 .wx80i:hover{background:var(--surface2,#F4F5F7)}.wx80i.on{background:var(--surface2,#EEF1F6)}
-.wx80av{flex:none;width:38px;height:38px;border-radius:50%;background:#E3F4E3;color:#1A7F19;display:flex;align-items:center;justify-content:center;font-weight:600}.wx80av.g{background:#E8EEF8;color:#3B5C8F;border-radius:10px}
+.wx80av{flex:none;width:38px;height:38px;border-radius:50%;background:#E3F4E3;color:#1A7F19;display:flex;align-items:center;justify-content:center;font-weight:600}.wx80av.g{background:#E8EEF8;color:#3B5C8F;border-radius:10px}.wx80av.im{background:none;overflow:hidden;border-radius:8px}.wx80av img{width:100%;height:100%;display:block;object-fit:cover}
 .wx80m{min-width:0;flex:1;display:flex;flex-direction:column;gap:3px}.wx80n{display:flex;gap:8px;justify-content:space-between;align-items:baseline}
 .wx80n b{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.wx80n time{flex:none;font-size:11.5px;color:var(--ink-3)}
 .wx80p{display:flex;gap:8px;justify-content:space-between;align-items:center;font-size:12.5px;color:var(--ink-2)}.wx80p>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
@@ -22599,6 +22634,13 @@ if(!Wx80.timer)Wx80.timer=setInterval(()=>Wx80.tick(),10000);
 .wx80b.out{align-self:flex-end;background:#E3F4E3;border-radius:14px 4px 14px 14px}.wx80b.at{box-shadow:inset 3px 0 0 #E5484D}
 .wx80s{font-size:12px;font-weight:600;color:var(--ink-2);margin-bottom:3px}.wx80s span{color:#E5484D}.wx80t{white-space:pre-wrap;word-break:break-word}
 .wx80o{white-space:pre-wrap;word-break:break-word;font-size:12.5px;color:var(--ink-3);margin-top:5px;padding-top:5px;border-top:1px dashed var(--line,#DDE0E5)}
+.wx80ph{display:block;padding:0;border:0;background:none;cursor:zoom-in;max-width:100%;border-radius:8px;overflow:hidden}.wx80ph img{display:block;max-width:100%;height:auto}
+.wx80ph.none{display:flex;align-items:center;justify-content:center;cursor:default;background:var(--surface,#fff);border:1px dashed var(--line,#DDE0E5);color:var(--ink-3);font-size:12.5px;max-width:100%}
+.wx80lb{position:fixed;inset:0;z-index:1000;background:rgba(10,14,22,.82);display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;padding:24px;cursor:zoom-out}
+.wx80lb img{max-width:min(92vw,900px);max-height:80vh;width:auto;height:auto;min-width:min(360px,92vw);image-rendering:auto;border-radius:8px;background:#fff}.wx80lb small{color:#E6E8EC;font-size:12.5px;text-align:center}
+.wx80fl{display:flex;gap:10px;align-items:center;width:100%;min-width:min(240px,60vw);text-align:left;background:var(--surface,#fff);border:1px solid var(--line,#DDE0E5);border-radius:10px;padding:8px 10px;cursor:pointer;font:inherit;color:inherit}
+.wx80fl:hover{border-color:var(--brand,#1F3A68)}.wx80fl:disabled{opacity:.6;cursor:default}.wx80fi{flex:none;width:38px;height:44px;border-radius:6px;background:var(--brand,#1F3A68);color:#fff;font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.wx80fn{min-width:0;display:flex;flex-direction:column;gap:2px}.wx80fn b{font-weight:600;word-break:break-word}.wx80fn small{font-size:12px;color:var(--ink-3)}
 .wx80b time{display:block;text-align:right;font-size:11px;color:var(--ink-3);margin-top:3px}
 .wx80d{display:flex;align-items:center;gap:10px;color:#E5484D;font-size:12px}.wx80d:before,.wx80d:after{content:"";flex:1;height:1px;background:#F2C4C6}
 .wx80.wx80open{grid-template-columns:300px minmax(0,1fr) 380px}
