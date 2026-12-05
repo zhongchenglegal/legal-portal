@@ -10447,7 +10447,7 @@ const Mob20={
    появляется плашка «Доступна новая версия» с кнопкой «Обновить». Сам страницу не перезагружает (чтобы не потерять
    набранный текст). Вход при обновлении сохраняется. Номер сборки вписывает build.js. Не работает с файла (file://). */
 Object.assign(UI,{upd20:"Доступна новая версия портала||门户有新版本",updBtn20:"Обновить||刷新",updLater20:"Позже||稍后"});
-const ZC_BUILD="61e116ad4ecd";
+const ZC_BUILD="7a6fc008f5f6";
 const Upd20={
   id:ZC_BUILD,shown:false,last:0,
   async check(){
@@ -22338,7 +22338,7 @@ document.addEventListener("click",e=>{const a=e.target.closest("[data-pb61approv
    Настройки хранит и проверяет сервер: public.wx_set_view, public.wx_set. Портал только показывает и копирует: в WeChat ничего не отправляется и не меняется. Статистику «Контроля» считает сервер: public.wx_ctl_view. */
 const Wx80={
   chats:[],cur:null,chat:null,rows:[],next:null,q:"",busy:false,err:"",loaded:false,timer:null,
-  adv:null,advBusy:false,advErr:"",tone:"biz",txt:{},own:{},ownBusy:false,wish:"",copied:false,panel:false,tried:{},
+  adv:null,advBusy:false,advErr:"",tone:"biz",txt:{},own:{},ownBusy:false,wish:"",copied:false,panel:false,tried:{},auto:null,autoBusy:false,
   tab:"reply",asks:[],askBusy:false,askErr:"",askQ:"",askPend:null,
   view:"chats",set:null,setBusy:false,setErr:"",
   ctl:null,ctlPer:"week",ctlErr:"",ctlAt:0,allSt:false,
@@ -22352,6 +22352,7 @@ const Wx80={
   async load(silent){if(!this.can()||!this.srv())return;
     try{const r=await SB19.T.rpc("wx_view",{f:{}});this.chats=(r&&r.chats)||[];this.err="";}catch(e){if(!silent)this.err=String((e&&e.message)||e);}
     this.loaded=true;this.loadAv(this.chats);
+    if(this.auto===null)this.loadAuto();
     if(!this.ctlAt)this.loadCtl();   /* число «без ответа» на вкладке «Контроль» */
     const c=this.cur&&this.chats.find(x=>x.id===this.cur);
     if(c&&this.chat&&this.on()&&(c.last_at!==this.chat.last_at||(c.unread>0&&!document.hidden&&document.hasFocus())))return this.open(this.cur,true);   /* в открытом чате новое сообщение */
@@ -22366,7 +22367,17 @@ const Wx80={
     catch(e){this.err=String((e&&e.message)||e);}
     this.paint(true);
     /* Вч-П8: УП открыл чат, а свежей рекомендации нет — портал просит её сам, один раз на каждое новое сообщение */
-    if(!keep&&this.cur===id&&this.chat&&!this.advBusy&&!(this.adv&&this.adv.current)&&!document.hidden){const k=String(this.chat.last_at||"");if(this.tried[id]!==k){this.tried[id]=k;this.ask();}}},
+    if(!keep&&this.cur===id&&this.chat&&this.autoOn()&&!this.advBusy&&!(this.adv&&this.adv.current)&&!document.hidden){const k=String(this.chat.last_at||"");if(this.tried[id]!==k){this.tried[id]=k;this.ask();}}},
+  /* ── Вч-П40, Вч-П41: выключатель «ИИ готовит ответ сам» — один на все чаты, хранится на сервере (wx_auto) ── */
+  autoOn(){return this.auto!==false;},
+  async loadAuto(){try{const v=await SB19.T.rpc("wx_auto",{});this.auto=v!==false;}catch(e){}if(this.cur)this.paint(true);},
+  async setAuto(on){if(this.autoBusy)return;const was=this.auto;this.auto=!!on;this.autoBusy=true;this.paint(true);
+    try{const v=await SB19.T.rpc("wx_auto_set",{turn_on:!!on});this.auto=v!==false;}
+    catch(e){this.auto=was;toast(String((e&&e.message)||e));}
+    this.autoBusy=false;this.paint(true);
+    /* включили в открытом чате без свежей рекомендации — подготовить сразу */
+    if(this.auto&&this.cur&&this.chat&&!this.advBusy&&!(this.adv&&this.adv.current)){this.tried[this.cur]=String(this.chat.last_at||"");this.ask();}},
+  autoHtml(){return `<label class="wx80au" title="${T1("Один выключатель на все чаты WeChat||所有微信聊天共用一个开关")}"><input type="checkbox" data-wx80au${this.autoOn()?" checked":""}${this.autoBusy?" disabled":""}><span class="sw"></span>${T1("ИИ готовит ответ сам||AI 自动准备回复")}</label>`;},
   /* ── рекомендация ответа (Вч-П8 … Вч-П12): считает сервер, портал показывает, даёт править и копировать ── */
   fresh(){this.txt={};this.own={};this.copied=false;},
   TONES:[["biz","Деловой||正式"],["short","Короткий||简短"],["warm","Тёплый||亲切"]],
@@ -22407,16 +22418,17 @@ const Wx80={
       <div class="wx80ck">${this.CHIPS.map((c,i)=>`<button type="button" data-wx80k="${i}"${this.askBusy?" disabled":""}>${T1(c)}</button>`).join("")}</div>
       <div class="wx80ask"><input class="fi" id="wx80aq" maxlength="1000" value="${esc(this.askQ)}" placeholder="${T1("Вопрос по этому чату||关于此聊天的问题")}" aria-label="${T1("Вопрос по этому чату||关于此聊天的问题")}"><button type="button" class="btn pri" data-wx80a="aisend"${this.askBusy?" disabled":""}>${this.askBusy?T1("Думаю…||思考中…"):T1("Спросить||提问")}</button></div>
       <div class="wx80hint">${T1("Ответ ИИ — справка для вас. Он видит только то, что сохранила программа: проверяйте важное по самой переписке.||AI 的回答仅供您参考。它只能看到程序保存的内容：重要事项请对照聊天记录核实。")}</div>`;},
-  key(){const n=this.now();return JSON.stringify([this.tab,this.asks.length,this.askBusy,this.askErr,this.askPend,this.cur,this.adv&&this.adv.at,this.adv&&this.adv.current,this.tone,this.advBusy,this.ownBusy,this.advErr,n&&n.mode,n&&n.v.out,this.copied]);},
+  key(){const n=this.now();return JSON.stringify([this.tab,this.asks.length,this.askBusy,this.askErr,this.askPend,this.cur,this.adv&&this.adv.at,this.adv&&this.adv.current,this.tone,this.advBusy,this.ownBusy,this.advErr,this.auto,this.autoBusy,n&&n.mode,n&&n.v.out,this.copied]);},
   side(){if(!this.cur)return "";
     const back=`<button type="button" class="btn sm ghost wx80pb" data-wx80a="conv">← ${T1("Переписка||聊天记录")}</button>`;
-    const head=`<div class="wx80ah">${back}<div class="wx80sg">${[["reply","Ответ||回复"],["ai","Спросить ИИ||询问 AI"]].map(([k,l])=>`<button type="button" data-wx80s="${k}" class="${k===this.tab?"on":""}">${T1(l)}</button>`).join("")}</div></div>`;
+    let head=`<div class="wx80ah">${back}<div class="wx80sg">${[["reply","Ответ||回复"],["ai","Спросить ИИ||询问 AI"]].map(([k,l])=>`<button type="button" data-wx80s="${k}" class="${k===this.tab?"on":""}">${T1(l)}</button>`).join("")}</div></div>`;
     if(this.tab==="ai")return head+this.ai();
     const d=this.adv&&this.adv.data;
+    head+=this.autoHtml();
     if(!d||!d.variants){
       if(this.advBusy)return head+`<div class="wx80e" id="wx80wait">${T1("Готовлю разбор и варианты ответа…||正在准备分析和回复方案…")}</div>`;
-      return head+`<div class="wx80e">${this.advErr?`<div class="wx80er">${esc(this.advErr)}</div>`:T1("Разбор переписки и варианты ответа готовит ИИ. Портал ничего не отправляет.||AI 准备对话分析和回复方案。门户不发送任何内容。")}
-        <div style="margin-top:12px"><button type="button" class="btn pri" data-wx80a="ask">${this.advErr?T1("Повторить||重试"):T1("Предложить ответ||建议回复")}</button></div></div>`;}
+      return head+`<div class="wx80e">${this.advErr?`<div class="wx80er">${esc(this.advErr)}</div>`:this.autoOn()?T1("Разбор переписки и варианты ответа готовит ИИ. Портал ничего не отправляет.||AI 准备对话分析和回复方案。门户不发送任何内容。"):T1("ИИ сам ответ не готовит. Нужен ответ — нажмите кнопку.||AI 不会自动准备回复。需要时请点击按钮。")}
+        <div style="margin-top:12px"><button type="button" class="btn pri" data-wx80a="ask">${this.advErr?T1("Повторить||重试"):this.autoOn()?T1("Предложить ответ||建议回复"):T1("Подготовить ответ||准备回复")}</button></div></div>`;}
     const n=this.now(),st=n.mode==="stale",ul=a=>`<ul>${(a||[]).map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`;
     return head+`${!this.adv.current?`<div class="wx80nw">${T1("После этого разбора пришли новые сообщения.||此分析之后有新消息。")} <button type="button" class="btn sm" data-wx80a="ask"${this.advBusy?" disabled":""}>${this.advBusy?T1("Обновляю…||正在更新…"):T1("Обновить||更新")}</button></div>`:""}
       ${this.advErr?`<div class="wx80er">${esc(this.advErr)}</div>`:""}
@@ -22592,6 +22604,7 @@ const Wx80={
     vp.querySelectorAll("[data-wx80v]").forEach(b=>b.onclick=()=>{const v=["set","ctl"].includes(b.dataset.wx80v)?b.dataset.wx80v:"chats";if(v===this.view)return;this.view=v;this._shown=false;if(v==="set")this.loadSet();if(v==="ctl")this.loadCtl();Router.render();});
     vp.querySelectorAll("[data-wx80go]").forEach(b=>b.onclick=()=>{this.view="set";this.loadSet();Router.render();});
     vp.querySelectorAll("[data-wx80per]").forEach(b=>b.onclick=()=>{const p=b.dataset.wx80per==="month"?"month":"week";if(p===this.ctlPer)return;this.ctlPer=p;this.loadCtl();});
+    vp.querySelectorAll("[data-wx80au]").forEach(b=>b.onchange=()=>this.setAuto(b.checked));
     vp.querySelectorAll("[data-wx80st]").forEach(b=>b.onchange=()=>{const x=this.set&&this.set.senders&&this.set.senders[+b.dataset.wx80st];if(x)this.change({sender:x.sender,emp:b.value||null});});
     vp.querySelectorAll("[data-wx80off]").forEach(b=>b.onclick=()=>this.change({chat:b.dataset.wx80off,off:b.getAttribute("aria-checked")==="true"}));
     vp.querySelectorAll("[data-wx80sw]").forEach(b=>b.onclick=()=>this.change({[b.dataset.wx80sw]:b.getAttribute("aria-checked")!=="true"}));
@@ -22651,6 +22664,10 @@ if(!Wx80.timer)Wx80.timer=setInterval(()=>Wx80.tick(),10000);
 .wx80 #wx80ru{width:100%;height:auto;min-height:110px;resize:vertical;line-height:1.45}.wx80ask{display:flex;gap:8px;margin-top:8px}.wx80 .wx80ask .fi{flex:1;min-width:0;width:auto;height:auto}
 .wx80bx{white-space:pre-wrap;word-break:break-word;background:var(--surface2,#F4F5F7);border-radius:10px;padding:10px 12px;line-height:1.5}.wx80bk2{font-size:12.5px;color:var(--ink-2)}
 .wx80dim .wx80bx{opacity:.45}.wx80nw{font-size:12.5px;background:#FDECEC;color:#8E2A2D;border-radius:10px;padding:8px 12px;display:flex;gap:8px;align-items:center;justify-content:space-between}
+.wx80au{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--ink-2);margin:2px 0 12px;cursor:pointer;user-select:none;width:max-content;max-width:100%}
+.wx80au input{position:absolute;opacity:0;width:1px;height:1px}.wx80au .sw{flex:none;width:34px;height:20px;border-radius:999px;background:var(--line,#C9CED8);position:relative;transition:background .15s}
+.wx80au .sw:after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.25);transition:left .15s}
+.wx80au input:checked+.sw{background:#1AAD19}.wx80au input:checked+.sw:after{left:16px}.wx80au input:focus-visible+.sw{outline:2px solid var(--brand,#1F3A68);outline-offset:2px}.wx80au input:disabled+.sw{opacity:.6}
 .wx80sg{display:flex;gap:4px;background:var(--surface2,#F4F5F7);border-radius:10px;padding:3px}.wx80sg button{border:0;background:none;border-radius:8px;padding:5px 12px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;color:var(--ink-2)}.wx80sg button.on{background:var(--surface,#fff);color:var(--ink,#111);box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .wx80th{flex:1;min-height:140px;overflow-y:auto;display:flex;flex-direction:column;gap:8px}.wx80q{align-self:flex-end;max-width:88%;background:var(--brand,#1F3A68);color:#fff;border-radius:14px 4px 14px 14px;padding:8px 12px;white-space:pre-wrap;word-break:break-word}
 .wx80an{align-self:flex-start;max-width:96%;background:var(--surface2,#F4F5F7);border-radius:4px 14px 14px 14px;padding:9px 12px;white-space:pre-wrap;word-break:break-word;line-height:1.5}.wx80an.wait{color:var(--ink-3)}
@@ -22684,7 +22701,7 @@ if(typeof UZ21!=="undefined")Object.assign(UZ21,{"Сообщения из ваш
   "Полный текст и ваши ответы появляются, когда вы сами открываете чат в WeChat. До этого здесь — начало каждого входящего сообщения. Отправить ответ можно только в самом WeChat.":"Toʻliq matn va javoblaringiz chatni WeChat’da oʻzingiz ochganingizda paydo boʻladi. Ungacha bu yerda — har bir kiruvchi xabarning boshi. Javobni faqat WeChat’ning oʻzida yuborish mumkin.",
   "Ответ":"Javob","Переписка":"Yozishmalar","Деловой":"Rasmiy","Короткий":"Qisqa","Тёплый":"Iliq","Суть":"Mazmuni","На что обратить внимание":"Nimaga eʼtibor berish kerak","Ответ по-русски":"Javob rus tilida",
   "Уйдёт собеседнику":"Suhbatdoshga ketadi","Проверка: обратный перевод":"Tekshirish: teskari tarjima","Копировать текст":"Matnni nusxalash","Скопировано":"Nusxalandi","Переделать":"Qayta tuzish","Готовлю…":"Tayyorlayapman…",
-  "Обновить перевод":"Tarjimani yangilash","Перевожу…":"Tarjima qilyapman…","Обновить":"Yangilash","Обновляю…":"Yangilayapman…","Повторить":"Takrorlash","Предложить ответ":"Javob taklif qilish",
+  "Обновить перевод":"Tarjimani yangilash","Перевожу…":"Tarjima qilyapman…","Обновить":"Yangilash","Обновляю…":"Yangilayapman…","Повторить":"Takrorlash","Предложить ответ":"Javob taklif qilish","ИИ готовит ответ сам":"SI javobni oʻzi tayyorlaydi","Один выключатель на все чаты WeChat":"Barcha WeChat chatlari uchun bitta tugma","ИИ сам ответ не готовит. Нужен ответ — нажмите кнопку.":"SI javobni oʻzi tayyorlamaydi. Javob kerak boʻlsa — tugmani bosing.","Подготовить ответ":"Javob tayyorlash",
   "китайский":"xitoycha","русский":"ruscha","узбекский":"oʻzbekcha","английский":"inglizcha",
   "Готовлю разбор и варианты ответа…":"Tahlil va javob variantlarini tayyorlayapman…","Разбор переписки и варианты ответа готовит ИИ. Портал ничего не отправляет.":"Yozishmalar tahlili va javob variantlarini SI tayyorlaydi. Portal hech narsa yubormaydi.",
   "После этого разбора пришли новые сообщения.":"Bu tahlildan keyin yangi xabarlar keldi.","Похоже, ответ не требуется. Варианты ниже — на случай, если захотите ответить.":"Javob talab qilinmaydiganga oʻxshaydi. Quyidagi variantlar — javob bermoqchi boʻlsangiz.",
