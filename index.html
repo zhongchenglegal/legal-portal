@@ -10447,7 +10447,7 @@ const Mob20={
    появляется плашка «Доступна новая версия» с кнопкой «Обновить». Сам страницу не перезагружает (чтобы не потерять
    набранный текст). Вход при обновлении сохраняется. Номер сборки вписывает build.js. Не работает с файла (file://). */
 Object.assign(UI,{upd20:"Доступна новая версия портала||门户有新版本",updBtn20:"Обновить||刷新",updLater20:"Позже||稍后"});
-const ZC_BUILD="734ae20c78da";
+const ZC_BUILD="61e116ad4ecd";
 const Upd20={
   id:ZC_BUILD,shown:false,last:0,
   async check(){
@@ -22612,8 +22612,7 @@ Router.extra=Object.assign(Router.extra||{},{wechat:()=>{Wx80._shown=false;retur
 /* меню: «WeChat» в «Работе» — только управляющий адвокат (Вч-П1) */
 {const _navWx=navFor;navFor=function(){const g=_navWx.apply(this,arguments);if(!g.length)return g;
   g.forEach(x=>{const a=x[1]||[];const i=a.findIndex(it=>it&&it[0]==="wechat");if(i>=0)a.splice(i,1);});
-  if(!Wx80.can())return g;const work=g[0][1];if(!Array.isArray(work))return g;
-  let i=work.findIndex(it=>it&&it[0]==="chats");if(i<0)i=work.findIndex(it=>it&&it[0]==="cal");work.splice(i>=0?i+1:work.length,0,["wechat",UI.nWx80,"wechat"]);return g;};}
+  return g;};}   /* Вч-П35: пункта «WeChat» в меню нет — вход через «Сообщения» (wx_plane.js) */
 if(typeof ADV21_DENY!=="undefined"&&!ADV21_DENY.includes("wechat"))ADV21_DENY.push("wechat");
 if(!Wx80.timer)Wx80.timer=setInterval(()=>Wx80.tick(),10000);
 (()=>{const st=document.createElement("style");st.textContent=`.wx80{display:grid;grid-template-columns:340px minmax(0,1fr);gap:14px;align-items:stretch}
@@ -22717,6 +22716,92 @@ if(typeof UZ21!=="undefined")Object.assign(UZ21,{"Сообщения из ваш
   "Ответ ИИ — справка для вас. Он видит только то, что сохранила программа: проверяйте важное по самой переписке.":"SI javobi — siz uchun maʼlumot. U faqat dastur saqlagan narsani koʻradi: muhimini yozishmaning oʻzidan tekshiring.",
   "Напишите, что изменить в ответе":"Javobda nimani oʻzgartirishni yozing","Рекомендации доступны при работе с сервером":"Tavsiyalar server bilan ishlaganda mavjud",
   "Раздел доступен только управляющему адвокату":"Boʻlim faqat boshqaruvchi advokatga ochiq","Раздел «WeChat» доступен при работе с сервером":"«WeChat» boʻlimi server bilan ishlaganda mavjud"});
+
+/* ═══════════════════════════ sections/wechat · WECHAT В «СООБЩЕНИЯХ» (решения владельца 04.12.2026, слово «делай» 05.12.2026) ═══════════════════════════
+   Правила Вч-П34 … Вч-П39 (sections/wechat/ПРАВИЛА.md). Только для управляющего адвоката (Wx80.can()); остальным ничего не меняется.
+   • Вч-П34: кнопка «Сообщения» (самолётик) открывает «Сообщения» с переключателем «Чаты портала / WeChat». Портал запоминает режим.
+   • Вч-П35: пункта «WeChat» в левом меню нет; «Контроль» и «Настройки» — вкладки в режиме WeChat.
+   • Вч-П36: на самолётике два счётчика: красный — чаты портала, зелёный — WeChat (считает сервер, wx_unread: чаты без звука не идут).
+   • Вч-П37: число на значке приложения включает и зелёный счётчик.
+   • Вч-П38: сообщения WeChat не показываются в «Событиях» (колокольчик) и не считаются в его числе; уведомления о них приходят как раньше.
+     Предупреждение «Контроль: клиенту не ответили» (wx:ctl) — событие портала, оно остаётся.
+   • Вч-П39: повторное нажатие на самолётик в любом режиме возвращает на страницу, с которой «Сообщения» открыли. */
+const WxPlane={
+  n:0,at:0,busy:false,
+  key(){return "zc_msg_mode_"+((U()||{}).login||"");},
+  mode(){try{return localStorage.getItem(this.key())==="w"?"w":"p";}catch(e){return "p";}},
+  setMode(m){try{localStorage.setItem(this.key(),m==="w"?"w":"p");}catch(e){}},
+  on(){try{return !!U()&&!isClient()&&Wx80.can()&&Wx80.srv();}catch(e){return false;}},
+  /* Вч-П36: зелёный счётчик — с сервера; на странице WeChat — сразу из загруженного списка */
+  async load(force){if(!this.on()||this.busy)return;if(!force&&Date.now()-this.at<55000)return;this.busy=true;this.at=Date.now();
+    try{const v=await SB19.T.rpc("wx_unread",{});this.n=Math.max(0,+v||0);}catch(e){}finally{this.busy=false;}this.paint();},
+  fromList(){try{if(!Array.isArray(Wx80.chats)||!Wx80.loaded)return;this.n=Wx80.chats.filter(c=>!c.muted).reduce((s,c)=>s+Math.max(0,+c.unread||0),0);this.at=Date.now();this.paint();}catch(e){}},
+  paint(){const b=document.getElementById("ms21Btn");if(!b)return;let e=document.getElementById("wx80Bd");
+    if(!this.on()){if(e)e.remove();return;}
+    if(!e){b.insertAdjacentHTML("beforeend",`<span class="bd wx80bd" id="wx80Bd" style="display:none">0</span>`);e=document.getElementById("wx80Bd");}
+    const t=this.n>99?"99+":String(this.n);if(e.textContent!==t)e.textContent=t;e.style.display=this.n?"inline-flex":"none";
+    const lbl=T1("Сообщения||消息")+(this.n?" · WeChat: "+this.n:"");if(b.getAttribute("aria-label")!==lbl){b.setAttribute("aria-label",lbl);b.title=lbl;}
+    document.querySelectorAll("[data-wxm80n]").forEach(x=>{const k=x.dataset.wxm80n,v=k==="w"?this.n:this.portal();x.textContent=v>99?"99+":String(v);x.classList.toggle("has",v>0);});
+    try{if(typeof Badge54!=="undefined")Badge54.sync();}catch(e){}},
+  portal(){try{return Math.max(0,+Notif.unreadMsgs()||0);}catch(e){return 0;}},
+  /* Вч-П34: переключатель над списком чатов */
+  bar(cur){const n=(v)=>v>99?"99+":String(v),p=this.portal(),w=this.n;
+    return `<div class="wxm80" role="tablist" aria-label="${T1("Сообщения||消息")}">
+      <button type="button" role="tab" aria-selected="${cur==="p"}" class="p${cur==="p"?" on":""}" data-wxm80="p"><svg viewBox="0 0 24 24"><path d="M21 12a8 8 0 0 1-12 7l-5 1 1-4a8 8 0 1 1 16-4z"/></svg>${T1("Чаты портала||门户聊天")}<span class="n${p?" has":""}" data-wxm80n="p">${n(p)}</span></button>
+      <button type="button" role="tab" aria-selected="${cur==="w"}" class="w${cur==="w"?" on":""}" data-wxm80="w"><svg viewBox="0 0 24 24"><path d="M9 4C5 4 2 6.7 2 10c0 1.8 1 3.4 2.5 4.5L4 17l2.8-1.3c.7.2 1.4.3 2.2.3M15 9c-3.3 0-6 2.2-6 5s2.7 5 6 5c.7 0 1.3-.1 1.9-.3L19.5 20l-.5-2.2c1.2-.9 2-2.3 2-3.8 0-2.8-2.7-5-6-5z"/></svg>WeChat<span class="n${w?" has":""}" data-wxm80n="w">${n(w)}</span></button>
+    </div>${cur==="w"?`<span class="wxm80s">${T1("Сообщения из вашего WeChat с переводом на русский. Портал ничего не отправляет.||来自您微信的消息及俄语翻译。门户不发送任何内容。")}</span>`:""}`;},
+  head(cur){return `<div class="wxm80h">${this.bar(cur)}</div>`;},
+  go(m){this.setMode(m);const back=typeof Back22!=="undefined"?Back22.r:null;Router.go(m==="w"?"wechat":"chats");if(typeof Back22!=="undefined")Back22.r=back;},
+  bind(vp){if(!vp)return;vp.querySelectorAll("[data-wxm80]").forEach(b=>b.onclick=()=>{const m=b.dataset.wxm80==="w"?"w":"p";if((m==="w")===(Router.cur==="wechat"))return;this.go(m);});}
+};
+
+/* Вч-П34: «Чаты портала» — переключатель над разделом «Чаты» */
+{const _exCh=Router.extra&&Router.extra.chats;if(_exCh)Router.extra.chats=function(a){const h=_exCh.apply(this,arguments);if(!WxPlane.on()||!h)return h;WxPlane.setMode("p");setTimeout(()=>WxPlane.load(false),0);return WxPlane.head("p")+h;};}
+/* режим WeChat: переключатель вместо заголовка раздела; вкладки «Ответы / Контроль / Настройки» остаются */
+{const _exWx=Router.extra&&Router.extra.wechat;if(_exWx)Router.extra.wechat=function(){const h=_exWx.apply(this,arguments);if(!WxPlane.on()||!h)return h;WxPlane.setMode("w");
+  const i=h.indexOf('<div class="ph">'),j=i>=0?h.indexOf("</div>",i):-1;return i>=0&&j>i?h.slice(0,i)+WxPlane.head("w")+h.slice(j+6):WxPlane.head("w")+h;};}
+{const _pbPl=Pages.bind;Pages.bind=function(vp){_pbPl.apply(this,arguments);if((Router.cur==="chats"||Router.cur==="wechat")&&vp)WxPlane.bind(vp);};}
+
+/* Вч-П35: пункт «WeChat» в левом меню убран; адрес #/wechat открывается только у управляющего адвоката */
+{const _navPl=navFor;navFor=function(){const g=_navPl.apply(this,arguments);g.forEach(x=>{const a=x[1]||[];const i=a.findIndex(it=>it&&it[0]==="wechat");if(i>=0)a.splice(i,1);});return g;};}
+{const _chkPl=Route17.check.bind(Route17);Route17.check=function(r){if(r&&r.cur==="wechat")return WxPlane.on();return _chkPl(r);};}
+
+/* Вч-П34, Вч-П39: самолётик открывает последний режим; повторное нажатие — назад, откуда пришли */
+{const _opPl=Notif.open.bind(Notif);Notif.open=function(tab,peer){
+  if(tab==="msgs"&&!peer&&WxPlane.on()){
+    if(Router.cur==="wechat"){const b=(typeof Back22!=="undefined"&&Back22.r)||{cur:"home"};if(typeof Back22!=="undefined")Back22.r=null;Router.go(b.cur,b.arg);setTimeout(()=>{const vp=document.getElementById("viewPage");if(vp&&b.top)vp.scrollTop=b.top;},60);return;}
+    if(Router.cur!=="chats"&&WxPlane.mode()==="w"){const vp=document.getElementById("viewPage");const back={cur:Router.cur,arg:Router.arg,top:vp?vp.scrollTop:0};Notif.close&&Notif.close();Router.go("wechat");if(typeof Back22!=="undefined")Back22.r=back;return;}
+  }
+  return _opPl(tab,peer);};}
+
+/* Вч-П36: оба счётчика обновляются вместе с остальными счётчиками шапки */
+{const _bdPl=Notif.badge.bind(Notif);Notif.badge=function(){const r=_bdPl.apply(this,arguments);try{WxPlane.paint();WxPlane.load(false);}catch(e){}return r;};}
+{const _ldPl=Wx80.load.bind(Wx80);Wx80.load=async function(){const r=await _ldPl.apply(this,arguments);WxPlane.fromList();return r;};}
+setInterval(()=>{if(!document.hidden)WxPlane.load(false);},60000);
+document.addEventListener("visibilitychange",()=>{if(document.visibilityState==="visible")WxPlane.load(true);});
+/* Вч-П37: число на значке приложения */
+if(typeof Badge54!=="undefined"&&!Badge54.IDS.includes("wx80Bd"))Badge54.IDS.push("wx80Bd");
+
+/* Вч-П38: сообщения WeChat — не в «Событиях» */
+const wxp80Msg=i=>i&&typeof i.ref==="string"&&i.ref.startsWith("wx:")&&i.ref!=="wx:ctl";
+{const _evPl=Notif.eventsHtml.bind(Notif);Notif.eventsHtml=function(){const d=S.notif[(U()||{}).login];if(!d||!Array.isArray(d.items))return _evPl();const all=d.items;d.items=all.filter(i=>!wxp80Msg(i));try{return _evPl();}finally{d.items=all;}};}
+{const _uePl=Notif.unreadEv.bind(Notif);Notif.unreadEv=function(){const d=S.notif[(U()||{}).login];if(!d||!Array.isArray(d.items))return _uePl();const all=d.items;d.items=all.filter(i=>!wxp80Msg(i));try{return _uePl();}finally{d.items=all;}};}
+
+(()=>{const st=document.createElement("style");st.textContent=`
+#ms21Btn .wx80bd{background:#1AAD19;left:-7px;right:auto}
+.wxm80h{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:0 0 14px}
+.wxm80{display:inline-flex;background:var(--surface,#fff);border:1px solid var(--line,#DDE0E5);border-radius:14px;padding:4px;gap:4px;box-shadow:0 6px 16px -10px rgba(22,33,58,.3)}
+.wxm80 button{display:flex;align-items:center;gap:8px;font:inherit;font-weight:700;font-size:14px;padding:9px 16px;border-radius:10px;border:0;background:none;color:var(--ink-2,#5b6680);cursor:pointer;min-height:40px}
+.wxm80 button svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.wxm80 .n{min-width:22px;height:22px;padding:0 6px;border-radius:999px;font-size:12px;line-height:22px;text-align:center;background:var(--surface2,#F4F5F7);color:var(--ink-2,#5b6680)}
+.wxm80 button.p.on{background:var(--brand,#1F3A68);color:#fff}.wxm80 button.w.on{background:#1AAD19;color:#fff}
+.wxm80 button.on .n{background:#fff;color:#16213a}
+.wxm80 button:not(.on) .n.has{background:#E5484D;color:#fff}.wxm80 button.w:not(.on) .n.has{background:#1AAD19}
+.wxm80 button:focus-visible{outline:2px solid var(--brand,#1F3A68);outline-offset:2px}
+.wxm80s{font-size:12.5px;color:var(--ink-3,#7887a8)}
+@media(max-width:700px){.wxm80h{margin-bottom:10px}.wxm80{width:100%}.wxm80 button{flex:1;justify-content:center;padding:9px 8px;font-size:13.5px}.wxm80s{display:none}
+  body.ch22open .wxm80h{display:none}}
+@media(max-width:860px){#viewPage:has(.wx80.wx80open) .wxm80h{display:none}}`;document.head.appendChild(st);})();
 
 /* ═══════════════════════════ версия 1.4 · РОЛЬ «ЮРИСТ» (решение владельца 20.10.2026) ═══════════════════════════
    Всё как у адвоката (те же правила «только своё», оплата — как у адвоката, 35 %), кроме судебных дел:
